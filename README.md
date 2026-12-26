@@ -1,9 +1,9 @@
 # Every Generalized SQG Equation Between Euler and SQG Has Smooth Periodic Solutions That Blow Up in Finite Time
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/RXWQX.NTFLM  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25645760  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25667160  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25645759
 
 ## Abstract
@@ -12,10 +12,12 @@ For every 0 < β < 1 we construct smooth periodic initial data of zero mean for 
 
 ## Contents
 
-- `paper/generalized_sqg_finite_time_blowup_v1.pdf`: the paper (v1, 61 pages).
-- `paper/generalized_sqg_finite_time_blowup_v1.tex`: its LaTeX source.
-- `paper/sec1_3.tex, paper/sec4.tex, paper/sec5.tex, paper/sec6_10.tex, paper/sec11_13.tex`: the figures.
+- `paper/generalized_sqg_finite_time_blowup_v2.pdf`: the paper (v2, 61 pages).
+- `paper/generalized_sqg_finite_time_blowup_v2.tex`: its LaTeX source.
+- `paper/sec1_3.tex, paper/sec4.tex, paper/sec5.tex, paper/sec6_10.tex, paper/sec11_13.tex`: its LaTeX section files.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -26,7 +28,7 @@ For every 0 < β < 1 we construct smooth periodic initial data of zero mean for 
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 03:20:22 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981635** (`2026-12-26 03:55:38 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_generalized-sqg-finite-time-blowup/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_generalized-sqg-finite-time-blowup/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 03:20:22 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981635** (`2026-12-26 03:55:38 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
