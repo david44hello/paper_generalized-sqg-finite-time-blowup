@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-26 20:03:05 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `0ef4f132640436587a185a66893f84e21cc68fc0c7af7d0f456ba20d8221d29f`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-26 20:03:04 UTC** (signed by DigiCert, serial `0x1055B6B160BEB9EC7BB3DD4BC1D34492`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-26 20:03 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981731 at 2026-12-26 20:25:50 UTC** (block hash `0000000000000000000012badff3378d5d7fe37ac9cfcb8baebf44a67e93843c`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `0ef4f132640436587a185a66893f84e21cc68fc0c7af7d0f456ba20d8221d29f`) at **`2026-12-26 20:03:04 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `generalized_sqg_finite_time_blowup_v2.pdf.tsr` certifies `generalized_sqg_finite_time_blowup_v2.pdf` (SHA-256 `a39a6bdb9bcbd457a68306b434e13180e88f7ddacf16534388b60a06817440cc`) at **`2026-12-26 20:03:04 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `0ef4f132640436587a185a66893f84e21cc68fc0c7af7d0f456ba20d8221d29f`) — **Pending Bitcoin confirmation — submitted 2026-12-26 20:03 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `generalized_sqg_finite_time_blowup_v2.pdf.ots` certifies `generalized_sqg_finite_time_blowup_v2.pdf` (SHA-256 `a39a6bdb9bcbd457a68306b434e13180e88f7ddacf16534388b60a06817440cc`) — **Pending Bitcoin confirmation — submitted 2026-12-26 20:03 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `0ef4f132640436587a185a66893f84e21cc68fc0c7af7d0f456ba20d8221d29f`) — **Confirmed in Bitcoin block #981731 at `2026-12-26 20:25:50 UTC`** (block `0000000000000000000012badff3378d5d7fe37ac9cfcb8baebf44a67e93843c`).
+- **OpenTimestamps (`.ots`):** `generalized_sqg_finite_time_blowup_v2.pdf.ots` certifies `generalized_sqg_finite_time_blowup_v2.pdf` (SHA-256 `a39a6bdb9bcbd457a68306b434e13180e88f7ddacf16534388b60a06817440cc`) — **Confirmed in Bitcoin block #981731 at `2026-12-26 20:25:50 UTC`** (block `0000000000000000000012badff3378d5d7fe37ac9cfcb8baebf44a67e93843c`).
 
 ## Public Links & Third-Party Web Archives
 - **GitHub:** https://github.com/david44hello/paper_generalized-sqg-finite-time-blowup/releases/tag/v2
