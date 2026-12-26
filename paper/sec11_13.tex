@@ -1,0 +1,465 @@
+\section{Joining the two intervals and solving the nonlinear equation}\label{sec:nonlinear}
+
+We apply the linear estimates of Sections~\ref{sec:crossing} and~\ref{sec:last-interval} twice: first on the short period $N = 1$ with the exact time-dependent shear and no exterior field (yielding $Z_p$ and also proving Proposition~\ref{prop:first_strip}), and then in Section~\ref{sec:return} on the long cylinder of period $2\pi N$ after subtracting the slowly varying solution of Section~\ref{sec:slow_part}. In this section $m \ge 8$ is fixed.
+
+\subsection{Matching the trace at $s_e$}\label{subsec:join-IJ}
+
+Take $A_+ = \{k \in N^{-1}\mathbb{Z} : \sigma_f(k) > h\}$ as in Section~\ref{subsec:interval-J}, with the associated projection $\mathcal{P}$ and graph lift $\mathcal{Z}$. On $I = [s_0, s_e]$ consider the linear equation \eqref{eq:I-full} under the hypotheses of Lemma~\ref{lem:high_freq}, and on $J = [s_e, 0]$ consider the evolution equation in \eqref{eq:J-bvp} under the hypotheses of Proposition~\ref{prop:linear_J}. Define the combined time weight on $[s_0, 0]$ by
+\begin{equation}\label{eq:Wstar}
+W_*(s) := \begin{cases}
+\omega(s), & s \in I,\\
+\Omega(s), & s \in J,
+\end{cases}
+\end{equation}
+noting that $\omega(s_e) = \Omega(s_e) = 1$.
+
+\begin{lemma}[Joined linear solver on $I \cup J$]\label{lem:join_IJ}
+Fix an integer $m \ge 8$. Under the hypotheses of Lemma~\ref{lem:high_freq} on $I$ and Proposition~\ref{prop:linear_J} on $J$, for $L$ sufficiently large (depending on $m$ and $\beta$) and any source $F \in L^\infty([s_0,0]; H^m)$ there exists a linear choice of solution $f \in L^\infty([s_0,0]; H^m) \cap C([s_0,0]; H^{m-1})$, continuous across $s_e$, satisfying $\mathcal{P}(j\varphi f(0)) = 0$ and
+\begin{equation}\label{eq:join_bound}
+\|f\|_{W_*, H^m; [s_0,0]} \le Q^{C_m} \|F\|_{W_*, H^m; [s_0,0]},
+\end{equation}
+with constants independent of $N \ge 1$. The same choice of solution operator satisfies \eqref{eq:join_bound} at order $m - 1$.
+\end{lemma}
+
+\begin{proof}
+For each $a \in \operatorname{Ran}\mathcal{P}$, solve \eqref{eq:I-full} on $I$ via Lemma~\ref{lem:high_freq} with trace datum $\mathcal{P}(j\varphi f(s_e)) = a$. Since $j\varphi \mathcal{Z} a = a$, the trace at $s_e$ decomposes as $f(s_e) = \mathcal{Z} a + f_I(a)$, where $\mathcal{P}(j\varphi f_I(a)) = 0$ and the trace estimate \eqref{eq:I-trace} of Lemma~\ref{lem:high_freq} yields
+\[
+\|f_I(0)\|_{H^m} \le Q^{C_m}\|F\|_{\omega, H^m; I}, \qquad
+\|f_I(a) - f_I(0)\|_{H^m} \le \frac{L^{C_m}}{Q}\|a\|_{L^2}.
+\]
+Feed $f_I(a)$ as the prescribed part of the initial datum in Proposition~\ref{prop:linear_J} on $J$, and denote by $b(a) \in \operatorname{Ran}\mathcal{P}$ the unique missing component produced by Proposition~\ref{prop:linear_J}. By \eqref{eq:J-L2}, the affine map $a \mapsto b(a)$ on $\operatorname{Ran}\mathcal{P}$ has linear part of $L^2$-operator norm at most
+\[
+C_\beta L^{2 a_\beta + 1/2} \cdot \frac{L^{C_m}}{Q} \le \frac{1}{2}
+\]
+for $L$ sufficiently large (since $L^C = o(Q)$ by \eqref{eq:hierarchy}). Hence there is a unique fixed point $a = b(a)$ depending linearly on $F$, with $\|a\|_{L^2} \le Q^{C'_m}\|F\|_{W_*, H^m}$. For this $a$, the traces from $I$ and $J$ agree as graphs at $s_e$: both equal $\mathcal{Z} a + f_I(a)$. Applying \eqref{eq:I-bound} and \eqref{eq:J-Hm} gives \eqref{eq:join_bound}. Because both Lemma~\ref{lem:high_freq} and Proposition~\ref{prop:linear_J} use the same solution prescription at orders $m$ and $m - 1$, the fixed point $a$ is identical at order $m - 1$ and satisfies \eqref{eq:join_bound} there as well.
+\end{proof}
+
+\subsection{The nonlinear iteration}\label{subsec:iteration}
+
+Fix a smooth reference graph $Z$ on an interval ($I$, $J$, or $I \cup J$), and set $F_Z := \mathcal{F}(Z) - Z_s$. To find a correction $f$ such that $Z + f$ solves \eqref{eq:graph-evol}, we separate the quasilinear transport term as in \eqref{eq:F-split} and iterate
+\begin{equation}\label{eq:picard}
+f_s = \mathcal{F}'(Z) f - c(u) f_x + F_Z + \mathcal{Q}_Z(u), \qquad c(u) := \lambda\big(A_{Z+u} - A_Z\big),
+\end{equation}
+solving linearly for $f$ given an approximation $u$. At a fixed point $f = u$, \eqref{eq:F-split} ensures that $(Z+f)_s = \mathcal{F}(Z+f)$, while the highest-order derivative in $f$ remains a real transport term handled inside the linear solver.
+
+On $I$, we consider references and fields satisfying, for every fixed $P > 0$,
+\begin{equation}\label{eq:I_ref_small}
+\sup_I \Big(\|Z\|_{C^{m+2}} + \|\Phi\|_{C^{m+2}} + |\widehat{B} - B|\Big) \le C_{m,P} Q^{-P},
+\end{equation}
+and when the cutoff kernel $K_{\beta,d}$ is used we require $d^{-\beta} \le C_{m,P} Q^{-P}$ as well (which holds automatically by \eqref{eq:lengths} and \eqref{eq:hierarchy}). By Lemmas~\ref{lem:lin_graph} and~\ref{lem:kernel_est} and Remark~\ref{rem:lambda-dependence}, $\mathcal{F}'(Z) = L_{\lambda,B} - c_{\mathrm{sm}}\partial_x + R$ satisfies the hypotheses of Lemma~\ref{lem:high_freq}: we set $c_{\mathrm{sm}} := \lambda(A_Z - U_B)$ and collect multiplication by $-\lambda(A_Z)_x$, the divergence $(\lambda\partial_x\Phi_1 + \partial_Y\Phi_2)(x,y+Z)$, and the differentiated potential difference $\lambda\partial_x(T_Z - T_0)(p\,\cdot)$ into $R$, all bounded by $Q^{-P}$ for any fixed $P$ since $\lambda \le Q^{3000/\beta}$ and $|\widehat{B}| \le Q^{1500}$ cost only fixed powers of $Q$. The rough transport coefficient is $c_r = c(u)$. On $J$, we assume \eqref{eq:ref-J} (with $d^{-\beta} \le L^{-(2a_\beta + 4)}$ in the cutoff case) and set $c_r = c(u)$ in Proposition~\ref{prop:linear_J}. By Remark~\ref{rem:lambda-dependence}, \eqref{eq:Q-bounds} holds with constants $Q^{C_m}$ on $I$ and $C_m$ on $J$.
+
+We summarize the contraction in a unified form covering $I$, $J$, and $I \cup J$. Let $\omega_0$ be the time weight of the relevant linear estimate ($\omega$, $\Omega$ or a constant multiple of $\Omega$, or $W_*$), set $M_0 := \max \omega_0$, and write $X_i(g) := \|g\|_{\omega_0, H^i}$. Let $K_m \ge 1$ be a common upper bound for the linear solution constants at orders $m, m - 1$ and the nonlinear constants in \eqref{eq:Q-bounds}; thus $K_m \le Q^{C_m}$ whenever $I$ is involved and $K_m \le L^{C_m}$ on $J$ alone. Let $d_0$ bound $X_m(F_Z)$ plus the norm of any prescribed trace datum divided by $\omega_0$ at its endpoint.
+
+Choose $b > 0$ so small that $M_0 b$ lies inside the convergence radius of the multilinear expansions of Section~\ref{subsec:kernel-bounds} (an inverse power of $Q$ when $I$ is used, and a fixed constant on $J$ alone). On the ball $X_m(u) \le b$, \eqref{eq:Q-bounds} gives
+\[
+\sup_s \|c(u)\|_{H^m} \le K_m M_0 b, \qquad X_m\big(\mathcal{Q}_Z(u)\big) \le K_m M_0 b^2.
+\]
+Require $K_m M_0 b$ to lie below the smallness threshold for $c_r$ in Lemma~\ref{lem:high_freq} (on $I$) and Proposition~\ref{prop:linear_J} (on $J$). Then \eqref{eq:picard} maps the ball $\{X_m(u) \le b\}$ into itself whenever $K_m d_0 \le b/2$ and $K_m^2 M_0 b \le 1/2$. Given two inputs $u, \tilde{u}$ in the ball producing $f, \tilde{f}$, subtracting their equations yields the same linear operator with coefficient $c(u)$ and extra source
+\[
+\mathcal{Q}_Z(u) - \mathcal{Q}_Z(\tilde{u}) - \big(c(u) - c(\tilde{u})\big)\tilde{f}_x.
+\]
+By Remark~\ref{rem:lambda-dependence} and the Sobolev product estimate at order $m - 1$ (using only $m$ derivatives of $\tilde{f}$), this source has $X_{m-1}$-norm at most $C_m K_m M_0 b\, X_{m-1}(u - \tilde{u})$.
+
+To verify that the same linear solution operator applies to differences: on the low modes of $I$, Lemma~\ref{lem:high_freq} applies the fixed right inverse of Proposition~\ref{prop:crossing} to the sum of the sources and prescribed projection, so subtracting two linear identities produces the same choice for the difference; on the high modes of $I$ and on all of $J$, the linear solution is unique, and in Lemma~\ref{lem:join_IJ} the difference traces satisfy the same matching condition $a = b(a)$. Hence the linear bound at order $m - 1$ applies to $f - \tilde{f}$ and gives
+\[
+X_{m-1}(f - \tilde{f}) \le C_m K_m^2 M_0 b\, X_{m-1}(u - \tilde{u}) \le \frac{1}{2} X_{m-1}(u - \tilde{u})
+\]
+for $K_m^2 M_0 b$ sufficiently small. Starting from $u^{(0)} = 0$, the iterates $u^{(k)}$ remain in $\{X_m \le b\}$ and converge strongly in $C(H^{m-1})$ (since $\omega_0$ is bounded above and below by positive constants at fixed $L$). By weak compactness of balls in $H^m$ at each time $s$, the limit $f$ satisfies $X_m(f) \le b$ (including at endpoints), solves \eqref{eq:graph-evol} for $Z + f$ (strongly in $H^{m-2}$), and inherits the boundary/trace conditions by strong convergence in $H^{m-1}$.
+
+\subsection{Continuous dependence on histories}\label{subsec:cont-dep}
+
+To apply Schauder's fixed-point theorem in Section~\ref{sec:fixed_point}, we verify that each application of \eqref{eq:picard} depends continuously on the given histories at fixed $L$ and $N$ on any compact set of admissible inputs (constants in this subsection may depend on $L, N$). Rescaling each time interval affinely to $[0,1]$ multiplies the generator and source by the interval length, which varies continuously.
+
+Suppose the reference graphs $Z$, exterior fields $\Phi$, coefficients $(\lambda, B, \widehat{B})$, and residuals $F_Z$ converge in the smooth/uniform norms (uniformly in time, with $F_Z$ converging in $L^\infty(H^{m-1})$), and let $u$ vary in a family uniformly bounded in $X_m$ and converging in $C(H^{m-1})$. By Remark~\ref{rem:lambda-dependence} (since $\lambda$ stays in a compact subinterval of $(0,\infty)$ at fixed $L$), $c(u)$ converges uniformly in $H^{m-1}$, and the zero-order operators in $\mathcal{F}'(Z)$ converge in operator norm on $H^{m-1}$ (for the differentiated flat potential $\lambda\partial_x T_0$ at fixed period $2\pi N$, the logarithmic $\lambda$-derivative of $i\lambda k (\lambda^2 k^2 + \xi^2)^{-1+\beta/2}$ is bounded uniformly on $L^2(E)$; for $\partial_x(T_Z - T_0)$, differentiate the convergent multilinear expansion of Lemma~\ref{lem:kernel_est} in $\lambda$).
+\begin{itemize}
+\item On $J$, subtracting two instances of \eqref{eq:J-bvp} puts the difference of coefficients acting on a solution uniformly bounded in $H^m$ into the source in $H^{m-1}$; Proposition~\ref{prop:linear_J} at order $m - 1$ immediately yields convergence of the solution and its missing component in $C(H^{m-1})$ and $L^2$.
+\item On $I$, recall the Neumann series proof of Lemma~\ref{lem:high_freq}: the low-frequency inverse of Proposition~\ref{prop:crossing} is continuous by construction, the forward high-frequency equation satisfies the same difference bound in $H^{m-1}$ as on $J$, and each finite partial sum of the uniformly convergent Neumann series is bounded in $H^m$ and continuous in $H^{m-1}$. The matching contraction $a = b(a)$ in Lemma~\ref{lem:join_IJ} is likewise uniform and preserves continuity.
+\end{itemize}
+By induction on the iteration index $k$ starting from $u^{(0)} = 0$, every iterate $u^{(k)}$ is uniformly bounded in $X_m$ and depends continuously on the histories in $C(H^{m-1})$. Since the convergence $u^{(k)} \to f$ is uniform in $C(H^{m-1})$ across the compact family of histories, the fixed point $f$ depends continuously on the histories in $C(H^{m-1})$ (and hence in any fixed $C^i$ norm, together with $f_s$ via \eqref{eq:graph-evol}, upon choosing $m$ sufficiently large).
+
+\subsection{The short-period growing wave $Z_p$}\label{subsec:short-period}
+
+We now construct the exact periodic wave $Z_p$ on the short cylinder $N = 1$, using the full velocity operator, $\Phi = 0$, and the exact functions $\lambda(s), \widehat{B}(s)$ on $[s_0, 0]$. For every fixed $m \ge 8$, taking $L$ sufficiently large yields a real-valued odd solution $Z_p$ of \eqref{eq:graph-evol} on $[s_0, 0]$ satisfying
+\begin{align}
+\|Z_p\|_{\omega, H^m; I} &\le Q^{C_m} r_e, \qquad r_e := r(s_e) = L^{2 - 2 a_\beta} e^{-(\log Q)^2}, \label{eq:Zp_I}\\
+\|Z_p(s) - r(s) Z_1\|_{H^m} &\le L^{-10} r(s) \qquad (s \in J), \label{eq:Zp_J}
+\end{align}
+depending continuously on the admissible histories $(\lambda, B, \widehat{B})$.
+
+On $I$, take $Z \equiv 0$ in \eqref{eq:picard} and $A_+ = \{-1, 1\}$ in Lemma~\ref{lem:high_freq}, prescribing the growing trace projection $\mathcal{P}(j\varphi Z_p(s_e)) = r_e\, j\varphi Z_1$ (valid since $\sigma_f(\pm 1) = h$, and its lift is $\mathcal{Z}(r_e j\varphi Z_1) = r_e Z_1$). We have $F_Z = 0$, $|\widehat{B} - B| \le e^{-l^{1/10}/2} \ll Q^{-P}$ for every fixed $P$, and $r_e \ll Q^{-P}$ by \eqref{eq:hierarchy}. Running the iteration of Section~\ref{subsec:iteration} with $\omega_0 = \omega$, $M_0 = 1$, $d_0 = C r_e$, and $b = Q^{C_m} r_e$ (preserving reality and oddness since every linear step commutes with them) proves \eqref{eq:Zp_I}. Moreover, the trace estimate \eqref{eq:I-trace} of Lemma~\ref{lem:high_freq} gives
+\begin{equation}\label{eq:Zp_trace}
+\|Z_p(s_e) - r_e Z_1\|_{H^m} \le \frac{L^{C_m}}{Q} r_e + Q^{C_m} r_e^2.
+\end{equation}
+
+On $J$, take $Z = Z^a$ from Lemma~\ref{lem:approx-solution} with accuracy exponent $A$ to be chosen. By \eqref{eq:Za-close}, $\|Z^a - r Z_1\|_{C^{m+2}} \le C_{m,A}(r_0^2 + r_0^3/\mu^2) \le C_{m,A} L^{6 - 4a_\beta} \ll L^{-(2a_\beta + 4)}$ (since $a_\beta \ge 21$), so $Z^a$ satisfies \eqref{eq:ref-J} with $Z^{(1)} = r Z_1$ and constants independent of $A$. Replacing $(\lambda_f, 0)$ in Lemma~\ref{lem:approx-solution} by the actual $(\lambda(s), \widehat{B}(s))$ adds a residual of at most $(L^{C_m}/Q) r(s)$ by \eqref{eq:terminal_J} and Remark~\ref{rem:lambda-dependence} (the flat shear has zero graph velocity for both parameter sets, supplying the factor $r(s)$). At $s = s_e$, \eqref{eq:Zp_trace} and \eqref{eq:Za-close} yield $\|Z_p(s_e) - Z^a(s_e)\|_{H^m} \le L^{-A} r_e$ for any fixed $A$ and large $L$ (as $r_e/\mu \ll Q^{-P}$). Run the iteration of Section~\ref{subsec:iteration} on $J$ with weight $\omega_0(s) = e^{h s} = e^{-(\log Q)^2}\Omega(s)$ ($M_0 = 1$, $\omega_0(s_e) = e^{-(\log Q)^2} = r_e/r_0$), initial datum $f_I = Z_p(s_e) - Z^a(s_e)$ (note $A_+ = \emptyset$ when $N = 1$, so there is no missing component), and $d_0 \le C L^{-A} r_0$. Since the linear constant $K_m \le L^{C_m}$ depends only on $m$ and $\beta$ (not on $A$), choosing $A > 4\max(C_m, P_m) + 24$ (accommodating the rough-transport threshold $P_m$ of Proposition~\ref{prop:linear_J}) and ball radius $b := L^{-A/2} r_0$ ensures $K_m d_0 \le b/2$, $K_m^2 M_0 b \le L^{2 C_m - A/2} r_0 \ll 1$, and $\|c(u)\|_{H^m} \ll L^{-P_m}$ for every fixed $m$, yielding a correction $f$ with $\|f(s)\|_{H^m} \le L^{-A/2} r(s) \le L^{-12} r(s)$ on $J$. Setting $Z_p := Z^a + f$ on $J$ agrees continuously with $Z_p$ at $s_e$ and satisfies \eqref{eq:Zp_J}.
+
+\subsection{Proof of Proposition~\ref{prop:first_strip}}\label{subsec:proof-first-strip}
+
+Take the square-torus shear profile $b = b_\alpha$ of Section~\ref{sec:first_shear} with $L = L_1$, $\lambda_f = 1$, $T = L_1^{a_\beta}$, and $s = t - T \in [-L_1^{a_\beta}, 0]$. Let $Z^a$ be the approximate wave of Lemma~\ref{lem:approx-solution} on $[-L_1^{a_\beta}, 0]$ with a large fixed accuracy exponent $A$, and define the fixed initial amplitude and scalar
+\[
+a_1 := \max b_\alpha - \min b_\alpha \asymp 1, \qquad
+q_1^0 := \frac{\theta_{Z^a}(-L_1^{a_\beta}) - \min b_\alpha}{a_1}.
+\]
+Because $p$ is flat at $\partial E$, $q_1^0 : \mathbb{T}^2 \to [0,1]$ is smooth, centrally even, and equals $1$ on $|z_2| \le 4\gamma$ (by Section~\ref{sec:first_shear}, $b_\alpha$ is constant on $|y| \le 10\gamma$ and $\|Z^a\|_\infty \le C r_0 \ll \gamma$).
+
+Given any continuous-in-time odd field $V$ with $\|V(t)\|_{C^i(\mathbb{T}^2)} \le C_i e^{-c_1 L_1}$, insert $\Phi = V$ into \eqref{eq:graph-evol}. This adds a residual $O_m(e^{-c_1 L_1})$ in $H^m$. Because $e^{hs} \in [e^{-1}, 1]$ on $[-L_1^{a_\beta}, 0]$ and $A_+ = \emptyset$ on $\mathbb{T}^2$ with $N = 1$, the iteration of Section~\ref{subsec:short-period} on $J = [-L_1^{a_\beta}, 0]$ with zero initial correction ($f(-L_1^{a_\beta}) = 0$) and $A > 4\max(C_m, P_m) + 24$, $b = L_1^{-A/2} r_0$ produces a unique real odd solution $Z$ of \eqref{eq:graph-evol} satisfying $\|Z(s) - r(s) Z_1\|_{H^m} \le L_1^{-10} r(s)$ for every required fixed order $m$, depending continuously on $V$.
+
+Set $W_1(t,z) := (\theta_{Z(t-T)}(z) - \min b_\alpha)/a_1$. Since $U_\beta$ annihilates constants, $U_\beta \theta_Z = a_1 U_\beta W_1$, so dividing the transport equation for $\theta_Z$ by $a_1$ shows that $W_1$ solves \eqref{eq:first_strip} with $W_1(0) = q_1^0$, uniformly bounded gradient, and $W_1 = 1$ on $|z_2| \le 4\gamma$. Moreover, because $q_1^0 \in C^\infty(\mathbb{T}^2)$, $V \in C([0,T]; C^\infty(\mathbb{T}^2))$, and $\nabla W_1$ is uniformly bounded on $[0,T]$, the identical Gr\"onwall commutator estimate of Lemma~\ref{lem:lwp} applied to \eqref{eq:first_strip} propagates $H^k(\mathbb{T}^2)$ regularity for every integer $k \ge 4$, so $W_1 \in C([0,T]; C^\infty(\mathbb{T}^2))$ (and hence $W_1 \in C^1([0,T]; C^\infty(\mathbb{T}^2))$ directly from \eqref{eq:first_strip}). On $|z_2| \le 3\gamma$, the flat shear has zero vertical velocity and $\theta_Z - b_\alpha$ is supported at vertical distance $\ge 4\gamma$ from $|z_2| \le 3\gamma$, so $|(a_1 U_\beta W_1 + V)_2| \le C_\beta (r(s) + e^{-c_1 L_1})$; integrating over $t \in [0, L_1^{a_\beta}]$ yields $O_\beta(L_1^{a_\beta} r_0) = O_\beta(L_1^{2 - a_\beta}) \ll \gamma/4$. By \eqref{eq:A21-sign} and the separation of $\operatorname{supp}(\theta_Z - b_\alpha)$ from the origin, $A_1(t) = a_1 D U_\beta W_1(t,0) = D U_\beta \theta_Z(t,0)$ satisfies
+\[
+\begin{gathered}
+(A_1)_{12} = U_\alpha'(0) + O_\beta(r(s)), \qquad
+(A_1)_{11} = O_\beta(r(s)), \\
+(A_1)_{21} = r(s) G_1^{(\beta)}(p F)(0) + O_\beta\big(r(s) L_1^{-10} + r(s)^2\big),
+\end{gathered}
+\]
+which implies \eqref{eq:A_bounds} via \eqref{eq:pos-origin} and Section~\ref{sec:first_shear}. Finally, \eqref{eq:graph-evol} gives $\|Z_s\|_{C^1} \le C_\beta r_0 = C_\beta L_1^{2 - 2a_\beta}$; differentiating the separated integral $\int_{\mathbb{T}^2} (D k_\beta)(-z)(\theta_Z - b_\alpha)\,dz$ in $t$ (no time derivative of $V$ enters) gives $|\partial_t A_1| \le C_\beta L_1^{2 - 2a_\beta}$, and continuous dependence on $V$ follows from Section~\ref{subsec:cont-dep}. This completes the proof of Proposition~\ref{prop:first_strip}. \qed
+
+
+\section{The slowly varying part of the solution}\label{sec:slow_part}
+
+We now incorporate the exterior fields $V_0, V_1$ of \eqref{eq:V_bounds}. While $V_1$ is exponentially small in $L$ (hence smaller even than $\omega(s_0) = e^{-\alpha_0 L}$), the field $V_0$ has size $D^{-\frac{9}{10}\beta}$, which is much larger than $\omega(s_0)$, yet varies slowly on the scale $d$ of the cutoff kernel. We therefore construct an approximate slowly varying solution driven by $V_0$ alone (with no growing wave) and subtract it before invoking the weighted linear solver on $I \cup J$.
+
+Throughout Sections~\ref{sec:slow_part} and~\ref{sec:return} we use the compactly supported strip profile $b$ of Section~\ref{subsec:strip-profile} and the cutoff velocity operator $K_{\beta,d}$, and all $C^m$ norms of time-dependent graphs and vector fields denote spatial $C^m$ norms taken uniformly in time. Set
+\begin{equation}\label{eq:Mprime_N}
+\mathsf{M}' := Q^{10001}, \qquad N := \left\lceil Q^{\lceil 3000/\beta \rceil + 2000} D \right\rceil.
+\end{equation}
+Since $\lambda(t) \le \lambda(t_0) = Q^{3000/\beta}$ for all $t \in [t_0, T]$, the physical horizontal period $2\pi N / \lambda(t)$ is at least $2\pi Q^{1000} R_b \gg R_b$ on $[t_0, T]$, while by \eqref{eq:hierarchy} we have $N \le D^{1.01}$ and hence $\sqrt{N} \le D^{0.51}$.
+
+\begin{lemma}[Slowly varying cutoff-cylinder solution]\label{lem:cutoff_cyl}
+Fix any integer $m \ge 8$, and let $\mathsf{M}' = Q^{10001}$ and $N = \lceil Q^{\lceil 3000/\beta\rceil + 2000} D\rceil$ as in \eqref{eq:Mprime_N} (so $2\pi N / \lambda(t) \gg R_b$ on $[t_0, T]$). For $L$ sufficiently large (depending on $m$ and $\beta$), there exist an odd vector field $V^e(t,X,Y)$ on $\mathbb{R}^2$ for $0 \le t \le T$ (applied on $[0, t_0]$ and periodized to $\Phi$ on $[t_0, T]$), and an odd vector field $\Phi(s,x,Y)$ of period $2\pi N$ in $x$ for $s_0 \le s \le 0$, such that on $|X|, |Y| \le R_b/2$,
+\begin{align}
+V^e(t,X,Y) &= V_0(t,X,Y) + O(e^{-\mathsf{M}'}), \label{eq:Ve_match}\\
+\nu(t)\,\Phi\big(s(t), \lambda(t) X, Y\big) &= V_0(t,X,Y) + O(e^{-\mathsf{M}'}), \label{eq:Phi_match}
+\end{align}
+with all spatial derivatives up to order $m$. Globally,
+\begin{equation}\label{eq:Ve_Phi_bounds}
+\|V^e\|_{C^m} + \|\Phi\|_{C^m} \le Q^{C_m/\beta} D^{-\frac{9}{10}\beta}, \qquad
+\|\nabla_{X,Y} V^e\|_{C^m} + \|\nabla_{x,Y} \Phi\|_{C^m} \le Q^{C_m/\beta} D^{-1 - \frac{9}{10}\beta}.
+\end{equation}
+Furthermore, there exists a centrally even scalar $W_e(t,X,Y)$ on $\mathbb{R}^2$ for $0 \le t \le t_0$ with $W_e(0,X,Y) = b(Y)$, given by an odd graph $Z_e(t,X,y)$ via \eqref{eq:theta-Z}, such that
+\begin{equation}\label{eq:We_eq}
+\big(\mathcal{L}_M + (\nu K_{\beta,d} W_e + V^e) \cdot \nabla_{X,Y}\big) W_e = E_e, \qquad \|E_e\|_{C^m} \le e^{-\mathsf{M}'},
+\end{equation}
+and on $s_0 \le s \le 0$ there exists an odd graph $Z_b(s,x,y)$ of period $2\pi N$ in $x$ solving the cutoff graph equation \eqref{eq:graph-evol} (with prescribed field $\Phi$, shear $\widehat{B}$, and cutoff kernel $K_{\beta,d}$) up to
+\begin{equation}\label{eq:Zb_bounds}
+\|(Z_b)_s - \mathcal{F}(Z_b)\|_{C^m} \le e^{-\mathsf{M}'}, \qquad
+\|Z_e\|_{C^m} + \|Z_b\|_{C^m} \le Q^{C_m/\beta} D^{-\frac{9}{10}\beta},
+\end{equation}
+and obeying the sharpened derivative and vertical-variation estimates
+\begin{equation}\label{eq:Zb_grad_bounds}
+\|\partial_x Z_b\|_{C^m} + \|\partial_y Z_b\|_{C^m}
++ \sup_{y_1, y_2 \in E} \big\|Z_b(\cdot,\cdot,y_1) - Z_b(\cdot,\cdot,y_2)\big\|_{C^m}
+\le Q^{C_m/\beta} D^{-1 - \frac{9}{10}\beta}.
+\end{equation}
+At the joining time $t_0$, on $|X| \le R_b/2$,
+\begin{equation}\label{eq:Zb_Ze_match}
+Z_b\big(s_0, \lambda(t_0) X, y\big) = Z_e(t_0, X, y) + O(e^{-\mathsf{M}'}) \qquad \text{in } C^m.
+\end{equation}
+All objects depend continuously on the admissible histories $(M, b_0, V_0, V_1)$ on compact sets.
+\end{lemma}
+
+\begin{proof}
+All Fourier cutoffs below are symmetric and therefore preserve reality and reflection symmetries.
+
+\emph{Step 1: Gevrey Fourier truncation of $V_0$.}
+Set $\widetilde{V}(t,X,Y) := V_0(t,X,Y)\,\varrho(X/(2 R_b))\,\varrho(Y/(2 R_b))$, extended by zero to $\mathbb{R}^2$. Since $R_b = D Q^{1000} > d$, \eqref{eq:varrho} and \eqref{eq:V_bounds} give $|\partial^\alpha \widetilde{V}| \le C^{n+1}(n!)^2 D^{-\frac{9}{10}\beta} d^{-n}$ for all $n = |\alpha| \ge 0$. Integrating by parts $n$ times in the variable with larger frequency and choosing $n \asymp \sqrt{d(|\xi| + |\eta|)}$ yields
+\begin{equation}\label{eq:Vtilde_fourier}
+\big|\widehat{\widetilde{V}}(t,\xi,\eta)\big| \le C D^{-\frac{9}{10}\beta} R_b^2 \exp\!\Big(-c\sqrt{d(|\xi|+|\eta|)}\Big),
+\end{equation}
+and applying the same integration by parts to $\partial_{X,Y} \widetilde{V}$ gains an extra factor $d^{-1}$:
+\begin{equation}\label{eq:dVtilde_fourier}
+(|\xi| + |\eta|)\big|\widehat{\widetilde{V}}(t,\xi,\eta)\big| \le C D^{-\frac{9}{10}\beta} d^{-1} R_b^2 \exp\!\Big(-c\sqrt{d(|\xi|+|\eta|)}\Big).
+\end{equation}
+Define $V^e$ as the Fourier restriction of $\widetilde{V}$ to $|\xi|, |\eta| \le \Lambda_0 := Q^{40000}/D$. Since $\sqrt{d \Lambda_0} = Q^{15000}/10 \gg 10 \mathsf{M}'$, the discarded Fourier tail has norm at most $e^{-10 \mathsf{M}'}$ in every fixed number of derivatives, establishing \eqref{eq:Ve_match}. Integrating \eqref{eq:Vtilde_fourier}--\eqref{eq:dVtilde_fourier} gives Fourier $L^1$ norms bounded by $C D^{-\frac{9}{10}\beta} (R_b/d)^2 \le Q^C D^{-\frac{9}{10}\beta}$ for $V^e$, and by $Q^C D^{-1 - \frac{9}{10}\beta}$ for $\nabla_{X,Y} V^e$.
+
+\emph{Step 2: Analytic-strip norm and cutoff potential expansion.}
+For functions of $(X, y) \in \mathbb{R} \times E$ (or $2\pi N$-periodic functions of $x$, using Fourier series sums), define for $\rho \ge 0$ and integer $i \ge 2$ the algebra norm
+\[
+|Z|_{\rho, i} := \int_{\mathbb{R}} e^{\rho |\xi|} \|\widehat{Z}(\xi, \cdot)\|_{C^i(E)}\,\frac{d\xi}{2\pi}.
+\]
+Products satisfy $|Z_1 Z_2|_{\rho, i} \le C_i |Z_1|_{\rho, i} |Z_2|_{\rho, i}$, and convolution of Fourier transforms against a finite measure with finite $\rho$-exponential moment satisfies the same bound.
+
+Let $\mathcal{D}_d(Z)(X,y)$ denote the streamfunction of $\theta_Z$ evaluated at $(X, y + Z(X,y))$, minus that of $b$ at $y$, computed with $G_{\beta,d}^{\mathrm{cut}}$ in $(X,Y)$. The self-induced right-hand side of the graph equation in $(X,Y)$ is $\partial_X \mathcal{D}_d(Z)$. Changing variables $Y' = y' + Z(X-r, y')$, integrating by parts vertically, and expanding in Taylor series gives the polarized degree-$n$ ($n \ge 1$) homogeneous term of $\mathcal{D}_d$:
+\begin{equation}\label{eq:Dd_pol}
+\frac{1}{n!} \iint b'(y')\,\partial_2^{n-1} G_{\beta,d}^{\mathrm{cut}}(r, y - y') \prod_{j=1}^n \big(Z_j(X,y) - Z_j(X-r, y')\big)\,dr\,dy'.
+\end{equation}
+Because $|y - y'|$ and the graph displacements stay bounded by $5 < d/2$, the vertical cutoff $\varrho((y-y')/d)$ equals $1$ identically throughout \eqref{eq:Dd_pol}, and the horizontal cutoff $\varrho(r/d)$ is never differentiated. We claim that whenever each $Z_j$ has horizontal frequencies $|\xi| \le 1$, \eqref{eq:Dd_pol} satisfies, for every $\rho \ge 0$,
+\begin{equation}\label{eq:Dd_bound}
+\big|\mathcal{D}_d^{(n)}(Z_1,\dots,Z_n)\big|_{\rho, i} \le C_i^{n+1} d^{1-\beta} \prod_{j=1}^n |Z_j|_{\rho, i}.
+\end{equation}
+Indeed, test on single horizontal frequencies $|\xi_j| \le 1$ and differentiate up to $i$ times in $y$ holding $y - y'$ fixed (using the bounded vertical extension of Section~\ref{subsec:graph-eq}). On $|(r, y-y')| \le 1$, each difference except possibly one has a spare vertical derivative and supplies a factor $C|(r, y-y')|$ (using $|1 - e^{-i\xi_j r}| \le |r|$), while $\frac{1}{n!}|\partial_2^{n-1} G_{\beta,d}^{\mathrm{cut}}| \le C_\beta^{n+1} |(r, y-y')|^{-n+1-\beta}$, leaving an integrable singularity $|(r,y-y')|^{-\beta}$ (or $|(r,y-y')|^{1-\beta}$). On $|r| \ge 1$, $|r| \le d$, the normalized kernel $\frac{1}{n!}\partial_2^{n-1} G_{\beta,d}^{\mathrm{cut}}$ decays at least as $C_\beta^{n+1} |r|^{-\beta}$ (for $n = 1$, $\int_1^d r^{-\beta}\,dr \le C_\beta d^{1-\beta}$; for $n \ge 2$, $\frac{1}{n!}|\partial_2^{n-1} G_{\beta,d}^{\mathrm{cut}}| \le C_\beta^{n+1} |r|^{-1-\beta}$ integrates to $O_\beta(1)$ uniformly in $d$). Summing or integrating the frequency convolution (with output frequency $\sum \xi_j$) establishes \eqref{eq:Dd_bound} for all $\rho \ge 0$. In the angle $x = \lambda X$, \eqref{eq:Dd_bound} holds whenever physical frequencies satisfy $\lambda |k| \le 1$, using the weight $e^{\rho|k|}$.
+
+Moreover, for vertical variations and $\partial_y$-derivatives of $\partial_X \mathcal{D}_d(Z)$, the factor $d^{1-\beta}$ disappears completely: whenever $Z$ has horizontal frequencies $|\xi| \le 1$ and $|Z|_{\rho, i}$ is sufficiently small, we have uniformly in $d$,
+\begin{equation}\label{eq:Dd_vert_unif}
+\sup_{y_1, y_2 \in E} \big|\partial_X \mathcal{D}_d(Z)(\cdot, y_1) - \partial_X \mathcal{D}_d(Z)(\cdot, y_2)\big|_{\rho, 0}
++ \big|\partial_y \partial_X \mathcal{D}_d(Z)\big|_{\rho, i-1}
+\le C_{\beta,i} |\partial_X Z|_{\rho, i}.
+\end{equation}
+Indeed, for $n \ge 2$ we already noted $|\partial_2^{n-1} G_{\beta,d}^{\mathrm{cut}}(r,v)| \le C_\beta^{n+1}(n-1)!\,|r|^{-2-\beta}$ on $|r| \ge 1$ (since $|\partial_2 G_\beta(r,v)| \le C_\beta |r|^{-2-\beta}$ for $|v| \le 6$), so \eqref{eq:Dd_pol} differentiated in $X$ has $O_\beta(1)$ kernel integral uniformly in $d$. For $n = 1$, because $\int_E b'(y')\,dy' = 0$ by compact support of $b$, we rewrite
+\[
+\begin{aligned}
+\partial_X \mathcal{D}_d^{(1)}(Z)(X,y)
+&= \partial_X Z(X,y) \iint b'(y')\big(G_{\beta,d}^{\mathrm{cut}}(r,y-y') - G_{\beta,d}^{\mathrm{cut}}(r,0)\big)\,dr\,dy' \\
+&\qquad - \iint b'(y') G_{\beta,d}^{\mathrm{cut}}(r,y-y')\,\partial_X Z(X-r,y')\,dr\,dy'.
+\end{aligned}
+\]
+In the first term, $|G_{\beta,d}^{\mathrm{cut}}(r,y-y') - G_{\beta,d}^{\mathrm{cut}}(r,0)| \le C_\beta |r|^{-2-\beta}$ on $|r| \ge 1$ integrates to $O_\beta(1)$ uniformly in $d$. In the second term, applying $\partial_y$ (or taking the difference between $y_1, y_2 \in E$) hits only $G_{\beta,d}^{\mathrm{cut}}(r, y-y')$: on $|r| \ge 1$, $|\partial_2 G_{\beta,d}^{\mathrm{cut}}(r,v)| \le C_\beta |r|^{-2-\beta}$ integrates to $O_\beta(1)$ uniformly in $d$, while on $|r| \le 1$, using $\partial_y G_{\beta,d}^{\mathrm{cut}}(r,y-y') = -\partial_{y'} G_{\beta,d}^{\mathrm{cut}}(r,y-y')$ and integrating by parts in $y'$ (with no boundary terms since $b'$ is flat at $\partial E$) leaves $G_{\beta,d}^{\mathrm{cut}} \in L^1(B_1)$. This proves \eqref{eq:Dd_vert_unif} (and its $x = \lambda X$ version for $\lambda\partial_x \mathcal{D}_d(Z)$ when $\lambda |k| \le 1$).
+
+\emph{Step 3: Solving before $t_0$.}
+In $(t,X,y)$ variables, the graph equation driven by $V^e$ is
+\begin{equation}\label{eq:Ze_pde}
+(\partial_t + 2\chi X \partial_X) Z = \mathcal{G}_t(Z) := -b_*(y + Z)\partial_X Z + \nu \partial_X \mathcal{D}_d(Z) + V_2^e(t,X,y+Z) - V_1^e(t,X,y+Z)\partial_X Z.
+\end{equation}
+Put $\Lambda_1 := Q^{60000}/D$ and $\rho(t) := D Q^{-42000} g(t)^2 / \max_{u \le t} g(u)^2$. Let $P_{\Lambda_1}$ project onto $|\xi| \le \Lambda_1$, and let $\mathcal{S}(t,u)$ be the dilation propagator for $\partial_t + 2\chi X\partial_X$, which sends frequency $\xi$ to $\xi g(u)^2/g(t)^2$ and preserves the Fourier $L^1$ norm. By \eqref{eq:M_hyp1}, $\rho(t) g(u)^2/g(t)^2 \le \rho(u)$ for $u \le t$, and $D Q^{-42000}/L^2 \le \rho(t) \le D Q^{-42000}$. Solve the projected integral equation
+\begin{equation}\label{eq:Ze_int}
+Z_e(t) = \int_0^t \mathcal{S}(t,u) P_{\Lambda_1} \mathcal{G}_u\big(Z_e(u)\big)\,du
+\end{equation}
+on the subspace of functions supported in horizontal frequencies $|\xi| \le L^2 \Lambda_1$ with norm $\sup_{[0,t_0]} |\cdot|_{\rho(t), i}$.
+
+An input $\partial_X$ costs at most $L^2 \Lambda_1 \ll 1$, and a projected output $\partial_X$ costs at most $\Lambda_1$. By \eqref{eq:Dd_bound}, $\nu \partial_X \mathcal{D}_d$ has Lipschitz constant on a small fixed ball bounded by $C_i \nu \Lambda_1 d^{1-\beta} \le C_i Q^{60000} D^{-\beta} = o(1)$. For the composed fields $V^e(t,X,y+Z)$, expand $e^{i\eta Z}$ by its exponential series; since $\rho(t)\Lambda_0 \le Q^{-2000} \le 1$ and $|\eta| \le \Lambda_0 < 1$, Step~1 and the algebra property bound both the norm and Lipschitz constant of $V^e(\cdot, \cdot, y+Z)$ by $Q^{C_i} D^{-\frac{9}{10}\beta}$. Hence the time integral at $Z = 0$ has norm at most $Q^{C_i} D^{-\frac{9}{10}\beta}$, and the Lipschitz constant of \eqref{eq:Ze_int} is at most $Q^{C_i}(L^2 \Lambda_1 + \Lambda_1 d^{1-\beta} + D^{-\frac{9}{10}\beta}) = o(1)$. Banach's fixed-point theorem yields a unique solution $Z_e$ with $\sup_{[0,t_0]} |Z_e(t)|_{\rho(t), i} \le Q^{C_i} D^{-\frac{9}{10}\beta}$. Since $\mathcal{S}(t,u)$ is strongly continuous in Fourier $L^1(C^i(E))$ at fixed $L$, $Z_e$ satisfies $(\partial_t + 2\chi X\partial_X) Z_e = P_{\Lambda_1} \mathcal{G}_t(Z_e)$ pointwise.
+
+Using half of the weight $\rho(t)$ to absorb any fixed number of horizontal derivatives (including $\partial_X$ in $\partial_X \mathcal{D}_d$, at cost $\rho(t)^{-1} d^{1-\beta} \le L^2 Q^{42000} D^{-\beta} = o(1)$), the remaining half on $|\xi| > \Lambda_1$ supplies $\exp(-\rho(t)\Lambda_1/2) \le \exp(-Q^{18000}/(2L^2)) \ll e^{-10 \mathsf{M}'}$, proving \eqref{eq:We_eq} for $W_e = \theta_{Z_e}$ upon taking $i$ sufficiently large. Moreover, absorbing one horizontal derivative into $\frac{1}{2}\rho(t)$ immediately gives
+\begin{equation}\label{eq:dX_Ze}
+|\partial_X Z_e(t)|_{\frac{1}{2}\rho(t), i} \le \frac{2}{\rho(t)} |Z_e(t)|_{\rho(t), i} \le Q^{C'_i} D^{-1 - \frac{9}{10}\beta}.
+\end{equation}
+Subtracting \eqref{eq:Ze_int} at any two labels $y_1, y_2 \in E$ (or differentiating \eqref{eq:Ze_int} in $y$), every term in $\mathcal{G}_u(Z_e)$ contributes at most $Q^{C'_i} D^{-1 - \frac{9}{10}\beta}$: the shear and $V_1^e \partial_X Z_e$ terms carry $\partial_X Z_e$ (bounded by \eqref{eq:dX_Ze}), the self-induced term $\nu\partial_X \mathcal{D}_d(Z_e)$ is bounded uniformly in $d$ by \eqref{eq:Dd_vert_unif} and \eqref{eq:dX_Ze}, and $V_2^e(X, y + Z_e)$ carries a vertical frequency factor $\eta$ (bounded by \eqref{eq:dVtilde_fourier}). Integrating in $u \in [0, t_0]$ yields
+\begin{equation}\label{eq:Delta_Ze}
+\sup_{y_1, y_2 \in E} \big|Z_e(t,\cdot,y_1) - Z_e(t,\cdot,y_2)\big|_{\frac{1}{2}\rho(t), 0}
++ |\partial_y Z_e(t)|_{\frac{1}{2}\rho(t), i-1}
+\le Q^{C'_i} D^{-1 - \frac{9}{10}\beta}.
+\end{equation}
+
+\emph{Step 4: Periodization at $t_0$ and solving on $[s_0, 0]$.}
+Multiply $Z_e(t_0, X, y)$ and $\nu(t)^{-1} V^e(t, X, Y)$ ($t \ge t_0$) by $\varrho(X/R_b)$, change variables to $x = \lambda(t) X$, extend $2\pi N$-periodically in $x$ (which fits well inside one period by \eqref{eq:Mprime_N}), and retain only horizontal frequencies $k \in N^{-1}\mathbb{Z}$ with $|k| \le \Lambda_2 := Q^{70000}/D$. Call the results $Z_i$ and $\Phi$, respectively. Since $\nu(t)^{-1} \le Q^{1500}$ on $[t_0, T]$, each single input frequency $\xi$ contributes to mode $k$ at most $C(\lambda R_b / N)\exp(-c\sqrt{R_b|\lambda k - \xi|})$ times its amplitude. On discarded modes $|k| > \Lambda_2$, we have $|\lambda k - \xi| \ge \frac{1}{2}\lambda |k|$ (since $|\xi| \le L^2 \Lambda_1$ and $\lambda \ge c > 0$) and $\sqrt{R_b \lambda \Lambda_2} \ge c Q^{35000} \gg 10 \mathsf{M}'$, so the tail is $O(e^{-10 \mathsf{M}'})$ in every fixed derivative, proving \eqref{eq:Phi_match} and matching $Z_i$ to $Z_e(t_0)$ on $|X| \le R_b/2$ up to $O(e^{-10 \mathsf{M}'})$. On retained modes, summing the prefactor costs at most $C \lambda R_b(\Lambda_2 + 1/N) \le Q^{C/\beta}$, giving Fourier-$L^1$ norms bounded by $Q^{C_i/\beta} D^{-\frac{9}{10}\beta}$ for $Z_i$ and $\Phi$, and by $Q^{C_i/\beta} D^{-1 - \frac{9}{10}\beta}$ for $\nabla_{x,Y}\Phi$ and $\sup_{y_1, y_2 \in E} |Z_i(\cdot, y_1) - Z_i(\cdot, y_2)|$ (using \eqref{eq:dVtilde_fourier} and \eqref{eq:Delta_Ze}). This completes \eqref{eq:Ve_Phi_bounds}.
+
+Finally, on $[s_0, 0]$ solve the projected integral equation for $(Z_b)_s = P_{\Lambda_3} \mathcal{F}(Z_b)$, $Z_b(s_0) = Z_i$, with $\Lambda_3 := Q^{90000}/D$ and constant analytic weight $\rho_{\mathrm{late}} := D Q^{-72000}$ in the $x$-Fourier series. Here $\rho_{\mathrm{late}} \Lambda_2 \le Q^{-2000} \le 1$, and every retained physical frequency satisfies $\lambda |k| \le \lambda(t_0) \Lambda_3 = Q^{90000 + 3000/\beta}/D \ll 1$, so \eqref{eq:Dd_bound} applies with $\lambda \Lambda_3 d^{1-\beta} \le Q^{90000 + 3000/\beta} D^{-\beta} = o(1)$. Because $|s_0| \le Q^2$ and $\widehat{B} \le Q^{1500}$, the same contraction yields a unique solution $Z_b$ with $\sup_{[s_0, 0]} |Z_b(s)|_{\rho_{\mathrm{late}}, i} \le Q^{C_i/\beta} D^{-\frac{9}{10}\beta}$. The projection error costs $\exp(-\rho_{\mathrm{late}}\Lambda_3/2) = \exp(-Q^{18000}/2) \ll e^{-10 \mathsf{M}'}$, proving \eqref{eq:Zb_bounds} and \eqref{eq:Zb_Ze_match}. Exactly as in \eqref{eq:dX_Ze}--\eqref{eq:Delta_Ze}, absorbing $\partial_x$ into $\frac{1}{2}\rho_{\mathrm{late}}$ gives $|\partial_x Z_b|_{\frac{1}{2}\rho_{\mathrm{late}}, i} \le Q^{C'_i/\beta} D^{-1 - \frac{9}{10}\beta}$, and subtracting the $[s_0,0]$ integral equation at $y_1, y_2 \in E$ (and differentiating in $y$) using \eqref{eq:Ve_Phi_bounds}, \eqref{eq:Dd_vert_unif}, and the inherited bound on $Z_i$ from \eqref{eq:Delta_Ze} proves \eqref{eq:Zb_grad_bounds}.
+
+Continuous dependence on compact sets of histories follows by iterating \eqref{eq:Ze_int} and its $[s_0,0]$ counterpart from zero: at fixed $L$, all frequency supports are bounded and dilations converge strongly in Fourier $L^1$, so the iterates converge uniformly on compact sets of inputs.
+\end{proof}
+
+\section{The solution in the strip and proof of Proposition~\ref{prop:strip}}\label{sec:return}
+
+We now assemble the full strip solution $W$ of Proposition~\ref{prop:strip} across $[t_0, T]$ and $[0, t_0]$.
+
+\subsection{Slow phase modulation and exact solution on the long cylinder}\label{subsec:long-cyl}
+
+Let $N, Z_b, \Phi$ be as in Lemma~\ref{lem:cutoff_cyl}, and let $Z_p$ be the $2\pi$-periodic short-period solution of Section~\ref{subsec:short-period} (repeated $N$ times to obtain a $2\pi N$-periodic function of $x$). Multiply $V_1$ by $\varrho(X/R_b)\,\varrho(Y/R_b)$, divide by $\nu$, express in $x = \lambda X$, and extend $2\pi N$-periodically to obtain an odd field $\Psi$ satisfying, by \eqref{eq:V_bounds} and \eqref{eq:s_bounds},
+\begin{equation}\label{eq:Psi_bound}
+\|\Psi\|_{C^m} \le Q^{C_m} e^{-c_1 L}.
+\end{equation}
+Throughout this subsection, $\mathcal{F}$ denotes the graph right-hand side \eqref{eq:graph-evol} on the long cylinder of period $2\pi N$ with the cutoff kernel $K_{\beta,d}$, exact shear $\widehat{B}$, and prescribed field $\Phi + \Psi$. Write $\mathcal{F}_{\mathrm{self},d}(Z)$ and $\mathcal{F}_{\mathrm{self},\infty}(Z)$ for the self-induced part of \eqref{eq:graph-evol} with the cutoff kernel $K_{\beta,d}$ and the full planar kernel $K_\beta$, respectively.
+
+A direct ansatz $Z_b + Z_p$ would leave an $O(D^{-\frac{9}{10}\beta})$ residual in $C^m$ from the shear cross term $-\lambda \widehat{B} Z_b (Z_p)_x$, the drift $-\lambda \Phi_1 (Z_p)_x$, and the $n = 1$ tail of $(\mathcal{F}_{\mathrm{self},d} - \mathcal{F}_{\mathrm{self},\infty})(Z_p)$, which after multiplication by $\sqrt{N} = D^{\frac{1}{2}+o(1)}$ ($\le D^{0.51}$) would cause the crude $C^m$-to-$H^m$ upper bound to fail to be small when $\beta \le \frac{5}{9}$. We eliminate every $O(D^{-\frac{9}{10}\beta})$ residual uniformly for all $\beta \in (0,1)$ by combining two exact properties: (i) $2\pi$-periodicity of $Z_p$ sharpens its kernel tail from $d^{-\beta}$ to $d^{-1-\beta}$, and (ii) because $Z_b$ and $\Phi_1$ are independent of $y$ up to $O(D^{-1-\frac{9}{10}\beta})$ by \eqref{eq:Ve_Phi_bounds} and \eqref{eq:Zb_grad_bounds}, their leading effect on $Z_p$ is a pure Galilean horizontal phase shift.
+
+First, we prove the sharpened tail estimate on $Z_p$: for every fixed $m \ge 8$,
+\begin{equation}\label{eq:Zp_sharp_tail}
+\big\|(\mathcal{F}_{\mathrm{self},d} - \mathcal{F}_{\mathrm{self},\infty})(Z_p)\big\|_{C^m}
+\le Q^{C_m/\beta} d^{-1-\beta} \|Z_p\|_{C^{m+2}}.
+\end{equation}
+Indeed, expand $(\mathcal{V}_d - \mathcal{V}_{\mathrm{full}})(Z_p)$ via the polarized multilinear formula \eqref{eq:V-multilin} in physical horizontal variable $X = x/\lambda$. On the flat term ($n = 0$), Lemma~\ref{lem:kernel_est} already gives $O(d^{-1-\beta})$. For $n \ge 1$, the kernel difference $K_\beta - K_{\beta,d}$ vanishes on $|z_1| \le d/2$ (as $|z_2| \le 6 < d/2$):
+\begin{itemize}
+\item For the horizontal component $\mathcal{V}_1 = -\partial_2 G_\beta$, $|\partial_2^n((1-\varrho(z_1/d))G_\beta(z_1, z_2))| \le C_\beta^{n+1} n! |z_1|^{-2-\beta}$ for every $n \ge 1$ (for $n = 1$, $|\partial_2 G_\beta| = \beta c_{2,\beta}|z_2|\,|z|^{-2-\beta} \le C_\beta |z_1|^{-2-\beta}$), which integrates over $|z_1| \ge d/2$ to $O(d^{-1-\beta})$.
+\item For the vertical component $\mathcal{V}_2 = \partial_1 G_\beta$ at degree $n \ge 2$, $|\partial_2^{n-1}\partial_1((1-\varrho(z_1/d))G_\beta)| \le C_\beta^{n+1} n!(|z_1|^{-n-\beta} + d^{-1}|z_1|^{-2-\beta}\mathbf{1}_{|z_1|\le d})$ (using $|\partial_2 G_\beta| \lesssim |z_1|^{-2-\beta}$ when $n = 2$), which also integrates over $|z_1| \ge d/2$ to $O(d^{-1-\beta})$.
+\item For the sole remaining term ($\mathcal{V}_2$ at $n = 1$), the kernel $\partial_1((1-\varrho(z_1/d))G_\beta(z_1, z_2))$ is odd in $z_1$, so its horizontal integral vanishes identically against $Z_p(X, y)$ and against the $x$-mean $\overline{Z}_{p,0}(y')$ of $Z_p(X - z_1, y')$. Letting $P_p(X', y')$ be the unique mean-zero $2\pi/\lambda$-periodic horizontal antiderivative of $Z_p - \overline{Z}_{p,0}$ ($\|P_p\|_{C^m} \le C \lambda^{-1}\|Z_p\|_{C^m}$) and integrating once by parts in $z_1$ replaces $\partial_1((1-\varrho(z_1/d))G_\beta)$ by $\partial_1^2((1-\varrho(z_1/d))G_\beta)$, whose $L^1(|z_1|\ge d/2)$ norm is $O_\beta(d^{-1-\beta})$.
+\end{itemize}
+Returning to $x = \lambda X$ (at cost $Q^{C_m/\beta}$) proves \eqref{eq:Zp_sharp_tail}.
+
+Second, fix a label $y_0 \in E_+$ (say the left endpoint $y_0 = 1$) and define the $y$-independent horizontal profiles
+\[
+\bar{Z}_b(s,x) := \frac{1}{2}\big(Z_b(s,x,y_0) + Z_b(s,x,-y_0)\big), \qquad
+\bar{\Phi}_1(s,x) := \frac{1}{2}\big(\Phi_1(s,x,y_0) + \Phi_1(s,x,-y_0)\big).
+\]
+Because $Z_b(s,-x,-y) = -Z_b(s,x,y)$ and $\Phi_1(s,-x,-Y) = -\Phi_1(s,x,Y)$, both $\bar{Z}_b$ and $\bar{\Phi}_1$ are real-valued, $2\pi N$-periodic, and \emph{odd} in $x$. Write $\widetilde{Z}_b(s,x,y) := Z_b(s,x,y) - \bar{Z}_b(s,x)$. By \eqref{eq:Ve_Phi_bounds} and \eqref{eq:Zb_grad_bounds},
+\begin{equation}\label{eq:Zbar_bounds}
+\|\widetilde{Z}_b\|_{C^m} + \|\partial_x \bar{Z}_b\|_{C^m} + \|\Phi_1(\cdot,\cdot,y+Z_b) - \bar{\Phi}_1\|_{C^m} + \|\partial_x \bar{\Phi}_1\|_{C^m}
+\le Q^{C_m/\beta} D^{-1 - \frac{9}{10}\beta}.
+\end{equation}
+Define the slow horizontal phase shift
+\begin{equation}\label{eq:phib_def}
+\varphi_b(s,x) := -\int_s^0 \lambda(u)\Big(\widehat{B}(u)\bar{Z}_b(u,x) + \bar{\Phi}_1(u,x)\Big)\,du \qquad (s \in [s_0, 0]).
+\end{equation}
+Then $\varphi_b$ is real-valued, $2\pi N$-periodic and odd in $x$, vanishes at $s = 0$, satisfies $\partial_s \varphi_b = \lambda(\widehat{B}\bar{Z}_b + \bar{\Phi}_1)$, and by \eqref{eq:s0_size}, \eqref{eq:Ve_Phi_bounds}, \eqref{eq:Zb_bounds}, and \eqref{eq:Zbar_bounds} obeys
+\begin{equation}\label{eq:phib_bounds}
+\|\varphi_b\|_{C^m} \le Q^{C_m/\beta} D^{-\frac{9}{10}\beta}, \qquad
+\|\partial_x \varphi_b\|_{C^m} \le Q^{C_m/\beta} D^{-1 - \frac{9}{10}\beta}.
+\end{equation}
+Define the phase-modulated wave and composite reference graph on the long cylinder by
+\begin{equation}\label{eq:Z_ansatz}
+\widetilde{Z}_p(s,x,y) := Z_p\big(s,\, x - \varphi_b(s,x),\, y\big), \qquad Z := Z_b + \widetilde{Z}_p.
+\end{equation}
+Since $\varphi_b(s,-x) = -\varphi_b(s,x)$ and $Z_p$ is odd under $(x,y)\mapsto(-x,-y)$, $\widetilde{Z}_p$ and $Z$ are real-valued, $2\pi N$-periodic in $x$, and odd under $(x,y) \mapsto (-x,-y)$.
+
+We claim that, taking sufficiently many fixed derivatives in $Z_b$ and $Z_p$,
+\begin{equation}\label{eq:long_cyl_res}
+\|\mathcal{F}(Z) - Z_s\|_{W_*, H^m; [s_0,0]} \le D^{-1/3}
+\end{equation}
+(using $\omega$ on $I$, and even the stronger unweighted norm on $J$). To prove \eqref{eq:long_cyl_res}, compute
+\[
+\partial_s \widetilde{Z}_p(s,x,y)
+= (\partial_s Z_p)(s, x-\varphi_b, y) - \lambda\big(\widehat{B}\bar{Z}_b + \bar{\Phi}_1\big)(\partial_x Z_p)(s, x-\varphi_b, y)
+\]
+and subtract the equation for $Z_b$ (with $\Phi$ and $K_{\beta,d}$) and the equation for $Z_p$ evaluated at $(s, x-\varphi_b(s,x), y)$ (with full kernel $K_\beta$ and $\Phi = 0$). We bound each resulting term:
+\begin{enumerate}
+\item[(a)] {\emergencystretch=5em The residual of $Z_b$ in \eqref{eq:Zb_bounds} and all $\Psi$-terms from \eqref{eq:Psi_bound} contribute at most $Q^{C_m}\sqrt{N} e^{\alpha_0 L}(e^{-\mathsf{M}'} + e^{-c_1 L}) \ll D^{-1}$ in the $W_*$-weighted $H^m$ norm (since $\alpha_0 < c_1/4$ and $\exp(c_1 L) \gg D^2$ by \eqref{eq:hierarchy}).\par}
+\item[(b)] In the shear and $\Phi$-drift cross terms, the leading term $-\lambda(\widehat{B}\bar{Z}_b + \bar{\Phi}_1)(\partial_x Z_p)(x-\varphi_b)$ cancels identically against $-\partial_s \varphi_b \cdot (\partial_x Z_p)(x-\varphi_b)$. The remaining cross terms all contain a factor of $\widetilde{Z}_b$, $\partial_x Z_b$, $\partial_x \varphi_b$, $\Phi_1(y+Z_b) - \bar{\Phi}_1$, or $\partial_Y \Phi$ multiplied by $\widetilde{Z}_p$ or $\partial_x \widetilde{Z}_p$; by \eqref{eq:Ve_Phi_bounds}, \eqref{eq:Zbar_bounds}, and \eqref{eq:phib_bounds}, their $C^m$ norm is bounded by $Q^{C_m/\beta} D^{-1-\frac{9}{10}\beta} \|Z_p\|_{C^{m+2}}$.
+\item[(c)] For the phase-shift commutator $\mathcal{F}_{\mathrm{self},\infty}(\widetilde{Z}_p)(x,y) - \mathcal{F}_{\mathrm{self},\infty}(Z_p)(x-\varphi_b, y)$, note first that $\partial_x\widetilde{Z}_p = (1 - \partial_x\varphi_b)(\partial_x Z_p)(x - \varphi_b)$ contributes an extra drift term $\lambda \mathcal{V}_1(\widetilde{Z}_p)(\partial_x\varphi_b)(\partial_x Z_p)(x-\varphi_b)$ of size $Q^{C_m/\beta} D^{-1-\frac{9}{10}\beta}\|Z_p\|_{C^{m+2}}$. In the integral \eqref{eq:V-multilin}, change the integration variable to $u' := x' - \varphi_b(s,x')$ (with $u := x - \varphi_b(s,x)$). Then $\widetilde{Z}_p(x,y) - \widetilde{Z}_p(x',y') = Z_p(u,y) - Z_p(u',y')$ identically, the Jacobian satisfies $dx'/du' - 1 = O_{C^m}(\|\partial_x\varphi_b\|_{C^m})$, and the horizontal kernel displacement satisfies $x - x' = (u - u')(1 + \Psi_b(s,u,u'))$ with $\|\Psi_b\|_{C^m} \le C_m\|\partial_x\varphi_b\|_{C^m}$ uniformly in $(u,u')$ (by the fundamental theorem of calculus applied to the inverse diffeomorphism $u \mapsto x$). Since $z_1\partial_1 \partial_2^{n-1} K_\beta(z)$ obeys the same homogeneous bound $C_\beta^{n+1} n! |z|^{-n-\beta}$ as $\partial_2^{n-1} K_\beta(z)$, the commutator is bounded in $C^m$ by $Q^{C_m/\beta} \|\partial_x\varphi_b\|_{C^{m+2}} \|Z_p\|_{C^{m+2}} \le Q^{C'_m/\beta} D^{-1-\frac{9}{10}\beta}\|Z_p\|_{C^{m+2}}$.
+\item[(d)] For the kernel tail $(\mathcal{F}_{\mathrm{self},d} - \mathcal{F}_{\mathrm{self},\infty})(\widetilde{Z}_p)$, combining \eqref{eq:Zp_sharp_tail} with the same $u' = x' - \varphi_b(x')$ comparison on the discarded cutoff kernel (where the phase commutator contributes at most $Q^{C_m/\beta}\|\partial_x\varphi_b\|_{C^{m+2}} d^{-\beta}\|Z_p\|_{C^{m+2}} \le Q^{C'_m/\beta} D^{-1-\frac{9}{10}\beta} d^{-\beta}\|Z_p\|_{C^{m+2}} \le Q^{C''_m/\beta} d^{-1-\beta}\|Z_p\|_{C^{m+2}}$) yields $Q^{C_m/\beta} d^{-1-\beta} \|Z_p\|_{C^{m+2}}$.
+\item[(e)] Split the self-induced cross term $\mathcal{F}_{\mathrm{self},d}(Z_b + \widetilde{Z}_p) - \mathcal{F}_{\mathrm{self},d}(Z_b) - \mathcal{F}_{\mathrm{self},d}(\widetilde{Z}_p)$ into its vertical-velocity part $\mathcal{V}_2(Z_b + \widetilde{Z}_p) - \mathcal{V}_2(Z_b) - \mathcal{V}_2(\widetilde{Z}_p)$ and its horizontal-transport part $-\lambda \mathcal{V}_1(Z_b + \widetilde{Z}_p)\partial_x(Z_b + \widetilde{Z}_p) + \lambda \mathcal{V}_1(Z_b)\partial_x Z_b + \lambda \mathcal{V}_1(\widetilde{Z}_p)\partial_x \widetilde{Z}_p$ (both with cutoff kernel $K_{\beta,d}$). In the vertical-velocity part, both degree $0$ ($\mathcal{V}_2(0) = 0$) and degree $1$ cancel identically, so every remaining multilinear term has degree $n \ge 2$ and contains at least one factor of $Z_b = \bar{Z}_b + \widetilde{Z}_b$ and at least one factor of $\widetilde{Z}_p$. Terms containing $\widetilde{Z}_b$ are bounded by $Q^{C_m/\beta} D^{-1-\frac{9}{10}\beta}\|Z_p\|_{C^{m+2}}$ via Lemma~\ref{lem:kernel_est} and \eqref{eq:Zbar_bounds}. Terms containing $\bar{Z}_b$ have $\Delta_z \bar{Z}_b = \bar{Z}_b(x) - \bar{Z}_b(x - \lambda z_1)$, bounded by $\lambda |z_1|\,\|\partial_x \bar{Z}_b\|_\infty$: on $|z| \le 1$, the $n$ differences cancel $|z|^{-n-\beta}$ to $|z|^{-\beta} \in L^1(B_1)$; on $|z| \ge 1$ ($|z_2| \le 6$), bounding one $\Delta_z \bar{Z}_b$ by $\lambda|z_1|\|\partial_x\bar{Z}_b\|_\infty$ and the remaining $n - 1$ differences by $2\|f_i\|_\infty$ leaves $|z_1|^{-(n-1)-\beta} \le |z_1|^{-1-\beta} \in L^1(|z_1|\ge 1)$ uniformly in $d$ (for every $n \ge 2$). Summing over $n \ge 2$ yields $Q^{C_m/\beta} D^{-1-\frac{9}{10}\beta}\|Z_p\|_{C^{m+2}}$. For the remaining quasilinear horizontal-transport interaction, define the genuine mixed difference
+\[
+\mathcal{C}_1(Z_b, \widetilde{Z}_p) := \mathcal{V}_1(Z_b + \widetilde{Z}_p) - \mathcal{V}_1(Z_b) - \mathcal{V}_1(\widetilde{Z}_p) + \mathcal{V}_1(0),
+\]
+which consists solely of multilinear terms of degree $n \ge 2$ containing both $Z_b$ and $\widetilde{Z}_p$ (the flat velocity $\mathcal{V}_1(0)$ cancels identically), and observe the exact algebraic identity
+\begin{align*}
+&-\lambda \mathcal{V}_1(Z_b + \widetilde{Z}_p)\partial_x(Z_b + \widetilde{Z}_p) + \lambda \mathcal{V}_1(Z_b)\partial_x Z_b + \lambda \mathcal{V}_1(\widetilde{Z}_p)\partial_x \widetilde{Z}_p\\
+&\qquad = -\lambda \mathcal{C}_1(Z_b, \widetilde{Z}_p)\partial_x(Z_b + \widetilde{Z}_p) - \lambda\big(\mathcal{V}_1(\widetilde{Z}_p) - \mathcal{V}_1(0)\big)\partial_x Z_b - \lambda\big(\mathcal{V}_1(Z_b) - \mathcal{V}_1(0)\big)\partial_x \widetilde{Z}_p.
+\end{align*}
+The first term obeys the identical $Q^{C_m/\beta} D^{-1-\frac{9}{10}\beta}\|Z_p\|_{C^{m+2}}$ bound just established for the multilinear cross terms, the second term directly carries $\partial_x Z_b$, and in the third term every degree $n \ge 1$ of $\mathcal{V}_1(Z_b) - \mathcal{V}_1(0)$ has kernel $|\partial_2^n G_{\beta,d}^{\mathrm{cut}}| \le C_\beta^{n+1} n!\,|z_1|^{-2-\beta}$ on $|z_1| \ge 1$; splitting $Z_b = \bar{Z}_b + \widetilde{Z}_b$ and bounding $\Delta_z\bar{Z}_b$ by $\lambda|z_1|\|\partial_x\bar{Z}_b\|_\infty$ again leaves $|z_1|^{-1-\beta} \in L^1(|z_1|\ge 1)$ uniformly in $d$, yielding $\|\mathcal{V}_1(Z_b) - \mathcal{V}_1(0)\|_{C^m} \le Q^{C_m/\beta} D^{-1-\frac{9}{10}\beta}$ and hence the same bound $Q^{C_m/\beta} D^{-1-\frac{9}{10}\beta}\|Z_p\|_{C^{m+2}}$.
+\end{enumerate}
+Since $d^{-1-\beta} = (100\mathsf{M})^{1+\beta} D^{-1-\beta} \le Q^{C/\beta} D^{-1-\frac{9}{10}\beta}$, collecting (b)--(e) gives a pointwise $C^m$ bound $Q^{C_m/\beta} D^{-1-\frac{9}{10}\beta} \|Z_p\|_{C^{m+2}}$. By \eqref{eq:Zp_I}--\eqref{eq:Zp_J}, $\|Z_p\|_{C^{m+2}}$ carries the factor $\omega(s)$ on $I$ and $C r(s)$ on $J$. Converting $C^m$ to $H^m$ on the cylinder of period $2\pi N$ multiplies by $C_m \sqrt{N} \le C_m D^{0.51}$, producing
+\[
+Q^{C_m/\beta} \sqrt{N} D^{-1-\frac{9}{10}\beta}
+\le Q^{C'_m/\beta} D^{0.51 - 1 - \frac{9}{10}\beta}
+= Q^{C'_m/\beta} D^{-0.49 - \frac{9}{10}\beta}
+\le D^{-1/3}
+\]
+for every $\beta \in (0,1)$, proving \eqref{eq:long_cyl_res}.
+
+We now verify the reference hypotheses for Lemma~\ref{lem:join_IJ} and Section~\ref{subsec:iteration}: on $I$, \eqref{eq:I_ref_small} holds by \eqref{eq:Zb_bounds}, \eqref{eq:Zp_I}, \eqref{eq:phib_bounds}, and \eqref{eq:Psi_bound}; on $J$, write $Z = r Z_1 + (Z - r Z_1)$, where by \eqref{eq:Zb_bounds}, \eqref{eq:Zp_J}, and \eqref{eq:phib_bounds},
+\[
+\begin{aligned}
+\|Z - r Z_1\|_{C^{m+2}} &\le \|Z_b\|_{C^{m+2}} + \|\widetilde{Z}_p - Z_p\|_{C^{m+2}} + \|Z_p - r Z_1\|_{C^{m+2}} \\
+&\le Q^{C_m/\beta} D^{-\frac{9}{10}\beta} + C_m L^{-10} r_0 \ll L^{-(2 a_\beta + 4)},
+\end{aligned}
+\]
+verifying \eqref{eq:ref-J} (with $d^{-\beta} \ll L^{-(2a_\beta + 4)}$). Apply Lemma~\ref{lem:join_IJ} and the nonlinear iteration \eqref{eq:picard} with weight $\omega_0 = W_*$, $M_0 = \max W_* = e^{(\log Q)^2} = D^{o(1)}$, $K_m \le Q^{C_m}$, $d_0 \le D^{-1/3}$, and ball radius $b := D^{-1/4}$. By \eqref{eq:hierarchy}, $K_m d_0 \ll b$ and $K_m^2 M_0 b \ll 1$, so we obtain an exact real odd solution of \eqref{eq:graph-evol} on the long cylinder:
+\begin{equation}\label{eq:Zplus}
+Z_+ := Z_b + \widetilde{Z}_p + f, \qquad \|f\|_{W_*, H^m; [s_0,0]} \le D^{-1/4}.
+\end{equation}
+Since Sobolev embedding on the cylinder is uniform in $N \ge 1$, \eqref{eq:Zp_I}, \eqref{eq:Zp_J}, \eqref{eq:phib_bounds}, and \eqref{eq:Zplus} imply, at every fixed order $i$,
+\begin{align}
+\|Z_+(s) - Z_b(s)\|_{C^i} &\le \omega(s)\big(Q^{C_i} r_e + C_i D^{-1/4}\big) && (s \in I), \label{eq:Zplus_I}\\
+\|Z_+(s) - r(s) Z_1\|_{C^i} &\le C_i L^{-10} r(s) + D^{-\beta/5} && (s \in J). \label{eq:Zplus_J}
+\end{align}
+Define $W_+(t,X,Y)$ for $t \in [t_0, T]$ from $Z_+(s(t), \lambda(t) X, y)$ via \eqref{eq:theta-Z}. Then $0 \le W_+ \le 1$, $W_+ = 1$ for $|Y| \le 3/4$, $W_+ = 0$ for $|Y| \ge 2$, and \eqref{eq:W_res} holds on $\Omega_{3D}$ for $t \in [t_0, T]$ by \eqref{eq:Phi_match} and the definition of $\Psi$. At $t = t_0$, using \eqref{eq:Zb_Ze_match}, \eqref{eq:Zplus_I}, and $\omega(s_0) = e^{-\alpha_0 L}$ (with $1 + (Z_+)_y \ge 1/2$ and a factor $Q^{C_i/\beta}$ from returning to physical derivatives in $X$), we obtain
+\begin{equation}\label{eq:Wplus_t0}
+\|W_+(t_0) - W_e(t_0)\|_{C^i(\{|X| \le R_b/3\})} \le e^{-\alpha_0 L / 2}.
+\end{equation}
+
+\subsection{Returning to time zero}\label{subsec:return-zero}
+
+We now work on the whole plane $\mathbb{R}^2$ in $(X,Y)$ variables on the early interval $[0, t_0]$. Let $W_e$ be as in Lemma~\ref{lem:cutoff_cyl}, and set $V^1(t,X,Y) := V_1(t,X,Y)\,\varrho(X/R_b)\,\varrho(Y/R_b)$, which satisfies $\|V^1\|_{C^m} \le C_m e^{-c_1 L}$ and $\|V^1\|_{H^m(\mathbb{R}^2)} \le e^{-c_1 L + C_m l}$ (since $R_b \le e^{Cl}$). Prescribe the terminal correction
+\[
+u(t_0, X, Y) := \varrho(4X/R_b)\big(W_+(t_0, X, Y) - W_e(t_0, X, Y)\big),
+\]
+so that $W_e(t_0) + u(t_0)$ is a convex combination of $W_+(t_0)$ and $W_e(t_0)$ agreeing with $W_+(t_0)$ on $|X| \le R_b/8$, supported in $\{|Y| \le 2\}$, and satisfying $\|u(t_0)\|_{H^m(\mathbb{R}^2)} \le e^{-\alpha_0 L/2 + C_m l}$ by \eqref{eq:Wplus_t0}. We solve backwards on $[0, t_0]$ the nonlinear transport problem
+\begin{equation}\label{eq:back_u}
+\mathcal{T} u = -(V^1 + \nu K_{\beta,d} u) \cdot \nabla W_e, \qquad
+\mathcal{T} := \mathcal{L}_M + \big(V^e + V^1 + \nu K_{\beta,d}(W_e + u)\big) \cdot \nabla,
+\end{equation}
+where all spatial derivatives in Sections~\ref{subsec:return-zero}--\ref{subsec:exact-range} are in $(X,Y)$.
+
+\begin{lemma}[Backward transport on ${[0,t_0]}$ with strip-support Schur bound]\label{lem:return_zero}
+For every fixed integer $m \ge 6$, if $L$ is sufficiently large (depending on $m$ and $\beta$), \eqref{eq:back_u} admits a unique solution $u \in C([0,t_0]; H^m(\mathbb{R}^2))$ supported in $\{|Y| \le 3\}$ and satisfying
+\begin{equation}\label{eq:u_early_bound}
+\sup_{0 \le t \le t_0} \|u(t)\|_{H^m(\mathbb{R}^2)} \le e^{-c_3 L},
+\end{equation}
+with $c_3 := \alpha_0 / 8 > 0$ independent of $m$.
+\end{lemma}
+
+\begin{proof}
+At fixed $L$ (hence fixed $d$), Lemma~\ref{lem:op_bounds}(4) gives $\|k_{\beta,d}\|_{L^1(\mathbb{R}^2)} \le C_\beta d^{1-\beta} < \infty$, so $K_{\beta,d}$ is bounded on $H^m(\mathbb{R}^2)$ uniformly on compact time intervals after conjugating out the linear flow of $\mathcal{L}_M$. Standard Picard iteration for transport equations therefore yields local well-posedness backwards from $t_0$ in $H^m(\mathbb{R}^2)$ with continuation as long as $\|u(t)\|_{H^m(\mathbb{R}^2)}$ remains bounded.
+
+To establish a uniform-in-$L$ bound independent of $d^{1-\beta}$, set
+\begin{equation}\label{eq:early_weights}
+G_* := \max_{[0,t_0]} g, \qquad
+\mathcal{A}(t) := \frac{g(t)^2}{G_*^2}, \qquad
+C_0(t) := Q^{-610} \max_{0 \le t' \le t} \mathcal{A}(t'), \qquad
+D_{ij} := \mathcal{A}^i C_0^j \partial_X^i \partial_Y^j,
+\end{equation}
+and define the weighted Sobolev norm
+\[
+N(t) := g(t)^{-1}\left(\sum_{i+j \le m} \|D_{ij} u(t)\|_{L^2(\mathbb{R}^2)}^2\right)^{1/2}.
+\]
+Both $\mathcal{A}$ and $C_0$ lie in $[e^{-Cl}, 1]$ and satisfy $C_0/\mathcal{A} \le Q^{-610} L^2$, $\mathcal{A}/C_0 \le Q^{610}$, $\mathcal{A}'/\mathcal{A} = 2\chi$, and $C_0' \ge 0$ a.e.\ (as a running maximum).
+
+Consider the bootstrap hypotheses on an interval $[t_*, t_0]$:
+\begin{equation}\label{eq:early_boot}
+\sup_{t \in [t_*, t_0]} N(t) \le e^{-\alpha_0 L / 4}, \qquad
+\operatorname{supp}\big(u(t)\big) \subset \{|Y| \le 3\} \quad (\forall\, t \in [t_*, t_0]).
+\end{equation}
+Both hold at $t = t_0$ since $N(t_0) \le e^{-\alpha_0 L/2 + C_m l}$ and $\operatorname{supp}(u(t_0)) \subset \{|Y| \le 2\}$.
+
+Because $W_e(t, X, Y)$ vanishes for $|Y| \ge 2$ (Lemma~\ref{lem:cutoff_cyl}), and $u(t)$ is supported in $\{|Y| \le 3\}$ under \eqref{eq:early_boot}, the uniform-in-$d$ horizontal-strip Schur bound \eqref{eq:strip_schur} gives, with constants $C_{\beta,m}$ completely independent of $d$:
+\begin{align}
+\|K_{\beta,d} W_e\|_{C^m(\mathbb{R}^2)} &\le C_{\beta,m} \|W_e\|_{C^m(\mathbb{R}^2)} \le C_{\beta,m}, \label{eq:Kd_We_unif}\\
+\|D_{ij}(K_{\beta,d} u)\|_{L^2(\{|Y|\le 3\})} &\le C_\beta \|D_{ij} u\|_{L^2(\mathbb{R}^2)}, \label{eq:Kd_u_L2}\\
+\|K_{\beta,d} u\|_{L^\infty(\mathbb{R}^2)} &\le C_\beta \|u\|_{L^\infty(\mathbb{R}^2)} \le C_\beta \|u\|_{H^2(\mathbb{R}^2)} \le C_\beta e^{C l} N(t), \label{eq:Kd_u_Linf}
+\end{align}
+where \eqref{eq:Kd_We_unif} and \eqref{eq:Kd_u_Linf} hold on all of $\mathbb{R}^2$ because $\sup_{Y \in \mathbb{R}} \int_{|Y'|\le 3} |Y - Y'|^{-\beta}\,dY' = \frac{2\cdot 3^{1-\beta}}{1-\beta} = O_\beta(1)$, and \eqref{eq:Kd_u_L2} uses the fact that $D_{ij}$ commutes with convolution by $K_{\beta,d}$ and preserves support in $\{|Y| \le 3\}$.
+
+First, we verify the support confinement in \eqref{eq:early_boot} with strict margin. Since $\mathcal{L}_M$ has zero $\partial_Y$-component, the vertical speed of every trajectory of $\mathcal{T}$ on $[t_*, t_0]$ is bounded by
+\[
+\|V^e\|_\infty + \|V^1\|_\infty + \nu\big(\|K_{\beta,d} W_e\|_\infty + \|K_{\beta,d} u\|_\infty\big)
+\le C_\beta \Big(Q^{C/\beta} D^{-\frac{9}{10}\beta} + e^{-c_1 L} + Q^{-1496}\Big)
+\]
+by \eqref{eq:nu_early}, \eqref{eq:Ve_Phi_bounds}, \eqref{eq:early_boot}, \eqref{eq:Kd_We_unif}, and \eqref{eq:Kd_u_Linf}. Integrating over $[t_*, t_0]$ ($T \le Q^2$) bounds the total vertical displacement along every trajectory by $o(1) < \frac{1}{2}$. Because both the terminal datum $u(t_0)$ and the source $-(V^1 + \nu K_{\beta,d} u)\cdot\nabla W_e$ are supported in $\{|Y| \le 2\}$, the transport equation \eqref{eq:back_u} implies $\operatorname{supp}(u(t)) \subset \{|Y| \le 5/2\}$ for all $t \in [t_*, t_0]$.
+
+Second, we compute the backward energy differential inequality for $N(t)$ on $[t_*, t_0]$. Commuting $\mathcal{L}_M$ through $D_{ij}$ produces $-2i\chi D_{ij} u$ (which cancels $\partial_t \mathcal{A}^i$), $j(C_0'/C_0) D_{ij} u$ (which has the favorable sign when integrating backwards since $C_0' \ge 0$), and $-j b_*(C_0/\mathcal{A}) D_{i+1, j-1} u$; the divergence $2\chi$ of $\mathcal{L}_M$ cancels the derivative of $g(t)^{-2}$ in $N(t)^2$. For any bounded smooth velocity field $V \in \{V^e, V^1, \nu K_{\beta,d} W_e\}$, commuting $D_{ij}$ through $V\cdot\nabla u$ costs at most $C_m(1 + \mathcal{A}/C_0 + C_0/\mathcal{A})\|V\|_{C^m}$ in logarithmic rate (each derivative on $V$ receives at least one weight and $\nabla u$ loses one). On the source $-\nu K_{\beta,d} u \cdot \nabla W_e$, because $\operatorname{supp}(\nabla W_e) \subset \{|Y| \le 2\}$, \eqref{eq:Kd_u_L2} gives a contribution of at most $C_{\beta,m} \nu N(t)$ uniformly in $d$. In the quadratic term $\nu(K_{\beta,d} u)\cdot\nabla u$, the undifferentiated transport vanishes by $\operatorname{div}(K_{\beta,d} u) = 0$, while for every commutator term $\partial^{\gamma_1}(K_{\beta,d} u)\cdot\nabla\partial^{\gamma_2} u$ (supported in $\{|Y|\le 3\}$), applying \eqref{eq:Kd_u_L2}--\eqref{eq:Kd_u_Linf} and converting between $H^m$ and $N$ (at cost $e^{C_m l}$) bounds the contribution by $\nu e^{C_m l} N(t)^2$. Together with the inhomogeneous source $V^1\cdot\nabla W_e$, we obtain
+\begin{equation}\label{eq:N_ode}
+-N'(t) \le a_m(t)\,N(t) + \nu e^{C_m l} N(t)^2 + e^{-c_1 L + C_m l},
+\end{equation}
+where, uniformly in $d$ (with neither $\log d$ nor $d^{1-\beta}$),
+\[
+a_m(t) := C_{\beta,m}\Big(|b_*|\frac{C_0}{\mathcal{A}} + Q^{610}\big(\nu + \|V^e\|_{C^m} + \|V^1\|_{C^m}\big)\Big).
+\]
+By \eqref{eq:M_hyp1}, \eqref{eq:nu_early}, and \eqref{eq:Ve_Phi_bounds}, $\int_0^{t_0} a_m(t)\,dt \le C_{\beta,m} T(Q^{-607} L^2 + Q^{-886} + Q^{610 + C_m/\beta} D^{-\frac{9}{10}\beta}) = o(1)$. Since $N(t_0) \le e^{-\alpha_0 L/2 + C_m l}$, $c_1 > 4\alpha_0$, and $l = o(L)$, integrating \eqref{eq:N_ode} backwards on $[t_*, t_0]$ yields $N(t) \le e^{-\alpha_0 L/3} \ll e^{-\alpha_0 L/4}$, closing the bootstrap \eqref{eq:early_boot} all the way to $t = 0$. Converting back to $\|u(t)\|_{H^m(\mathbb{R}^2)} \le e^{C_m l} N(t)$ proves \eqref{eq:u_early_bound} with $c_3 = \alpha_0 / 8$.
+\end{proof}
+
+\subsection{Exact range $[0,1]$ and gluing at $t_0$}\label{subsec:exact-range}
+
+By \eqref{eq:We_eq} and \eqref{eq:back_u}, $\mathcal{T}(W_e + u) = E_e$. To preserve the exact pointwise bounds $0 \le W \le 1$ required in Section~\ref{sec:comparison}, solve the linear transport equation on $[0, t_0]$ with the now-known velocity in $\mathcal{T}$:
+\[
+\mathcal{T} W = 0, \qquad W(t_0) = W_e(t_0) + u(t_0).
+\]
+Since $0 \le W(t_0) \le 1$, we have $0 \le W(t,X,Y) \le 1$ everywhere on $[0, t_0] \times \mathbb{R}^2$. Moreover, as shown in the proof of Lemma~\ref{lem:return_zero}, the total vertical displacement along $\mathcal{T}$ on $[0, t_0]$ is $o(1)$, so $W = 0$ for $|Y| \ge 5/2$ and $W = 1$ for $|Y| \le 1/2$ (hence on $|Y| \le 4\gamma$, since $10\gamma \le 1$).
+
+The difference $e := W_e + u - W$ solves $\mathcal{T} e = E_e$ with $e(t_0) = 0$ and is supported in $\{|Y| \le 3\}$ (as $W_e, u, W$ all vanish for $|Y| \ge 3$). Estimating $D_{ij} e$ in $L^\infty$ along trajectories of $\mathcal{T}$ (using the same cancellation of $\mathcal{A}'$, favorable backward sign of $C_0'$, and the uniform-in-$d$ strip bound \eqref{eq:Kd_u_Linf} for $\nu K_{\beta,d} u$ at order $i + 2$ from Lemma~\ref{lem:return_zero}) yields, at every required fixed order $i$,
+\begin{equation}\label{eq:e_bound}
+\sup_{0 \le t \le t_0} \|e(t)\|_{C^i(\mathbb{R}^2)} \le e^{-\mathsf{M}'/2},
+\end{equation}
+since $e^{C_i l} e^{-\mathsf{M}'} \ll e^{-\mathsf{M}'/2}$. Because $\operatorname{supp}(e) \subset \{|Y| \le 3\}$, \eqref{eq:strip_schur} gives $\|K_{\beta,d} e\|_{L^\infty} \le C_\beta \|e\|_{L^\infty} \le C_\beta e^{-\mathsf{M}'/2}$ uniformly in $d$, so replacing $K_{\beta,d}(W_e + u)$ by $K_{\beta,d} W$ in $\mathcal{T} W = 0$ (and replacing $V^e, V^1$ by $V_0, V_1$ on $\Omega_{3D}$ via \eqref{eq:Ve_match}) produces a residual bounded by $C_\beta \nu e^{-\mathsf{M}'/2}\|\nabla W\|_\infty + e^{-\mathsf{M}'}\|\nabla W\|_\infty \le e^{-2\mathsf{M}}$, verifying \eqref{eq:W_res} on $[0, t_0]$.
+
+For $t \in [t_0, T]$, set $W(t,X,Y) := W_+(t,X,Y)$. At $t = t_0$, the two definitions coincide identically on $|X| \le R_b/8$, which contains $|X|, |Y| < R_b/10$ and $\Omega_{3D}$ with ample room for the cutoff convolution $K_{\beta,d}$. Restricting to $|X|, |Y| < R_b/10$ gives a centrally even scalar $W$ continuous on $[0,T]$, with $|\nabla_{X,Y} W| \le Q^{100}$ on $\Omega_{3D}$ (by \eqref{eq:Zplus_I}--\eqref{eq:Zplus_J} on $[t_0, T]$ and Lemmas~\ref{lem:cutoff_cyl}, \ref{lem:return_zero}, and \eqref{eq:e_bound} on $[0,t_0]$), satisfying \eqref{eq:W_res} away from the joining times.
+
+\subsection{Estimates in the gap, outer strip, and matrix $A(t)$}\label{subsec:gap-est}
+
+For the compact strip profile $b$, put $a_{12}^0 := U'(0) > 0$. Whenever $|Y| \le 3\gamma$ or $4 \le |Y| \le 5$, every point $(X,Y)$ lies at vertical distance at least $c > 0$ from $\operatorname{supp}(\theta_Z - b) \subset \{\frac{1}{2} \le |Y'| \le \frac{5}{2}\}$. Since $|k_{\beta,d}(X', Y')| + |\nabla k_{\beta,d}(X', Y')| \le C_\beta (1 + |X'|)^{-1-\beta}$ is integrable in $X' \in \mathbb{R}$ uniformly in $d$, any small graph $Z$ (and similarly any scalar difference $W - b$ supported in $\{|Y'| \in [\frac{1}{2}, \frac{5}{2}]\}$) satisfies
+\begin{equation}\label{eq:gap_est}
+\|K_{\beta,d}(\theta_Z - b)\|_{C^1(\{|Y| \le 3\gamma\} \cup \{4 \le |Y| \le 5\})} \le C_\beta \|Z\|_\infty.
+\end{equation}
+The flat shear $b$ has zero vertical velocity $(K_{\beta,d} b)_2 \equiv 0$, and by Lemma~\ref{lem:kernel_est} its horizontal velocity and derivative differ from those of $U_\beta b$ by $O_\beta(d^{-1-\beta})$.
+\begin{itemize}
+\item On $[0, t_0]$, $\|W - b\|_\infty \le Q^{C/\beta} D^{-\frac{9}{10}\beta} + C e^{-c_3 L}$; on $I$, $\|Z_+ - Z_b\|_\infty \le \omega(s)(Q^C r_e + D^{-1/4})$ and $\|Z_b\|_\infty \le Q^{C/\beta} D^{-\frac{9}{10}\beta}$ by \eqref{eq:Zb_bounds} and \eqref{eq:Zplus_I}. Thus $A(t) = D_{X,Y}(K_{\beta,d} W)(t,0)$ differs from $\binom{0\ a_{12}^0}{0\ 0}$ by at most $C_n Q^{-n}$ for every fixed $n$ on $s \le s_e$.
+\item On $J = [s_e, 0]$, \eqref{eq:Zplus_J} gives $\|Z_+(s) - r(s) Z_1\|_{C^i} \le C_i L^{-10} r(s) + D^{-\beta/5}$. Combining \eqref{eq:A21-sign}, \eqref{eq:terminal_J}, \eqref{eq:gap_est}, and $D^{-\beta/5} + L^C/Q \ll L^{-10 a_\beta}$ yields
+\[
+a_{21} = r(s)\lambda_f^2 G_{\lambda_f}^{(\beta)}(p F)(0) + O_\beta\!\big(r(s)^2 + L^{-10} r(s) + D^{-\beta/5} + L^C/Q\big),
+\]
+$a_{12} = a_{12}^0 + O_\beta(r(s) + L^{-10 a_\beta})$, and $a_{11} = O_\beta(r(s) + L^{-10 a_\beta})$, which proves \eqref{eq:A_bounds} via \eqref{eq:pos-origin}.
+\item On $-2\tau L^{a_\beta} \le s \le 0$, \eqref{eq:graph-evol}, \eqref{eq:terminal_J}, and \eqref{eq:Zplus_J} imply $\|(Z_+)_s\|_{C^1} \le C_\beta r_0 = C_\beta L^{2 - 2 a_\beta}$. Writing $A(t) = D_{X,Y} K_{\beta,d}(b)(0) + D_{X,Y} K_{\beta,d}(\theta_{Z_+} - b)(0)$ and changing variables $X = x/\lambda(s)$ in the separated integral, differentiating in $s$ hits either $Z_+$ (costing $O(r_0)$) or $\lambda(s)$ (where $|\lambda_s| \le L^C/Q \ll r_0$ and the differentiated kernel with factor $X$ remains integrable on the strip of bounded height). Hence $|\partial_s A| \le C_\beta L^{2 - 2 a_\beta}$ without differentiating $V_0$ or $V_1$ in time.
+\item For the vertical displacement bounds \eqref{eq:W_vert} and \eqref{eq:W_vert_outer}, the fields $V_0, V_1$ contribute $o(1)$ over $[0,T]$ by \eqref{eq:V_bounds}. For $\nu(K_{\beta,d} W)_2 = \nu(K_{\beta,d}(W - b))_2$, on $[0, t_0]$ we already have $\int_0^{t_0} \nu\|K_{\beta,d} W\|_\infty\,dt \le C_\beta Q^{-1494} \ll 1$; on $I$ and $J$, changing to $ds = \nu\,dt$ and applying \eqref{eq:gap_est}, \eqref{eq:Zb_bounds}, and \eqref{eq:Zplus_I}--\eqref{eq:Zplus_J} gives
+\[
+\begin{aligned}
+&\int_{I \cup J} \sup_{\Omega_{3D} \cap (\{|Y|\le 3\gamma\}\cup\{4\le|Y|\le 5\})} |(K_{\beta,d} W)_2|\,ds \\
+&\qquad \le C_\beta |I|\big(Q^{C/\beta} D^{-\frac{9}{10}\beta} + Q^C r_e + D^{-1/4}\big) + C_\beta \int_J \big(r(s) + D^{-\beta/5}\big)\,ds.
+\end{aligned}
+\]
+Since $|I| \le Q^2$, $|I| Q^C r_e \le Q^{C+2} L^{2-2a_\beta} e^{-(\log Q)^2} \to 0$, and $\int_J r(s)\,ds \le r_0/h = \lambda_f^{-1} L^{2 - a_\beta} \le C L^{-18}$, both \eqref{eq:W_vert} and \eqref{eq:W_vert_outer} hold for sufficiently large $L$.
+\end{itemize}
+
+\subsection{Initial datum $q^0$ and continuous dependence}\label{subsec:init-cont}
+
+At $t = 0$, Lemmas~\ref{lem:cutoff_cyl} and~\ref{lem:return_zero} together with \eqref{eq:e_bound} show that $\|W(0,\cdot) - b\|_{C^m(\mathbb{R}^2)} \le e^{-c_3 L/2}$ for any prescribed fixed order $m$ and sufficiently large $L$. Multiply $W(0,X,Y)$ by $\varrho(4X/R_b)$, convolve with a fixed nonnegative even smooth mollifier of unit integral and radius $e^{-4\mathsf{M}}$ in $(X,Y)$, return to $z = w(X,Y)^t$, and extend by zero to $\mathbb{T}^2$. This produces a smooth even function $q^0 : \mathbb{T}^2 \to [0,1]$ supported in $|z| < R_b w$, vanishing for $|z_2| \ge 3w$, and equal to $1$ on $|z| \le 3\gamma w$. On $\Omega_{2D}(0)$ the cutoff equals $1$, so the uniform Lipschitz bound on $W(0)$ gives $|q^0(z) - W(0, z_1/w, z_2/w)| \le e^{-2\mathsf{M}}$. Because $\|W(0) - b\|_{C^m} \to 0$ as $L \to \infty$, the constants $C_i$ in \eqref{eq:q0_Cm} depend only on the fixed profile $b$ and cutoff $\varrho$ (through any fixed order $m$, for $L$ sufficiently large depending on $m$ and $\beta$), while mollification yields bounds at every higher order depending on $i, \beta, L$.
+
+Finally, we verify continuous dependence of $q^0$ in $C^\infty$ and $A$ in $C([0,T])$ on compact sets of histories at fixed $L$. Continuity of $Z_p, Z_e, Z_b, \varphi_b, Z_+$, and hence $W_+$ on $[t_0, T]$ was established in Sections~\ref{subsec:cont-dep} and~\ref{sec:slow_part}. For \eqref{eq:back_u} on $[0, t_0]$, conjugate out the linear flow of $\mathcal{L}_M$ at fixed $L$; the conjugated cutoff convolution operators $K_{\beta,d}$ are uniformly bounded on $H^i(\mathbb{R}^2)$ (as $k_{\beta,d} \in L^1(\mathbb{R}^2)$) and converge strongly on $H^i(\mathbb{R}^2)$ under uniform convergence of the linear changes of variables, by Plancherel and continuity of the Fourier multiplier $\widehat{k_{\beta,d}}$ (including at the origin, where it vanishes by oddness). Subtracting two instances of \eqref{eq:back_u} in the conjugated variables, placing the limiting solution (uniformly bounded in $H^m$) on every factor multiplying a coefficient difference, and applying dominated convergence (note $V^1$ and $u(t_0)$ have uniformly bounded support at fixed $L$) shows that the forcing differences vanish in $L^1([0,t_0]; H^{m-1})$, whence the transport energy estimate yields convergence of $u$ in $C([0,t_0]; H^{m-1})$. The linear transport $\mathcal{T} W = 0$ then depends continuously in $C^i_{\mathrm{loc}}$ via the ODE for its trajectories, the joining time $t_0$ varies continuously with matching definitions near $\Omega_{3D}$, and the fixed-radius mollification at $t = 0$ gives continuity of $q^0$ in $C^\infty(\mathbb{T}^2)$ and of $A$ in $C([0,T])$.
+
+Note that all parameter exponents in Section~\ref{sec:params} and the definition of $t_0$ are independent of the differentiation order $m$; at any finite list of orders, we first fix the orders, then the degree in Lemma~\ref{lem:approx-solution}, and finally the lower bound on $L$. This permits the choice $m_j \to \infty$ in Section~\ref{sec:compact_set} and completes the proof of Proposition~\ref{prop:strip}. \qed

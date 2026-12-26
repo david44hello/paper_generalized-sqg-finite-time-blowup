@@ -1,0 +1,359 @@
+\section{Comparison with a solution of gSQG}\label{sec:comparison}
+
+In this section and Section~\ref{sec:initial_data} we work with a smooth solution $\theta$ of \eqref{eq:gsqg} on $[0,T]$. The only properties of $\theta$ used here are bounds on functions transported by its velocity $u = U_\beta \theta$; no estimate on particle separation is required.
+
+Fix a strip index $j \ge 2$ and adopt the notation of Section~\ref{sec:one_strip}. All integrals in this section are taken with respect to Lebesgue measure $dz$ in the physical variables $z \in \mathbb{T}^2$, even when domains of integration are specified in the rescaled coordinates $(X,Y) = \delta^{-1} O^t z$. Up to an additive constant, decompose
+\begin{equation}\label{eq:theta_decomp}
+\theta = P + a q + a \epsilon v, \qquad -C \le P \le 0, \qquad 0 \le q, v \le 1, \qquad 0 < \epsilon \le e^{-cL},
+\end{equation}
+where $P, q, v$ are centrally even and transported by the same velocity $u = U_\beta \theta$; they represent, respectively, the preceding strips, strip $j$, and the subsequent strips. We assume that at $t = 0$,
+\begin{equation}\label{eq:init_supp}
+P = 0 \quad \text{in } \Omega_{2 R_0}(0), \qquad q = 0 \quad \text{for } |Y| \ge 3, \qquad v = 0 \quad \text{for } |Y| \ge \gamma
+\end{equation}
+inside the coordinate chart, with $q(0,\cdot)$ and $v(0,\cdot)$ supported inside the chart. (One may take $v \equiv 0$ if no subsequent strips are present.)
+
+Let $\psi$ be a smooth even cutoff, possibly time-dependent, taking values in $[0,1]$, vanishing on $B_{r_*/2}$, and equal to $1$ outside $B_{r_*}$. We assume
+\begin{equation}\label{eq:psi_hyp}
+r_* \ge R_0^2 \delta, \qquad \int_{B_{r_*}} |P|\,dz \le e^{-\sqrt{\mathsf{M}}}, \qquad D U_\beta(P\psi)(0) = M,
+\end{equation}
+together with hypotheses \eqref{eq:M_hyp1}--\eqref{eq:M_hyp3} on the linear flow $M(t)$. For the exterior field $V := U_\beta(P\psi)$, we assume the quadratic Taylor bound
+\begin{equation}\label{eq:taylor_hyp}
+\delta^{-1}\big|V(t,z) - M(t)z\big| \le R_0^{-2} \qquad \big(|z| \le R_0^{3/2}\delta\big).
+\end{equation}
+Both \eqref{eq:psi_hyp} and \eqref{eq:taylor_hyp} are verified inductively from the preceding strips in Section~\ref{sec:projections}.
+
+We repeatedly use the following elementary $L^\infty$ estimate for $U_\beta$ when $0 < \beta < 1$: for any $g \in L^\infty(\mathbb{T}^2)$,
+\begin{equation}\label{eq:U_L1_Linf}
+\|U_\beta g\|_{L^\infty(\mathbb{T}^2)}
+\le C_\beta \|g\|_{L^1(\mathbb{T}^2)}^{\frac{1-\beta}{2}} \|g\|_{L^\infty(\mathbb{T}^2)}^{\frac{1+\beta}{2}}.
+\end{equation}
+{\emergencystretch=5em Indeed, if $\|g\|_{L^1(\mathbb{T}^2)} \ge \|g\|_{L^\infty(\mathbb{T}^2)}$, then \eqref{eq:U_Lp} already gives $\|U_\beta g\|_\infty \le C_\beta\|g\|_\infty \le C_\beta \|g\|_{L^1}^{(1-\beta)/2}\|g\|_\infty^{(1+\beta)/2}$; otherwise, splitting $k_\beta$ at radius $\rho := (\|g\|_{L^1}/\|g\|_\infty)^{1/2} < 1$ and using \eqref{eq:k_decay} at $n = 0$ yields
+\[
+\|U_\beta g\|_{L^\infty(\mathbb{T}^2)}
+\le C_\beta \left(\int_{|z'|\le \rho} |z'|^{-1-\beta}\|g\|_{L^\infty}\,dz' + \rho^{-1-\beta}\|g\|_{L^1}\right)
+\le C_\beta \|g\|_{L^1(\mathbb{T}^2)}^{\frac{1-\beta}{2}} \|g\|_{L^\infty(\mathbb{T}^2)}^{\frac{1+\beta}{2}}.
+\]
+}The same bound holds on $\mathbb{R}^2$ for the cutoff operator $K_{\beta,\delta d}$ with constant independent of $\delta, d$, by \eqref{eq:kd_pointwise}.
+
+\subsection{The part of the older scalar entering the outer rectangle}\label{sec:old_mass}
+
+Recall the rectangles $\Omega_\xi(t) = \{|X| < \xi B_*(t),\ |Y| < \xi\}$ from \eqref{eq:Omega_xi}, where $\dot{B}_* = 2\chi B_* - (2 + 2Q^{100})$ and $\frac{1}{2} \le B_* \le Q^{500}$. Given $0 < b < \xi/4$, choose a smooth product cutoff $f(t,z) = \eta_1(|X|/B_*(t))\,\eta_2(|Y|)$ equal to $1$ on $\Omega_{\xi - b}$ and $0$ outside $\Omega_\xi$, nonincreasing in $|X|/B_*$ and in $|Y|$, with $|\nabla_z f| \le C/(\delta b)$ and $|D_z^2 f| \le C/(\delta b)^2$. Its material derivative along the linear flow $M z$ is nonpositive: by \eqref{eq:A_op}, $\mathcal{L}_M Y = 0$, while on the horizontal transition region $|X|/B_* \in [\xi - b, \xi]$ we have $|Y| \le \xi$ and $|b_*| \le C H_p \ll Q^{100}$, so
+\begin{equation}\label{eq:A_XoverB}
+\mathcal{L}_M\!\left(\frac{|X|}{B_*}\right) = \frac{1}{B_*}\left((2 + 2 Q^{100})\frac{|X|}{B_*} + \operatorname{sgn}(X) b_* Y\right) \ge 0.
+\end{equation}
+
+\begin{lemma}[Mass of preceding strips inside $\Omega_{R_0}$]\label{lem:old_mass}
+Fix $j \ge 2$. Under the hypotheses of Section~\ref{sec:comparison}, for all $t \in [0,T]$,
+\begin{equation}\label{eq:old_mass_est}
+\int_{\Omega_{R_0}(t)} |P(t,z)|\,dz \le e^{-\mathsf{M}^2}.
+\end{equation}
+In particular, $\int_{\Omega_{D_*}(t)} |P(t,z)|\,dz \le e^{-\mathsf{M}^2}$.
+\end{lemma}
+
+\begin{proof}
+Set $n := \lceil \mathsf{M}^3 \rceil$ and $\xi_i := 2 R_0 - i R_0 / n$ for $0 \le i \le n$, and let $m_i := \sup_{t \in [0,T]} \int_{\Omega_{\xi_i}(t)} |P(t,z)|\,dz$. Since $2 R_0 B_* \delta \le 2 R_0 Q^{500} \delta \ll R_0^{3/2} \delta \le r_*/2$, every $\Omega_{\xi_i}(t)$ lies inside $B_{r_*/2}$, and in particular $m_0 \le e^{-\sqrt{\mathsf{M}}}$ by \eqref{eq:psi_hyp}.
+
+Fix $1 \le i \le n$ and let $f$ be a product cutoff as above, equal to $1$ on $\Omega_{\xi_i}$ with transition width $b := R_0 / (4n)$ and support separated from $\partial\Omega_{\xi_{i-1}}$ by at least $\delta b$. Testing the transport equation $(\partial_t + u\cdot\nabla_z)(-P) = 0$ against $f$ (using $\operatorname{div} u = 0$) gives
+\[
+\frac{d}{dt}\int_{\mathbb{T}^2} (-P) f\,dz = \int_{\mathbb{T}^2} (-P)\,(\partial_t + u\cdot\nabla_z) f\,dz,
+\]
+with initial value $0$ by \eqref{eq:init_supp}. Write $u = M z + (V - M z) + U_\beta P' + U_\beta(P(1-\psi) - P') + a U_\beta(q + \epsilon v)$, where $P' := P \mathbf{1}_{\Omega_{\xi_{i-1}}}$. We estimate each contribution:
+\begin{enumerate}
+\item[(a)] By \eqref{eq:A_XoverB}, the linear flow $M z$ contributes a nonpositive term.
+\item[(b)] On $\operatorname{supp}(f) \subset \{|z| \le R_0^{3/2}\delta\}$, the Taylor error \eqref{eq:taylor_hyp} contributes at most $C R_0^{-2} m_{i-1}/b = C \mathsf{M}^3 R_0^{-3} m_{i-1}$.
+\item[(c)] By oddness of $k_\beta$ and \eqref{eq:k_decay} at $n = 0$,
+\begin{align*}
+\left|\int P' \nabla_z f \cdot U_\beta P'\,dz\right|
+&= \frac{1}{2}\left|\iint P'(z) P'(z') \big(\nabla_z f(z) - \nabla_z f(z')\big) \cdot k_\beta(z - z')\,dz'\,dz\right|\\
+&\le \frac{C_\beta}{(\delta b)^2} \iint \frac{|P'(z) P'(z')|}{|z - z'|^\beta}\,dz'\,dz.
+\end{align*}
+Splitting the inner integral at radius $m_{i-1}^{1/2}$ and using $\|P'\|_\infty \le C$ gives $\int |P'(z')| |z-z'|^{-\beta}\,dz' \le C_\beta m_{i-1}^{1-\beta/2}$, so the whole term is bounded by $C_\beta (\delta b)^{-2} m_{i-1}^{1-\beta/2} \cdot m_{i-1}$. Since $m_{i-1} \le e^{-\sqrt{\mathsf{M}}}$ and $|\log \delta| \le Cl \ll \sqrt{\mathsf{M}}$ by \eqref{eq:hierarchy}, this coefficient is $o(Q^{-10})$.
+\item[(d)] The remainder $P(1-\psi) - P'$ is supported in $B_{r_*}$ at distance at least $\delta b$ from $\operatorname{supp}(f)$ and has $L^1$ norm at most $e^{-\sqrt{\mathsf{M}}}$. By \eqref{eq:k_decay}, its contribution is at most $C_\beta (\delta b)^{-2-\beta} e^{-\sqrt{\mathsf{M}}} m_{i-1} = o(Q^{-10}) m_{i-1}$.
+\item[(e)] Since $q + \epsilon v$ is centrally even with $\|q + \epsilon v\|_\infty \le 2$, the odd-H\"older bound \eqref{eq:U_holder} gives, on $\operatorname{supp}(f) \subset \Omega_{2 R_0}$ (where $|z| \le 5 R_0 B_* \delta$, since $B_* \ge \frac{1}{2}$),
+\[
+\frac{a}{\delta b}\big|U_\beta(q + \epsilon v)(z)\big|
+\le \frac{C_\beta a}{\delta b}(R_0 B_* \delta)^{1-\beta}
+\le C_\beta \nu \mathsf{M}^3 B_*^{1-\beta} R_0^{-\beta}.
+\]
+Because $\nu \le H \le Q^3$, $B_* \le Q^{500}$, and $R_0^\beta \ge D_*^4 \gg Q^{100000}$ by \eqref{eq:R0_bounds}--\eqref{eq:hierarchy}, this factor is also $o(Q^{-10})$.
+\end{enumerate}
+Integrating over $[0,T]$ (with $T \le Q^2$) gives $m_i \le Q^{-1} m_{i-1}$ for every $1 \le i \le n$. Iterating $n = \lceil \mathsf{M}^3 \rceil$ times yields $m_n \le Q^{-\mathsf{M}^3} \le e^{-\mathsf{M}^2}$, proving \eqref{eq:old_mass_est}.
+\end{proof}
+
+\subsection{Conical-envelope confinement and the far-field velocity of the strip}\label{sec:far_vel}
+
+For $0 < \beta < 1$, the ratio $a/\delta = \nu \delta^{\beta - 1}$ exceeds $\nu$ by $\delta^{\beta-1}$ (which is $e^{(1-\beta)\sqrt{l}}$ at $t = 0$ and grows exponentially in $l$ at late times, making $a/\delta$ exponentially large in $l$ near $T$ even though $a/\delta(0)$ is small), so global $L^p$ bounds on $U_\beta(aq + a\epsilon v)$ do not control vertical particle displacement in $(X,Y)$ coordinates. We instead confine $(q + \epsilon v)(t)$ inside a conical envelope on $\Omega_{R_0/2}(t)$ by a continuity bootstrap in time, combining the unconditional odd-H\"older bound \eqref{eq:U_holder} near the outer boundary with a strip/oddness decomposition in the interior.
+
+\begin{lemma}[Vertical confinement and far-field velocity of strip $j$]\label{lem:far_vel}
+Fix $j \ge 2$ and set $E_0 := Q^{\lceil 100/\beta \rceil}$. For all $t \in [0,T]$,
+\begin{equation}\label{eq:far_mass}
+\operatorname{supp}\big((q + \epsilon v)(t,\cdot)\big) \cap \big\{|X| + |Y| \le D_*^{1/2}\big\} \subset \big\{|Y| \le E_0 + 1\big\},
+\end{equation}
+and in particular $\int_{\{|X| + |Y| \le D_*^{1/2},\ |Y| \ge \mathsf{M}^{m_\beta}\}} q(t,z)\,dz = 0$. Moreover, on $|X|, |Y| \le 2 R_b$, for every multi-index $\alpha$ with $n = |\alpha| \ge 0$,
+\begin{equation}\label{eq:far_vel_est}
+\Big|\partial_{X,Y}^\alpha \big[(U_\beta - K_{\beta,\delta d}) q\big]\big(\delta O(X,Y)^t\big)\Big|
+\le C_\beta^{n+1} (n!)^2 \delta^{1-\beta} d^{-n}\left(\frac{\mathsf{M}^{m_\beta}}{d^\beta} + \frac{R_b + d}{D_*^{\beta/2}} + e^{-\mathsf{M}}\right),
+\end{equation}
+where $K_{\beta,\delta d}$ is oriented in the moving frame $O$.
+\end{lemma}
+
+\begin{proof}
+Define the continuous even conical envelope on $\Omega_{R_0/2}(s)$ by
+\[
+E(s,X) := E_0 + \Lambda \frac{|X|/B_*(s)}{R_0^{\beta/2}}, \qquad \Lambda := E_0 = Q^{\lceil 100/\beta \rceil}.
+\]
+By \eqref{eq:R0_bounds}--\eqref{eq:hierarchy}, $R_0^{\beta/2} \ge D_*^2 \gg \Lambda^4$, so $\Lambda R_0^{-\beta/2} \ll D_*^{-1} \ll 1$. Set $f := q + \epsilon v$ ($0 \le f \le 2$, centrally even) and consider the closed subset of times $t \in [0,T]$ satisfying the bootstrap hypothesis
+\[
+\mathcal{B}(t):\qquad \sup_{s \in [0,t]} \int_{\Omega_{R_0/2}(s) \cap \{|Y| \ge E(s,X)\}} f(s,z)\,dz \le e^{-\mathsf{M}^{3/2}}.
+\]
+At $t = 0$, the integral vanishes identically by \eqref{eq:init_supp} since $E(0,X) \ge E_0 > 3$. Because $\theta$ is smooth on $[0,T]$ and $E(s,X)$ is continuous, the integral varies continuously in $s$. To show $\mathcal{B}(T)$ holds (and in fact that the integral is identically zero on $[0,T]$), fix any $t \in [0,T]$ for which $\mathcal{B}(t)$ holds; we prove that every particle trajectory $z(u) = \delta(u) O(u)(X(u), Y(u))^t$ ($u \in [0,t]$) ending in $\Omega_{R_0/2}(t) \cap \{|Y(t)| \ge E(t, X(t))\}$ satisfies $|Y(0)| > 3$, whence $f(t, z(t)) = f(0, z(0)) = 0$.
+
+First, set $P_{\mathrm{in}} := P \mathbf{1}_{\Omega_{R_0}}$. By Lemma~\ref{lem:old_mass}, $\|P_{\mathrm{in}}\|_{L^1} \le e^{-\mathsf{M}^2}$ and $\|P_{\mathrm{in}}\|_{L^\infty} \le C$, so \eqref{eq:U_L1_Linf} gives, uniformly on $[0,T] \times \mathbb{T}^2$,
+\[
+\delta^{-1}\|U_\beta P_{\mathrm{in}}\|_{L^\infty(\mathbb{T}^2)} \le C_\beta \delta^{-1} e^{-\frac{1-\beta}{2}\mathsf{M}^2} \le e^{-\mathsf{M}},
+\]
+since $|\log\delta| \le Cl \ll \mathsf{M}^2$. On $\Omega_{3 R_0/4}(u)$, $P(1-\psi) - P_{\mathrm{in}}$ is supported at distance at least $c \delta R_0$ with $L^1$ mass at most $e^{-\sqrt{\mathsf{M}}}$, contributing at most $C_\beta \delta^{-2-\beta} R_0^{-1-\beta} e^{-\sqrt{\mathsf{M}}} \ll 1$ to $\delta^{-1}|u|$, and \eqref{eq:taylor_hyp} bounds $\delta^{-1}|V - Mz| \le R_0^{-2} \ll 1$. Thus on $\Omega_{3 R_0/4}(u)$, all contributions to $u - M z - a U_\beta f$ divided by $\delta$ are bounded pointwise by $1$.
+
+Next, for each $u \in [0,t]$, decompose $f(u) = f_{\mathrm{bad}}(u) + f_{\mathrm{strip}}(u) + f_{\mathrm{far}}(u)$ into three centrally even pieces:
+\[
+f_{\mathrm{bad}} := f \mathbf{1}_{\Omega_{R_0/2} \cap \{|Y| \ge E(u,X)\}}, \qquad
+f_{\mathrm{strip}} := f \mathbf{1}_{\Omega_{R_0/2} \cap \{|Y| < E(u,X)\}}, \qquad
+f_{\mathrm{far}} := f \mathbf{1}_{\Omega_{R_0/2}^c}.
+\]
+By $\mathcal{B}(t)$, $\|f_{\mathrm{bad}}(u)\|_{L^1} \le e^{-\mathsf{M}^{3/2}}$ and $\|f_{\mathrm{bad}}(u)\|_{L^\infty} \le 2$. Applying \eqref{eq:U_L1_Linf} and $l = o(\mathsf{M}^{3/2})$ from \eqref{eq:hierarchy} gives the uniform pointwise bound
+\begin{equation}\label{eq:fbad_Linf}
+\frac{a}{\delta}\|U_\beta f_{\mathrm{bad}}(u)\|_{L^\infty(\mathbb{T}^2)}
+\le C_\beta \nu \delta^{-(1-\beta)} e^{-\frac{1-\beta}{2} \mathsf{M}^{3/2}} \le e^{-\mathsf{M}}.
+\end{equation}
+
+Now take any backward trajectory $(X(u), Y(u))$ ending at $(X(t), Y(t)) \in \Omega_{R_0/2}(t)$ with $|Y(t)| \ge E(t, X(t))$, and put $h(u) := |X(u)|/B_*(u)$. Writing $u_{\mathrm{rem}} := u - M z$, the ODEs in $(X,Y)$ read (with the $\dot{h}$ equation holding wherever $X(u) \neq 0$)
+\[
+\dot{Y} = \delta^{-1} (O^t u_{\mathrm{rem}})_2, \qquad
+\dot{h} = \frac{1}{B_*}\left((2 + 2 Q^{100}) h + \operatorname{sgn}(X) b_* Y + \delta^{-1}\operatorname{sgn}(X)(O^t u_{\mathrm{rem}})_1\right).
+\]
+We consider two cases for the terminal point $(X(t), Y(t))$.
+
+\emph{Case 1: $h(t) \ge \frac{1}{4} R_0$ or $|Y(t)| \ge \frac{1}{4}\Lambda R_0^{1-\beta/2}$.}
+In either subcase, $|Y(t)| \ge \frac{1}{4}\Lambda R_0^{1-\beta/2}$ (since $h(t) \ge \frac{1}{4} R_0$ implies $|Y(t)| \ge E(t,X(t)) \ge \frac{1}{4}\Lambda R_0^{1-\beta/2}$). Let $u_0 \in [0,t]$ be the largest time at which the backward trajectory meets $\partial\Omega_{3 R_0/4}$ (or $u_0 = 0$ if none). On $[u_0, t]$, $|z(u)| \le 2 R_0 B_* \delta$, so \eqref{eq:U_holder} gives
+\[
+\delta^{-1}|u_{\mathrm{rem}}| \le C_\beta \nu (2 R_0 B_*)^{1-\beta} + 1 \le C_\beta Q^{503} R_0^{1-\beta}.
+\]
+Integrating $|\dot{Y}|$ over $[u_0, t]$ ($T \le Q^2$) shows
+\[
+|Y(u) - Y(t)| \le C_\beta Q^{505} R_0^{1-\beta} \le \frac{1}{100}\Lambda R_0^{1-\beta/2} \le \frac{1}{25}|Y(t)|,
+\]
+because $R_0^{\beta/2} \ge D_*^2 \gg Q^{505}$. Hence $|Y(u)| \in [\frac{24}{25}|Y(t)|, \frac{26}{25}|Y(t)|]$ on $[u_0, t]$, and in particular $|Y(u)| \le \frac{26}{50} R_0 < \frac{3}{4} R_0$. Moreover, whenever $h(u) \ge \frac{1}{2} R_0$ on $[u_0, t]$, we have $(2 + 2Q^{100})h(u) \ge Q^{100} R_0$, whereas $|b_*||Y| + \delta^{-1}|u_{\mathrm{rem}}| \le C Q^3 R_0 + C_\beta Q^{503} R_0^{1-\beta} \ll Q^{100} R_0$. Thus $\dot{h}(u) > 0$ whenever $h(u) \ge \frac{1}{2} R_0$, which prevents $h(u)$ from increasing past $\frac{1}{2} R_0$ as $u$ decreases from $t$. Therefore $u_0 = 0$ and $|Y(0)| \ge \frac{24}{25}|Y(t)| > 3$.
+
+\emph{Case 2: $h(t) < \frac{1}{4} R_0$ and $E(t, X(t)) \le |Y(t)| < \frac{1}{4}\Lambda R_0^{1-\beta/2}$.}
+Let $u_1 \in [0,t]$ be the largest time at which $|Y(u)| \in \{\frac{1}{2}|Y(t)|, 2|Y(t)|\}$ or $h(u) = \frac{1}{4} R_0$ (or $u_1 = 0$ if neither occurs). On $[u_1, t]$, we have $h(u) \le \frac{1}{4} R_0$ and $|Y(u)| \le \frac{1}{2}\Lambda R_0^{1-\beta/2} \ll \frac{1}{4} R_0$, so $(X(u), Y(u)) \in \Omega_{R_0/4}(u)$. At any $z = \delta O(X,Y)^t \in \Omega_{R_0/4}(u)$:
+\begin{itemize}
+\item For $f_{\mathrm{far}}$, every $z' \in \Omega_{R_0/2}(u)^c$ satisfies either $|X'| \ge \frac{1}{2} R_0 B_*$ or $|Y'| \ge \frac{1}{2} R_0$, so every point $w$ on the segment $[0,z] \subset \Omega_{R_0/4}(u)$ has $|w - z'| \ge \frac{1}{8} R_0 \delta$ (using $B_* \ge \frac{1}{2}$). Since $U_\beta f_{\mathrm{far}}(0) = 0$ by evenness, the mean value theorem and \eqref{eq:k_decay} at $n = 1$ give
+\[
+\frac{a}{\delta}|U_\beta f_{\mathrm{far}}(z)|
+\le C_\beta \nu \frac{|z|}{\delta} \int_{|w'|\ge \frac{1}{8} R_0} |w'|^{-2-\beta}\,dw'
+\le C_\beta \nu Q^{500} R_0^{-\beta}\big(h + |Y|\big),
+\]
+where we used $|z|/\delta \le B_* h + |Y| \le Q^{500}(h + |Y|)$. Since $Q^{500} R_0^{-\beta} \ll E_0^{-\beta} \Lambda R_0^{-\beta/2}$, this is at most $C_\beta \nu E_0^{-\beta}(E(u,X) + |Y|)$.
+\item For $f_{\mathrm{strip}}$, set $r_*' := \max(2(|X|+|Y|), E_0)$ and split $f_{\mathrm{strip}} = f_{\mathrm{strip}}^{(1)} + f_{\mathrm{strip}}^{(2)}$ at $|X'| = r_*'$.
+  \begin{itemize}
+  \item On $|X'| \le r_*'$, we have $|Y'| \le E(u, r_*') = E_0 + \Lambda (r_*'/B_*) R_0^{-\beta/2}$. Since $r_*'/B_* \le 2 h + 4|Y| + 2 E_0$ and $\Lambda R_0^{-\beta/2} \ll 1$, we get $E(u, r_*') \le 2 E(u,X) + 4|Y|$. Applying the strip Schur bound \eqref{eq:strip_schur} at $p = \infty$ (via \eqref{eq:k_decay}, since both $z$ and $\operatorname{supp}(f_{\mathrm{strip}}^{(1)})$ lie well inside a single coordinate chart) yields
+  \[
+  \frac{a}{\delta}|U_\beta f_{\mathrm{strip}}^{(1)}(z)| \le C_\beta \nu \big(E(u,X) + |Y|\big)^{1-\beta} \le C_\beta \nu E_0^{-\beta}\big(E(u,X) + |Y|\big).
+  \]
+  \item On $r_*' < |X'| \le \frac{1}{2} R_0 B_*$, every point $w$ on $[0,z]$ satisfies $|w - z'| \ge \delta(|X'| - |X|) \ge \frac{1}{2}\delta|X'|$. By evenness of $f_{\mathrm{strip}}^{(2)}$, the mean value theorem, and \eqref{eq:k_decay} at $n = 1$,
+  \begin{align*}
+  \frac{a}{\delta}|U_\beta f_{\mathrm{strip}}^{(2)}(z)|
+  &\le C_\beta \nu (|X|+|Y|) \int_{r_*'}^{\frac{1}{2} R_0 B_*} \frac{E(u, X')}{(X')^{2+\beta}}\,dX'\\
+  &\le C_\beta \nu\left(\frac{|X|+|Y|}{(r_*')^{1+\beta}} E_0 + \frac{|X|+|Y|}{B_* R_0^{\beta/2}} \Lambda (r_*')^{-\beta}\right)\\
+  &\le C_\beta \nu E_0^{-\beta}\big(E(u,X) + |Y|\big),
+  \end{align*}
+  using $|X|+|Y| \le r_*'$, $r_*' \ge E_0$, $B_* \ge \frac{1}{2}$, and $\Lambda R_0^{-\beta/2} \ll 1$.
+  \end{itemize}
+\end{itemize}
+Combining these bounds with \eqref{eq:fbad_Linf} and the older-strip bound $1$, we obtain on $[u_1, t]$,
+\begin{equation}\label{eq:urem_case2}
+\delta^{-1}|u_{\mathrm{rem}}(u, z(u))| \le C_\beta \nu E_0^{-\beta}\big(E(u, X(u)) + |Y(u)|\big) + 2.
+\end{equation}
+Since $\nu \le Q^3$, $E_0^{-\beta} \le Q^{-100}$, and $E(u,X) \le E_0 + h(u) \le 2|Y(u)| + h(u)$, \eqref{eq:urem_case2} implies $\delta^{-1}|u_{\mathrm{rem}}| \le Q^{-90}(h(u) + |Y(u)|) + 2$. Thus whenever $h(u) \ge Q^{-50}|Y(t)|$, the positive drift $(2 + 2 Q^{100}) h(u)$ dominates $|b_*||Y(u)| + \delta^{-1}|u_{\mathrm{rem}}|$, giving $\dot{h}(u) > 0$. Integrating backwards from $t$ yields
+\[
+\sup_{u \in [u_1, t]} h(u) \le \max\big(h(t),\, Q^{-50}|Y(t)|\big) < \frac{1}{4} R_0,
+\]
+so $h$ never hits $\frac{1}{4} R_0$. Moreover, for all $u \in [u_1, t]$,
+\[
+E(u, X(u)) \le E(t, X(t)) + \Lambda Q^{-50}|Y(t)| R_0^{-\beta/2} \le 2 |Y(t)|.
+\]
+Substituting $E(u, X(u)) + |Y(u)| \le 4|Y(t)|$ into \eqref{eq:urem_case2} and integrating over $[u_1, t]$ ($T \le Q^2$) gives
+\[
+|Y(u) - Y(t)| \le C_\beta Q^5 E_0^{-\beta} |Y(t)| + 2 Q^2 \le \frac{1}{100}|Y(t)|,
+\]
+since $E_0^\beta \ge Q^{100}$ and $|Y(t)| \ge E_0 \gg Q^2$. Hence $|Y(u)|$ never leaves $[\frac{1}{2}|Y(t)|, 2|Y(t)|]$. Therefore $u_1 = 0$ and $|Y(0)| \ge \frac{99}{100} E_0 > 3$.
+
+In both cases $f(t, z(t)) = 0$, closing the continuity bootstrap and proving $f(t,z) = 0$ identically on $\Omega_{R_0/2}(t) \cap \{|Y| \ge E(t,X)\}$ for every $t \in [0,T]$. On $\{|X| + |Y| \le D_*^{1/2}\} \subset \Omega_{R_0/2}(t)$, we have $E(t,X) \le E_0 + 2\Lambda D_*^{1/2} R_0^{-\beta/2} \le E_0 + 1$ (since $R_0^{\beta/2} \ge D_*^2 \gg 2\Lambda D_*^{1/2}$), which proves \eqref{eq:far_mass} and the zero-mass assertion (as $E_0 + 1 < \mathsf{M}^{m_\beta}$).
+
+To prove \eqref{eq:far_vel_est}, fix $|X|, |Y| \le 2 R_b$ and differentiate $(k_\beta - k_{\beta,\delta d}) * q$ at $z = \delta O(X,Y)^t$ using \eqref{eq:k_diff_decay} with the extra factor $\delta^n$ from rescaled differentiation. Split the integration domain $\mathbb{T}^2$ into $\{|X'| + |Y'| \le D_*^{1/2}\}$ and its complement:
+\begin{itemize}
+\item On $\{|X'| + |Y'| \le D_*^{1/2}\}$, by \eqref{eq:far_mass} the integrand is supported in $|Y'| \le E_0 + 1 \le \mathsf{M}^{m_\beta}$. Changing to rescaled coordinates $(X', Y')$ (Jacobian $\delta^2$) and integrating in $X' \in \mathbb{R}$ first gives
+\[
+C_\beta^{n+1}(n!)^2 \delta^{n+2} \int_{|Y'|\le \mathsf{M}^{m_\beta}} \int_{\mathbb{R}} \big(\delta d + \delta |X-X'|\big)^{-1-\beta-n}\,dX'\,dY'
+\le C_\beta^{n+1}(n!)^2 \delta^{1-\beta} d^{-n} \frac{\mathsf{M}^{m_\beta}}{d^\beta}.
+\]
+\item Outside $\{|X'| + |Y'| \le D_*^{1/2}\}$, we have $|z - z'| \ge c \delta D_*^{1/2}$ since $R_b \ll D_*^{1/2}$. For $n \ge 1$, integrating \eqref{eq:k_diff_decay} over $|z'| \ge c\delta D_*^{1/2}$ yields
+\[
+C_\beta^{n+1}(n!)^2 \delta^n \int_{|z'|\ge c\delta D_*^{1/2}} |z'|^{-1-\beta-n}\,dz'
+\le C_\beta^{n+1}(n!)^2 \delta^{1-\beta} (D_*^{1/2})^{1-\beta-n}
+\le C_\beta^{n+1}(n!)^2 \delta^{1-\beta} d^{-n} \frac{d}{D_*^{\beta/2}},
+\]
+using $d < D_*^{1/2}$ for $n \ge 1$. For $n = 0$, the integral over the symmetric complement $\{|X'| + |Y'| > D_*^{1/2}\}$ vanishes at $z = 0$ by evenness of $q$ and oddness of $k_\beta - k_{\beta,\delta d}$; applying the mean value theorem and the $n = 1$ bound just proved over the segment from $0$ to $(X,Y)$ ($|(X,Y)| \le 4 R_b$) yields $C_\beta \delta^{1-\beta} R_b / D_*^{\beta/2}$.
+\end{itemize}
+Combining these bounds establishes \eqref{eq:far_vel_est}.
+\end{proof}
+
+\subsection{Comparison in the smaller rectangle $\Omega_D$}\label{sec:compare_rect}
+
+For a scalar $W$ as in Proposition~\ref{prop:strip}, viewed also in physical variables, define the comparison velocity on $\Omega_{2D}$ by
+\begin{equation}\label{eq:usharp}
+u^\sharp := U_\beta(P - P_{\mathrm{in}}) + a\big((U_\beta - K_{\beta,\delta d}) q + K_{\beta,\delta d} W\big) + a\epsilon(U_\beta - K_{\beta,\delta d_1}) v,
+\end{equation}
+where $P_{\mathrm{in}} := P \mathbf{1}_{\Omega_{D_*}}$ (so $\|P_{\mathrm{in}}\|_{L^1} \le e^{-\mathsf{M}^2}$ by Lemma~\ref{lem:old_mass}, and $P(1-\psi) - P_{\mathrm{in}}$ is supported outside $\Omega_{D_*}$ at distance $\ge c\delta D_*$ from $\Omega_{2D}$). Notice that $u^\sharp$ retains the exact $q$ in the far-field part $(U_\beta - K_{\beta,\delta d}) q$.
+
+\begin{lemma}[$L^2$ comparison on $\Omega_D$]\label{lem:compare}
+Fix $j \ge 2$. Suppose that the fields in \eqref{eq:W_res} are such that, in physical variables, the transport operator there is $\partial_t + u^\sharp \cdot \nabla_z$, and assume that $W$ satisfies \eqref{eq:W_vert}--\eqref{eq:W_vert_outer} and $q(0,\cdot)$ is the initial datum provided by Proposition~\ref{prop:strip}. Then, for all $t \in [0,T]$,
+\begin{equation}\label{eq:compare_est}
+\int_{\Omega_D(t)} |q - W|^2\,dz + \int_{\Omega_D(t) \cap \{|Y| \ge 2\gamma\}} v\,dz \le e^{-\mathsf{M}/8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Subtracting \eqref{eq:usharp} from $u = U_\beta(P + aq + a\epsilon v)$ gives the exact identity
+\begin{equation}\label{eq:u_diff}
+u - u^\sharp = U_\beta P_{\mathrm{in}} + a K_{\beta,\delta d}(q - W) + a\epsilon K_{\beta,\delta d_1} v.
+\end{equation}
+Set $n := \lceil \mathsf{M} \rceil$ and $\xi_i := 2D - i D / n$ for $0 \le i \le n$. Choose smooth product cutoffs $\alpha_i$ as in Section~\ref{sec:old_mass}, equal to $1$ on $\Omega_{\xi_i}$ and supported in $\Omega_{\xi_i + D/(3n)}$. Since $d = D/(100 \mathsf{M})$ and $d_1 = \gamma/4$, enlarging $\operatorname{supp}(\alpha_i)$ by the support of either $K_{\beta,\delta d}$ or $K_{\beta,\delta d_1}$ remains inside $\Omega_{\xi_{i-1}}$.
+
+Let $f(t)$ be the integrand in \eqref{eq:W_vert}, and define the rising lower barrier heights
+\[
+y_i(t) := \gamma + \frac{i\gamma}{2n} + \int_0^t f(u)\,du \in [\gamma,\, 7\gamma/4].
+\]
+Choose smooth nondecreasing cutoffs $\beta_i$ of $|Y| - y_i(t)$, vanishing on $(-\infty, -\gamma/(4n)]$ and equal to $1$ on $[0,\infty)$, with $|\nabla_z \beta_i| \le C_\gamma n/\delta$. On the transition region of $\beta_i$, $|Y| \in [y_{i-1}, y_i] \subset [\gamma, 7\gamma/4]$, so $(\partial_t + u^\sharp \cdot \nabla_z)\beta_i \le 0$ by \eqref{eq:W_vert}. Define
+\[
+E_i(t) := \int_{\Omega_{\xi_i}(t)} |q - W|^2\,dz, \qquad
+m_i(t) := \int_{\Omega_{\xi_i}(t) \cap \{|Y| \ge y_i(t)\}} v\,dz.
+\]
+We test the equation for $q - W$, namely $(\partial_t + u\cdot\nabla_z)(q - W) = -(u - u^\sharp)\cdot\nabla_z W - R_W$ (where $|R_W| \le e^{-2\mathsf{M}}$ on $\Omega_{3D}$ by \eqref{eq:W_res}), against $\alpha_i (q - W)$, and we test $(\partial_t + u\cdot\nabla_z) v = 0$ against $\alpha_i \beta_i$.
+
+First, we estimate the cutoff terms $(\partial_t + u\cdot\nabla_z)\alpha_i$ uniformly for any nonnegative integrand $h \in \{|q-W|^2, v\beta_i, q\beta_i^+\}$ (with $\beta_i^+$ introduced in Case~2 below) satisfying $0 \le h \le 1$, setting $x := \int_{\Omega_{\xi_{i-1}}} h\,dz$. By \eqref{eq:A_XoverB}, the linear flow $M z$ gives a nonpositive contribution. The Taylor error \eqref{eq:taylor_hyp}, the field $U_\beta P_{\mathrm{in}}$ (bounded pointwise by $e^{-\mathsf{M}}\delta$), and the separated field $U_\beta(P(1-\psi) - P_{\mathrm{in}})$ contribute at most $C x$. For $a U_\beta(q + \epsilon v)$ on $\Omega_{2D} \subset \{|X|+|Y| \le D_*^{1/2}\}$, Lemma~\ref{lem:far_vel} gives $\operatorname{supp}(q+\epsilon v) \cap \{|X'|+|Y'|\le D_*^{1/2}\} \subset \{|Y'|\le E_0 + 1\}$, so combining the strip bound \eqref{eq:strip_schur} on $|X'|+|Y'| \le D_*^{1/2}$ with evenness outside $D_*^{1/2}$ yields
+\[
+\frac{a}{\delta}\|U_\beta(q + \epsilon v)\|_{L^\infty(\Omega_{2D})}
+\le C_\beta \nu \Big(E_0^{1-\beta} + D B_* D_*^{-\beta/2}\Big)
+\le C_\beta Q^{3 + \lceil 100/\beta \rceil}.
+\]
+Dividing by the transition width $D/(3n)$ of $\alpha_i$ yields at most $C_\beta \mathsf{M} Q^{3 + \lceil 100/\beta \rceil} D^{-1} x \ll x$ by \eqref{eq:hierarchy}. Thus all $\nabla_z \alpha_i$ terms together cost at most $C x$.
+
+We also bound the third term $a\epsilon K_{\beta,\delta d_1} v$ in \eqref{eq:u_diff} once and for all. By Lemma~\ref{lem:op_bounds}(4) (\eqref{eq:small_L1}), $\|k_{\beta,\delta d_1}\|_{L^1(\mathbb{R}^2)} \le C_\beta \delta^{1-\beta}$.
+\begin{itemize}
+\item On $\operatorname{supp}(\alpha_i) \cap \operatorname{supp}(\nabla_z W) \subset \{|Y| \ge 4\gamma\}$, the convolution $K_{\beta,\delta d_1} v$ evaluates $v$ only on $\{|Y'| \ge 4\gamma - \gamma/4\} \subset \{|Y'| \ge y_{i-1}(t)\}$ inside $\Omega_{\xi_{i-1}}$. By Young's inequality $L^1 * L^2 \to L^2$,
+\[
+\|a\epsilon K_{\beta,\delta d_1} v\|_{L^2(\operatorname{supp}(\alpha_i)\cap\operatorname{supp}(\nabla_z W))}
+\le C_\beta a \epsilon \delta^{1-\beta} \|v\|_{L^2(\Omega_{\xi_{i-1}}\cap\{|Y'|\ge y_{i-1}\})}
+\le C_\beta \delta \nu \epsilon \sqrt{m_{i-1}}.
+\]
+\item Everywhere on $\mathbb{T}^2$, Young's inequality $L^1 * L^\infty \to L^\infty$ gives the direct pointwise bound
+\begin{equation}\label{eq:Kd1_Linf}
+\|a\epsilon K_{\beta,\delta d_1} v\|_{L^\infty(\mathbb{T}^2)} \le C_\beta \delta \nu \epsilon.
+\end{equation}
+\end{itemize}
+In particular, the contribution of $a\epsilon K_{\beta,\delta d_1} v$ to the $\nabla_z \beta_i$ term is at most $C_{\beta,\gamma} n \nu \epsilon m_{i-1} \le m_{i-1}$ since $n \epsilon = \mathsf{M} e^{-cL} \ll 1$ (avoiding any $L^p$ loss).
+
+It remains to estimate the middle term $a K_{\beta,\delta d}(q - W)$ in \eqref{eq:u_diff}, where the global $L^2$-norm of $K_{\beta,\delta d}$ would grow like $(\delta d)^{1-\beta}$. We treat $\beta \in (\frac{1}{2}, 1)$ and $\beta \in (0, \frac{1}{2}]$ separately so that every factor remains strictly below $\mathsf{M} = Q^{10000}$.
+
+\emph{Case 1: $\frac{1}{2} < \beta < 1$.}
+Here $E_0 = Q^{\lceil 100/\beta \rceil} \le Q^{200}$, so $(E_0 + 1)^{1-\beta} \le 2 Q^{100}$. By Lemma~\ref{lem:far_vel}, both $q$ and $W$ are supported in $\{|Y'| \le E_0 + 1\}$ on $\Omega_{2D}$. Applying the uniform-in-$d$ horizontal-strip Schur bound \eqref{eq:strip_schur} on $\{|Y| \le E_0 + 1\}$ gives
+\[
+\|a K_{\beta,\delta d}(q - W)\|_{L^2(\operatorname{supp}(\alpha_i) \cap \{|Y| \le E_0 + 1\})}
+\le C_\beta \delta \nu (E_0 + 1)^{1-\beta} \sqrt{E_{i-1}}
+\le C_\beta \delta \nu Q^{100} \sqrt{E_{i-1}}.
+\]
+Since $|\nabla_z W| \le Q^{100}/\delta$, $|R_W| \le e^{-2\mathsf{M}}$, and $E_i(0) \le |\Omega_{2D}(0)| e^{-4\mathsf{M}} \le e^{-3\mathsf{M}}$, Cauchy--Schwarz yields
+\begin{align*}
+E_i(t) &\le C_\beta Q^{600} \int_0^t \big(E_{i-1} + \epsilon^2 m_{i-1}\big)\,du + e^{-\mathsf{M}/2},\\
+m_i(t) &\le C_{\beta,\gamma} Q^{600} \int_0^t \Big(m_{i-1} + n \sqrt{E_{i-1} m_{i-1}}\Big)\,du + e^{-\mathsf{M}/2}.
+\end{align*}
+Setting $\epsilon' := \max(\epsilon, e^{-\mathsf{M}/20})$ and $A_i := E_i + (\epsilon')^2 m_i$, we have $n\epsilon' \to 0$, so
+\[
+A_i(t) \le Q^{700} \int_0^t A_{i-1}(u)\,du + 2 e^{-\mathsf{M}/2}.
+\]
+Since $A_0 \le C$, iterating $n = \lceil \mathsf{M} \rceil$ times gives
+\[
+A_n(t) \le C \frac{(T Q^{700})^n}{n!} + 2 e^{-\mathsf{M}/2} \exp(T Q^{700}) \le e^{-\mathsf{M}/3}.
+\]
+Dividing by $(\epsilon')^2$ yields \eqref{eq:compare_est}.
+
+\emph{Case 2: $0 < \beta \le \frac{1}{2}$.}
+Here we introduce a vertical mass barrier above the strip $\{|Y| \le 3\}$. Let $f^+(t)$ be the integrand in \eqref{eq:W_vert_outer}, set
+\[
+y_i^+(t) := 4 + \frac{i}{2n} + \int_0^t f^+(u)\,du \in \big[4,\, 19/4\big],
+\]
+and let $\beta_i^+$ be a smooth nondecreasing cutoff of $|Y| - y_i^+(t)$, vanishing on $(-\infty, -1/(4n)]$ and equal to $1$ on $[0,\infty)$, with $|\nabla_z \beta_i^+| \le C n/\delta$. On the transition layer of $\beta_i^+$, $|Y| \in [y_{i-1}^+, y_i^+] \subset [4, 5]$, so $(\partial_t + u^\sharp \cdot \nabla_z)\beta_i^+ \le 0$ by \eqref{eq:W_vert_outer}. Define
+\[
+q_i^+(t) := \int_{\Omega_{\xi_i}(t) \cap \{|Y| \ge y_i^+(t)\}} q(t,z)\,dz,
+\]
+which vanishes at $t = 0$ by \eqref{eq:init_supp}. Test $(\partial_t + u\cdot\nabla_z) q = 0$ against $\alpha_i \beta_i^+$.
+
+On $\Omega_{\xi_{i-1}}$, split $q - W = g_{\mathrm{in}} + g_{\mathrm{out}}$, where
+\[
+g_{\mathrm{in}} := (q - W)\mathbf{1}_{\Omega_{\xi_{i-1}} \cap \{|Y'| < y_{i-1}^+\}}, \qquad
+g_{\mathrm{out}} := q \mathbf{1}_{\Omega_{\xi_{i-1}} \cap \{|Y'| \ge y_{i-1}^+\}}
+\]
+(using $W = 0$ on $|Y'| \ge 3$).
+\begin{itemize}
+\item For $g_{\mathrm{in}}$, since $\operatorname{supp}(g_{\mathrm{in}}) \subset \{|Y'| \le 5\}$, the strip Schur bound \eqref{eq:strip_schur} on $\{|Y| \le 5\}$ yields, uniformly in $d$,
+\[
+\|a K_{\beta,\delta d} g_{\mathrm{in}}\|_{L^2(\operatorname{supp}(\alpha_i) \cap \{|Y| \le 5\})} \le C_\beta \delta \nu \sqrt{E_{i-1}}.
+\]
+By Cauchy--Schwarz, $a K_{\beta,\delta d} g_{\mathrm{in}}$ contributes at most $C_\beta Q^{100} \nu E_{i-1}$ to $\dot{E}_i$, at most $C_{\beta,\gamma} n \nu \sqrt{E_{i-1} m_{i-1}}$ to $\dot{m}_i$, and (using $\|q\|_{L^2(\operatorname{supp}(\alpha_i \nabla_z \beta_i^+))} \le \sqrt{q_{i-1}^+}$) at most $C_\beta n \nu \sqrt{E_{i-1} q_{i-1}^+}$ to $\dot{q}_i^+$.
+\item For $g_{\mathrm{out}}$, note that $\|g_{\mathrm{out}}\|_{L^1} = q_{i-1}^+$. For any measurable vertical band $I_Y \subset \mathbb{R}$ and any fixed $z' = \delta O(X', Y')^t \in \mathbb{R}^2$, integrating \eqref{eq:kd_pointwise} in $X$ first gives
+\begin{equation}\label{eq:band_fubini}
+\int_{Y \in I_Y} \int_{\mathbb{R}} |k_{\beta,\delta d}(z - z')|\,dz
+\le C_\beta \delta^{1-\beta} \int_{I_Y} |Y - Y'|^{-\beta}\,dY
+\le \frac{C_\beta}{1-\beta} \delta^{1-\beta} |I_Y|^{1-\beta},
+\end{equation}
+uniformly in $z'$ and $d$. Applying Fubini's theorem together with $|q - W|, v, q \le 1$ and $a \delta^{-\beta} = \nu$:
+  \begin{itemize}
+  \item In $\dot{E}_i$ ($I_Y = [-3,3]$, $|I_Y| = 6$, $|\nabla_z W| \le Q^{100}/\delta$), $a K_{\beta,\delta d} g_{\mathrm{out}}$ contributes at most $C_\beta Q^{100} \nu q_{i-1}^+$.
+  \item In $\dot{m}_i$ ($I_Y = [-2\gamma, 2\gamma]$, $|\nabla_z \beta_i| \le C_\gamma n/\delta$), it contributes at most $C_{\beta,\gamma} n \nu q_{i-1}^+$.
+  \item In $\dot{q}_i^+$ ($I_Y = \{|Y| \in [y_{i-1}^+, y_i^+]\}$, whose total measure is $|I_Y| \le 1/n$, and $|\nabla_z \beta_i^+| \le C n/\delta$), \eqref{eq:band_fubini} gives
+  \[
+  \frac{C n}{\delta} \cdot a \cdot C_\beta \delta^{1-\beta} n^{-(1-\beta)} q_{i-1}^+
+  = C_\beta \nu n^\beta q_{i-1}^+ \le C_\beta \nu n^{1/2} q_{i-1}^+,
+  \]
+  because $\beta \le \frac{1}{2}$.
+  \end{itemize}
+\end{itemize}
+In $\dot{q}_i^+$, the remaining term $a\epsilon K_{\beta,\delta d_1} v$ costs at most $C_\beta n \nu \epsilon q_{i-1}^+ \le q_{i-1}^+$ by \eqref{eq:Kd1_Linf}, and $U_\beta P_{\mathrm{in}}$ costs at most $C n e^{-\mathsf{M}} q_{i-1}^+ \le q_{i-1}^+$. Collecting all bounds gives, for $1 \le i \le n$,
+\begin{align*}
+E_i(t) &\le C_\beta Q^{600} \int_0^t \big(E_{i-1} + \epsilon^2 m_{i-1} + q_{i-1}^+\big)\,du + e^{-\mathsf{M}/2},\\
+m_i(t) &\le C_{\beta,\gamma} Q^{600} \int_0^t \Big(m_{i-1} + n\sqrt{E_{i-1} m_{i-1}} + n q_{i-1}^+\Big)\,du + e^{-\mathsf{M}/2},\\
+q_i^+(t) &\le C_\beta Q^{600} \int_0^t \Big(n^{1/2} q_{i-1}^+ + n\sqrt{E_{i-1} q_{i-1}^+}\Big)\,du + e^{-\mathsf{M}/2}.
+\end{align*}
+Set $\epsilon' := \max(\epsilon, e^{-\mathsf{M}/20})$ and form the weighted combination
+\[
+A_i(t) := E_i(t) + (\epsilon')^2 m_i(t) + n^{-2/3} q_i^+(t).
+\]
+In the resulting inequality, the cross terms satisfy $q_{i-1}^+ = n^{2/3}(n^{-2/3} q_{i-1}^+)$, $n^{-2/3} \cdot n \sqrt{E_{i-1} q_{i-1}^+} = n^{2/3} \sqrt{E_{i-1} \cdot n^{-2/3} q_{i-1}^+}$, $(\epsilon')^2 n q_{i-1}^+ = (\epsilon')^2 n^{5/3}(n^{-2/3} q_{i-1}^+) \ll n^{-2/3} q_{i-1}^+$, and $n\epsilon' \ll 1$. Since $n^{1/2} \le n^{2/3}$, we obtain
+\[
+A_i(t) \le Q^{700} n^{2/3} \int_0^t A_{i-1}(u)\,du + 3 e^{-\mathsf{M}/2}.
+\]
+Iterating $n = \lceil \mathsf{M} \rceil$ times (with $\mathsf{M} = Q^{10000}$, $A_0 \le C$, and $T \le Q^2$) and applying Stirling's bound $n! \ge (n/e)^n$ yields
+\[
+A_n(t)
+\le C \frac{(T Q^{700} n^{2/3})^n}{n!} + 3 e^{-\mathsf{M}/2} \exp\!\big(T Q^{700} n^{2/3}\big)
+\le C \left(\frac{e Q^{702}}{n^{1/3}}\right)^n + 3 \exp\!\Big(-\frac{\mathsf{M}}{2} + Q^{7369}\Big)
+\le e^{-\mathsf{M}/3},
+\]
+because $n^{1/3} \ge Q^{10000/3} \gg e Q^{702}$ and $Q^{7369} \ll \mathsf{M}$. Dividing by $(\epsilon')^2$ proves \eqref{eq:compare_est}.
+\end{proof}
+
+\begin{remark}[First strip on $\mathbb{T}^2$]\label{rem:first_compare}
+For the first strip ($j = 1$), take $q = q_1$, $a = a_1$, $W = W_1$, $\delta = 1$, $P = 0$, and $V = a_1 \epsilon(U_\beta - K_{\beta,d_1}) v$ in Proposition~\ref{prop:first_strip}. The proof of Lemma~\ref{lem:compare} simplifies on the full torus $\mathbb{T}^2$: let $Y$ be the vertical coordinate modulo $2\pi$ with $|Y|$ its distance to $0$, take $\alpha_i \equiv 1$, and replace $K_{\beta,\delta d}(q - W)$ by $U_\beta(q_1 - W_1)$. By \eqref{eq:U_Lp}, $\|U_\beta(q_1 - W_1)\|_{L^2(\mathbb{T}^2)} \le C_\beta \|q_1 - W_1\|_{L^2(\mathbb{T}^2)}$ directly with no strip restriction or vertical barrier needed, while \eqref{eq:Kd1_Linf} still holds with $\delta = 1$. Hence the coupled iteration for $E_i \equiv \|q_1 - W_1\|_{L^2(\mathbb{T}^2)}^2$ and $m_i$ closes identically and gives $\|q_1 - W_1\|_{L^2(\mathbb{T}^2)}^2 \le e^{-\mathsf{M}_1/8}$.
+\end{remark}
+

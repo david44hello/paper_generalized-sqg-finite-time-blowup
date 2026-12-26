@@ -1,0 +1,463 @@
+
+\section{Introduction}\label{sec:intro}
+
+We consider the initial value problem for the inviscid generalized surface quasi-geostrophic (gSQG) equation on the two-dimensional torus $\mathbb{T}^2 = (\mathbb{R}/2\pi\mathbb{Z})^2$:
+\begin{equation}\label{eq:gsqg}
+\begin{cases}
+\partial_t \theta + u \cdot \nabla \theta = 0, \\
+u = \nabla^\perp (-\Delta)^{-1+\beta/2} \theta, \\
+\theta(0,\cdot) = \theta_0,
+\end{cases}
+\end{equation}
+where $\beta \in (0,1)$ is a fixed parameter, $\nabla^\perp = J\nabla = (-\partial_2, \partial_1)$ with $J(z_1,z_2) = (-z_2, z_1)$, and the Fourier multiplier of $(-\Delta)^{-1+\beta/2}$ is defined to be $|k|^{-2+\beta}$ for $k \in \mathbb{Z}^2 \setminus \{0\}$ and $0$ for $k = 0$. The one-parameter family \eqref{eq:gsqg} interpolates continuously between the two-dimensional incompressible Euler equation in vorticity form ($\beta = 0$, where $u = \nabla^\perp (-\Delta)^{-1}\theta$ gains one full derivative) and the inviscid surface quasi-geostrophic (SQG) equation ($\beta = 1$, where $u = \nabla^\perp (-\Delta)^{-1/2}\theta$ is a zero-order Riesz transform of $\theta$).
+
+For $\beta = 0$ (2D Euler), every smooth periodic initial datum gives rise to a global-in-time smooth solution (Wolibner~\cite{Wolibner1933}, Yudovich~\cite{Yudovich1963}), even though gradients can grow double-exponentially in time on domains with boundary (Kiselev--\v{S}ver\'ak~\cite{KiselevSverak2014}). For every $\beta \in (0,2)$, whether smooth unforced periodic solutions of \eqref{eq:gsqg} can develop finite-time singularities has been a central open problem in mathematical fluid dynamics since the introduction of SQG by Constantin--Majda--Tabak~\cite{CMT1994} and the generalized family by C\'ordoba--Fontelos--Mancho--Rodrigo~\cite{CFMR2005}. Our main theorem resolves this problem across the entire sub-SQG range $0 < \beta < 1$.
+
+\begin{theorem}\label{thm:main}
+For every $\beta \in (0,1)$, there exists a function $\theta_0 \in C^\infty(\mathbb{T}^2)$ with zero mean such that the maximal time of existence $T_*$ of the unique smooth solution $\theta$ to the inviscid generalized SQG equation \eqref{eq:gsqg} on $\mathbb{T}^2$ is finite. In particular,
+\begin{equation}\label{eq:bkm}
+\int_0^{T_*} \|\nabla \theta(t,\cdot)\|_{L^\infty(\mathbb{T}^2)}\,dt = +\infty.
+\end{equation}
+Moreover, $\theta_0$ may be chosen to satisfy
+\[
+\theta_0(-x) = \theta_0(x) < \theta_0(0) \quad \text{for every } x \in \mathbb{T}^2 \setminus \{0\},
+\qquad
+\partial^\alpha \theta_0(0) = 0 \quad \text{for every multi-index } |\alpha| > 0.
+\]
+\end{theorem}
+
+At the endpoint $\beta = 1$, the same statement was recently proved by Silvestre~\cite[Theorem~1.1]{Silvestre2026}. Our proof adapts his construction to $0 < \beta < 1$; in Section~\ref{sec:background} we explain what is taken from~\cite{Silvestre2026} and what is new. Theorem~\ref{thm:main} shows that the two-dimensional Euler equation is the sharp threshold in this family: at $\beta = 0$ all smooth periodic solutions are global, whereas for every $0 < \beta < 1$ some of them blow up. Together with~\cite{Silvestre2026}, this covers the full range $0 \le \beta \le 1$. The more singular range $1 < \beta < 2$ remains open for smooth, unforced periodic solutions.
+
+Because $u$ is divergence-free, $\theta$ is transported along area-preserving trajectories of $u$; in particular, the mean of $\theta$ and all its $L^p(\mathbb{T}^2)$ norms ($1 \le p \le \infty$) remain invariant on $[0,T_*)$. When $\theta_0$ is even and satisfies $\partial^\alpha \theta_0(0) = 0$ for all $|\alpha| > 0$, $u(t,\cdot)$ is odd, so the origin remains a fixed point of the flow and all positive-order derivatives $\partial^\alpha \theta(t,0)$ vanish identically as long as the solution remains smooth. As in the $\beta = 1$ construction, our proof does not pinpoint the exact spatial location of the first singularity; rather, assuming global smooth existence on a fixed interval $[0,T]$, we construct a cascade of arbitrarily thin strips whose partial velocity gradients at the origin diverge, contradicting a uniform $C^2$ bound transported by the smooth flow.
+
+\subsection{Background and related results}\label{sec:background}
+Constantin, Majda, and Tabak~\cite{CMT1994} introduced the SQG equation ($\beta = 1$) as a two-dimensional model sharing key geometric features with the three-dimensional Euler equation, including the transport-stretching identity for $\nabla^\perp \theta$ and the continuation criterion \eqref{eq:bkm}. The generalized family \eqref{eq:gsqg} ($0 < \beta < 2$) was studied by C\'ordoba--Fontelos--Mancho--Rodrigo~\cite{CFMR2005} and Chae--Constantin--C\'ordoba--Gancedo--Wu~\cite{CCCGW2012}, who established local well-posedness and continuation criteria in Sobolev spaces.
+
+Finite-time singularities for gSQG were previously obtained only under one of three structural relaxations:
+\begin{enumerate}
+\item \emph{Non-smooth patch solutions:} Kiselev--Ryzhik--Yao--Zlato\v{s}~\cite{KRYZ2016} proved finite-time singularity formation for gSQG patches on the half-plane $\mathbb{R}^2_+$ for small $\beta > 0$ (extended in Gancedo--Patel~\cite{GancedoPatel2021}), and recent works construct singular patches without boundary in lower regularity regimes.
+\item \emph{Domains with solid boundary:} Zlato\v{s}~\cite{Zlatos2025} established finite-time blowup for smooth initial data of gSQG on the half-plane $\mathbb{R}^2_+$ in the range $0 < \beta \le 1/2$ (corresponding to $\alpha = \beta/2 \in (0, 1/4]$ in his notation), making essential use of the impermeable boundary to pin a hyperbolic stagnation point.
+\item \emph{External forcing or reduced infinite-energy models:} C\'ordoba--Dom\'inguez--Lucas-Manch\'on--Mart\'inez-Zoroa~\cite{CDLM2026} constructed smooth finite-time blowup for forced gSQG in the more-singular regime $\beta > 1$; Chen--Hou--Huang~\cite{CHH2021} proved blowup for the 1D De Gregorio model of active-scalar/vorticity stretching.
+\end{enumerate}
+For unforced smooth solutions on $\mathbb{T}^2$, Kiselev--Nazarov~\cite{KiselevNazarov2012} constructed arbitrarily large Sobolev norm growth, and Jeong--Kim~\cite{JeongKim2024} proved strong ill-posedness in critical spaces. In the related incompressible porous media (IPM) equation, layered constructions have recently yielded finite-time blowup (C\'ordoba--Mart\'inez-Zoroa~\cite{CMZ2024}, Alp\"oge--Buckmaster--Coiculescu~\cite{ABC2025}, Dai~\cite{Dai2025}, Zheng~\cite{Zheng2025}). Recently, Silvestre~\cite{Silvestre2026} proved finite-time blowup for smooth periodic data at the endpoint $\beta = 1$, using a cascade of unstable horizontal strips with slowly growing boundary waves.
+
+Our proof closely follows Silvestre's. From~\cite{Silvestre2026} we adopt the overall plan of the argument and its division into Sections~\ref{sec:one_strip}--\ref{sec:return}, the two single-strip propositions, the choice of scales, the passage through the neutral point of the instability, the long periodic cylinder on which the wave is constructed, and the fixed-point argument for the initial datum. We also keep his notation and, wherever nothing changes, his arguments. Even so, we write out every step for $0 < \beta < 1$, so that the proof of Theorem~\ref{thm:main} relies only on standard analysis and can be read without consulting~\cite{Silvestre2026}. The new ingredients are those that the range $0 < \beta < 1$ requires. Passing from the scale-invariant Calder\'on--Zygmund kernel at $\beta = 1$ to the strictly smoothing Riesz kernel $K_\beta(z) \sim |z|^{-(1+\beta)}$ introduces the following new obstructions, as well as some simplifications:
+\begin{itemize}
+\item \emph{Loss of uniform $L^2$ boundedness of cutoff kernels ($d^{1-\beta}$ growth):} At $\beta = 1$, the cutoff velocity operator $K_d$ is bounded uniformly in $d$ on $L^2(\mathbb{R}^2)$. For $0 < \beta < 1$, $\|K_{\beta,d}\|_{L^1(\mathbb{R}^2)} \asymp d^{1-\beta} \to \infty$, which would destroy both the nested-rectangle comparison (Section~\ref{sec:comparison}) and the early-time return estimate (Section~\ref{sec:return}). We overcome this via a \emph{horizontal-strip Schur estimate} (Lemma~\ref{lem:op_bounds}(3)) showing $\|K_{\beta,d}\|_{L^p(|Y|\le Y_0)\to L^p(|Y|\le Y_0)} \le C_\beta Y_0^{1-\beta}$ completely independent of $d$, paired with an additional \emph{vertical mass barrier} $q_i^+(t)$ in Section~\ref{sec:comparison} and strip-support propagation $|Y| \le 3$ in Section~\ref{sec:return}.
+\item \emph{Super-unit rescaling ratio ($a/\delta = \nu \delta^{\beta-1} \gg \nu$):} At $\beta = 1$, $a/\delta = \nu$, so global $L^p$ velocity bounds immediately confine trajectories. For $0 < \beta < 1$, $a/\delta$ exceeds $\nu$ by $\delta^{\beta-1}$ (which is $e^{(1-\beta)\sqrt{l}}$ at $t = 0$ and reaches $e^{c(1-\beta)l}$ at late times). We overcome this in Lemma~\ref{lem:far_vel} via a \emph{conical-envelope continuity bootstrap} on $\Omega_{R_0/2}(s)$ combining an unconditional odd-H\"older bound $|U_\beta f(z)| \le C_\beta |z|^{1-\beta}\|f\|_\infty$ near the outer edge with a three-piece strip/oddness/micro-split decomposition in the interior.
+\item \emph{$\beta$-dependent coupling contraction ($a_\beta = \lceil 10(1+\beta)/\beta \rceil$):} At small horizontal wavenumbers $\kappa \to 0^+$, the instability growth rate scales as $\sigma(\kappa,0) \asymp \kappa^{1+\beta}$ while the spectral projections satisfy $\|P_\pm\| \lesssim \kappa^{-1}$. Consequently, the two-endpoint linear solver coupling product scales as $B_{\mathcal{T}} B_{\mathcal{O}} r_0^2 \lesssim L^{5 - a_\beta\cdot \beta/(1+\beta)}$, which contracts to at most $L^{-5} \to 0$ for every $\beta \in (0,1)$ upon choosing the sufficient exponent $a_\beta = \lceil 10(1+\beta)/\beta \rceil$—and simultaneously highlights why these estimates degenerate at 2D Euler ($\beta = 0$).
+\item \emph{Power-law spectral gap and extra $(1-\beta)$ derivative gain:} Because $K_\beta \in L^1_{\mathrm{loc}}(\mathbb{R}^2)$ and $G_\kappa^{(\beta)} = (\kappa^2 - \partial_y^2)^{-1+\beta/2}$ has order $-(2-\beta) < -1$, the local well-posedness and continuation bound $\|\nabla u\|_\infty \le C_\beta \|\nabla \theta\|_\infty$ hold without logarithmic loss, the spectral gap $\mathcal{A}|_{u^\perp} \ge c\,\mathrm{Id}$ in Lemma~\ref{lem:spec_perp} is established via an explicit $O(\varepsilon_0^{1-\beta})$ power-law kernel bound, and the multilinear graph operators in Section~\ref{sec:graphs} require no singular principal-value cancellation.
+\end{itemize}
+
+\subsection{Outline of the proof}\label{sec:outline}
+The mechanism is that of~\cite{Silvestre2026}; we describe it for $0 < \beta < 1$. Fix $\beta \in (0,1)$. All generic constants $c, C > 0$ are allowed to depend on $\beta$ (and on two fixed shear profiles chosen in Section~\ref{sec:spectral}), but never on the strip index $j$ or the growing scale parameters $L_j, Q_j, D_j, R_j, w_j, a_j$.
+
+Consider a horizontal shear $\theta(y)$ that equals $1$ near $y = 0$ and decreases symmetrically on the two flanks $E = E_+ \cup E_-$. Its velocity $(U(y),0)$ satisfies $U(0) = 0$ and $U'(0) > 0$. Perturbing this shear by a slowly growing unstable wave of amplitude $r_0 = L^{2-2a_\beta}$ and growth rate $\mu = L^{-a_\beta}$ (close to the neutral stability threshold $\lambda_c$) produces a velocity gradient at the origin of the form
+\[
+\nabla u(t,0) \approx \begin{pmatrix} 0 & a_{12} \\ a_{21} & 0 \end{pmatrix}, \qquad a_{12} \asymp 1, \quad a_{21} \asymp r_0,
+\]
+persisting for a time of order $\mu^{-1} = L^{a_\beta}$. Since $\sqrt{r_0}/\mu = L$, this saddle stretches a horizontal line element through the origin by an exponential factor $R \in [e^{cL}, e^{CL}]$, while compressing a much thinner horizontal strip of initial width $w$ and amplitude $a$ placed inside the constant plateau near the origin to final thickness $\delta(T) = w/R$.
+
+Under the gSQG Biot--Savart law $u = \nabla^\perp(-\Delta)^{-1+\beta/2}\theta$, a strip of amplitude $a$ and thickness $\delta$ produces velocity of order $a \delta^{1-\beta}$ and velocity gradient of order $\nu = a/\delta^\beta$. Choosing
+\[
+a = H \left(\frac{w}{R}\right)^\beta, \qquad w = \exp(-\sqrt{l}), \qquad R \in [e^{cl}, e^{Cl}],
+\]
+achieves a final velocity gradient $H$ at time $T$ while keeping every $C^m$ norm $a w^{-m} \le H \exp(-c\beta l + m\sqrt{l})$ super-exponentially small for every fixed $m \ge 0$ and every $\beta \in (0,1)$. Solving the wave backwards across its instability interval and across the neutral endpoint gains a factor $\exp(-cL)$ that overwhelms $(R^2/w)^m$ as $l = L^{4/5} = o(L)$, so all initial derivatives remain bounded uniformly in $j$ while the total time $\sum L_j^{a_\beta}/H_j$ stays bounded.
+
+The paper is organized as follows. In Section~\ref{sec:one_strip}, we establish the basic operator bounds for $K_\beta$ and $U_\beta$, fix the $\beta$-dependent parameter hierarchy, and state the two single-strip existence propositions (Propositions~\ref{prop:strip} and~\ref{prop:first_strip}). Sections~\ref{sec:length}--\ref{sec:initial_data} assume these two propositions and prove Theorem~\ref{thm:main}: Section~\ref{sec:length} tracks the recursive line-element stretching (Lemma~\ref{lem:length}), Section~\ref{sec:comparison} compares the approximate strip against a genuine smooth solution of \eqref{eq:gsqg} via the conical-envelope bootstrap and vertical mass barrier (Lemmas~\ref{lem:old_mass}--\ref{lem:compare}), and Section~\ref{sec:initial_data} proves local well-posedness, constructs a fixed point in a compact convex space of initial data, and derives the blowup contradiction at the origin. Sections~\ref{sec:graphs}--\ref{sec:return} then prove Propositions~\ref{prop:strip} and~\ref{prop:first_strip} in full.
+
+At the time of posting, we learned that Jianuo Xu~\cite{Xu2026} had also proved finite-time singularity formation for smooth, unforced, zero-mean periodic solutions of the inviscid generalized SQG equations across $0 < \beta < 1$. Our proof was found independently.
+
+Both papers build on Silvestre's cascade of unstable strips~\cite{Silvestre2026} and establish finite-time blowup on $\mathbb{T}^2$ for all $0 < \beta < 1$; Xu~\cite{Xu2026} also observes that the scaling symmetry $A\theta(At,z)$ yields any prescribed finite blowup time $T_* \in (0,\infty)$. The two proofs extend the construction to $\beta < 1$ in different ways. In~\cite{Xu2026}, the level-set equations are solved on the whole real line in Wiener spaces with a shrinking radius of horizontal analyticity; a separate analysis of the neutral turning-point crossing is avoided by exploiting the strict monotonicity of an indefinite quadratic form, and a dyadic recursion for vertical spreading is combined with an $L^1$ comparison estimate. The present paper stays closer to~\cite{Silvestre2026} and is substantially shorter. As in~\cite{Silvestre2026}, we construct the growing wave in Sobolev spaces $H^m$ on a long periodic cylinder, without requiring horizontal analyticity, and cross the neutral turning point directly by means of a modified energy at scale $T_c^{-2/3}$ and a triangular decoupling of the growing mode. Our contribution lies in the estimates needed to carry this through for every $\beta < 1$. To suppress the amplification on the long cylinder, which matters when $\beta \le \frac{5}{9}$, we combine an odd Galilean phase modulation of the wave with a sharpened $O(d^{-1-\beta})$ bound on the tail of the kernel. Finally, we close the nonlinear $L^2$ comparison through a continuity bootstrap on a conical envelope with empty exceptional set; for $0 < \beta \le \frac{1}{2}$ this is supplemented by an $n^{-2/3}$-weighted barrier that controls the vertical mass.
+
+
+\section{The problem in one strip}\label{sec:one_strip}
+
+Throughout the paper we fix $\beta \in (0,1)$. In this section we record the exact kernel and operator estimates for \eqref{eq:gsqg}, define the $\beta$-dependent parameter hierarchy, and formulate the single-strip problems Propositions~\ref{prop:strip} and~\ref{prop:first_strip}.
+
+\subsection{The Biot--Savart kernel and operator estimates}\label{sec:kernel}
+
+Write $U_\beta = J\nabla (-\Delta)^{-1+\beta/2}$, where $J(z_1,z_2) = (-z_2, z_1)$. On $\mathbb{R}^2$, using the Fourier transform convention $\hat{f}(\xi) = \int_{\mathbb{R}^2} f(z) e^{-iz\cdot\xi}\,dz$, the Riesz potential $(-\Delta)^{-1+\beta/2}$ has explicit kernel
+\begin{equation}\label{eq:Gbeta}
+G_\beta(z) = \frac{c_{2,\beta}}{|z|^\beta}, \qquad c_{2,\beta} := \frac{\Gamma(\beta/2)}{2^{2-\beta}\pi\,\Gamma(1-\beta/2)} > 0,
+\end{equation}
+as follows directly from the Bochner heat-kernel identity
+\[
+\frac{1}{(2\pi)^2}\int_{\mathbb{R}^2} |\xi|^{-2+\beta} e^{iz\cdot\xi}\,d\xi
+= \frac{1}{\Gamma(1-\beta/2)}\int_0^\infty t^{-\beta/2}\frac{e^{-|z|^2/(4t)}}{4\pi t}\,dt
+= \frac{c_{2,\beta}}{|z|^\beta}.
+\]
+The associated whole-plane Biot--Savart velocity kernel is
+\begin{equation}\label{eq:Kbeta}
+K_\beta(z) := J\nabla G_\beta(z) = \beta c_{2,\beta} \frac{(z_2,-z_1)}{|z|^{2+\beta}},
+\end{equation}
+which satisfies $|K_\beta(z)| = \beta c_{2,\beta}|z|^{-(1+\beta)}$ and $|\partial^\alpha K_\beta(z)| \le C_\beta^{n+1} n!\,|z|^{-1-\beta-n}$ for $n = |\alpha| \ge 0$. Because $1 + \beta < 2$, the kernel $K_\beta$ belongs to $L^1_{\mathrm{loc}}(\mathbb{R}^2)$: no principal-value regularization is needed for $K_\beta * f$.
+
+Fix an even cutoff function $\varrho \in C_c^\infty((-1,1))$ taking values in $[0,1]$, identically equal to $1$ on $[-1/2,1/2]$, and satisfying the Gevrey-$2$ derivative bounds
+\begin{equation}\label{eq:varrho}
+\|\varrho^{(n)}\|_\infty \le C^{n+1}(n!)^2 \qquad (n \ge 0).
+\end{equation}
+(For example, let $\eta_0 \in C_c^\infty((1/2,1))$ be a normalized rescaling of $\exp(-1/((t-1/2)(1-t)))$ with $\int_{1/2}^1 \eta_0 = 1$, and set $\varrho(t) := \int_{|t|}^1 \eta_0(s)\,ds$ for $|t| \le 1$ and $\varrho(t) := 0$ for $|t| > 1$; applying Cauchy's integral formula on disks of radius $\frac{1}{4}\min(t-\frac{1}{2}, 1-t)$ and maximizing $r^{-n}\exp(-c/r)$ yields \eqref{eq:varrho}.) For any $d > 0$, define the cutoff potential and divergence-free cutoff velocity operator
+\begin{equation}\label{eq:Kd}
+G_{\beta,d}^{\mathrm{cut}}(z) := G_\beta(z)\,\varrho(z_1/d)\,\varrho(z_2/d), \qquad K_{\beta,d} f := J\nabla \big(G_{\beta,d}^{\mathrm{cut}} * f\big).
+\end{equation}
+We use \eqref{eq:Kd} also on $\mathbb{T}^2$ whenever $[-d,d]^2$ fits inside a coordinate chart, and on a cylinder $\mathbb{R}/(2\pi N\mathbb{Z}) \times \mathbb{R}$ by horizontal periodization. When working in an orthonormal frame $O = (e, e^\perp)$, the square cutoff is aligned with the axes of $O$.
+
+Denote by $k_\beta$ the periodic velocity kernel of $U_\beta$ on $\mathbb{T}^2$ and by $k_{\beta,d} := J\nabla G_{\beta,d}^{\mathrm{cut}}$ the cutoff kernel.
+
+\begin{lemma}[Kernel and operator bounds for $0 < \beta < 1$]\label{lem:op_bounds}
+Let $\beta \in (0,1)$. There exist constants $C_\beta > 0$ depending only on $\beta$ such that:
+\begin{enumerate}
+\item[(1)] \emph{Periodic and far-field kernel decay:} For $0 < d < 1/4$ and every multi-index $\alpha$ with $n = |\alpha| \ge 0$, letting $|z|$ denote the distance to $0$ on $\mathbb{T}^2$,
+\begin{align}
+|\partial^\alpha k_\beta(z)| &\le C_\beta^{n+1} n!\,|z|^{-1-\beta-n}, \label{eq:k_decay}\\
+|\partial^\alpha (k_\beta - k_{\beta,d})(z)| &\le C_\beta^{n+1}(n!)^2 (d + |z|)^{-1-\beta-n}. \label{eq:k_diff_decay}
+\end{align}
+\item[(2)] \emph{Torus $L^p$ and odd-H\"older bounds:} For every $1 \le p \le \infty$ and every $f \in L^p(\mathbb{T}^2)$,
+\begin{equation}\label{eq:U_Lp}
+\|U_\beta f\|_{L^p(\mathbb{T}^2)} \le C_\beta \|f\|_{L^p(\mathbb{T}^2)}.
+\end{equation}
+Moreover, if $f \in L^\infty(\mathbb{T}^2)$ is even ($f(-z) = f(z)$), then $U_\beta f(0) = 0$ and
+\begin{equation}\label{eq:U_holder}
+|U_\beta f(z)| \le C_\beta |z|^{1-\beta}\|f\|_{L^\infty(\mathbb{T}^2)} \qquad \text{for all } z \in \mathbb{T}^2.
+\end{equation}
+\item[(3)] \emph{Uniform-in-$d$ horizontal-strip Schur bound:} For every $Y_0 > 0$, every $d \in (0,\infty]$ (with $K_{\beta,\infty} := K_\beta$ and $k_{\beta,\infty} := K_\beta$ denoting the whole-plane operator and kernel), and every $1 \le p \le \infty$,
+\begin{equation}\label{eq:strip_schur}
+\sup_{|Y| \le Y_0} \int_{|Y'| \le Y_0}\int_{\mathbb{R}} |k_{\beta,d}(X-X', Y-Y')|\,dX'\,dY' \le C_\beta Y_0^{1-\beta},
+\end{equation}
+and consequently $\|K_{\beta,d} f\|_{L^p(\mathbb{R}\times[-Y_0,Y_0])} \le C_\beta Y_0^{1-\beta} \|f\|_{L^p(\mathbb{R}\times[-Y_0,Y_0])}$ whenever $\operatorname{supp}(f) \subset \mathbb{R}\times[-Y_0,Y_0]$. In physical coordinates $|z_2| \le Y_0\delta$, the corresponding bound is $C_\beta (Y_0\delta)^{1-\beta}$.
+\item[(4)] \emph{Small-square $L^1$ bound:} For every $r > 0$,
+\begin{equation}\label{eq:small_L1}
+\|k_{\beta,r}\|_{L^1(\mathbb{R}^2)} \le C_\beta r^{1-\beta}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Periodize the Euclidean kernel by grouping opposite lattice translates:
+\[
+k_\beta(z) = K_\beta(z) + \frac{1}{2}\sum_{m \in \mathbb{Z}^2 \setminus \{0\}} \big(K_\beta(z + 2\pi m) + K_\beta(z - 2\pi m)\big).
+\]
+Since $K_\beta$ is odd, $K_\beta(2\pi m) + K_\beta(-2\pi m) = 0$. For $|z| \le \frac{3}{2}\pi$ and $m \ne 0$ (so $|2\pi m \pm z| \ge \frac{\pi}{2}|m|$), the mean value theorem and $|\nabla K_\beta(w)| \le C_\beta |w|^{-2-\beta}$ yield $|K_\beta(z+2\pi m)+K_\beta(z-2\pi m)| \le C_\beta |z|\,|m|^{-2-\beta}$, whose sum over $m \ne 0$ converges absolutely with bound $O(1/\beta)$ and defines a real-analytic function on $|z| < 2\pi$ whose $n$-th derivatives are uniformly bounded by $C_\beta^{n+1} n!$ on the compact ball $\{|z| \le \frac{3}{2}\pi\} \supset [-\pi,\pi]^2$. By Poisson summation on the differentiated heat kernel $\nabla^\perp (4\pi t)^{-1} e^{-|z|^2/(4t)}$ integrated against $\Gamma(1-\beta/2)^{-1}t^{-\beta/2}\,dt$, the Fourier transform $\int_{\mathbb{T}^2} k_\beta(z) e^{-i\xi\cdot z}\,dz$ equals $i J\xi |\xi|^{-2+\beta}$ for $\xi \in \mathbb{Z}^2 \setminus \{0\}$ and $0$ at $\xi = 0$. This establishes \eqref{eq:k_decay}. For \eqref{eq:k_diff_decay}, note that $k_\beta - k_{\beta,d}$ equals the analytic remainder on $|z| \le d/2$, while on $|z| > d/2$ differentiating $1 - \varrho(z_1/d)\varrho(z_2/d)$ via \eqref{eq:varrho} and the Leibniz rule yields $|\partial^\alpha (k_\beta - k_{\beta,d})(z)| \le C_\beta^{n+1}(n!)^2 (d+|z|)^{-1-\beta-n}$.
+
+(2) By \eqref{eq:k_decay} at $n = 0$, $k_\beta \in L^1(\mathbb{T}^2)$ with $\|k_\beta\|_{L^1(\mathbb{T}^2)} \le C_\beta \int_0^{2\pi} r^{-1-\beta} r\,dr \le C_\beta/(1-\beta)$, so Young's convolution inequality yields \eqref{eq:U_Lp} for all $1 \le p \le \infty$. If $f$ is even, then $U_\beta f(0) = \int_{\mathbb{T}^2} k_\beta(-z') f(z')\,dz' = 0$ because $k_\beta$ is odd. For $|z| \ge 1/2$, \eqref{eq:U_holder} follows immediately from \eqref{eq:U_Lp} at $p = \infty$. For $|z| < 1/2$, write
+\[
+|U_\beta f(z)| = \left|\int_{\mathbb{T}^2} \big(k_\beta(z-z') - k_\beta(-z')\big) f(z')\,dz'\right| \le \|f\|_\infty (I_1 + I_2),
+\]
+where we split at $|z'| \le 2|z|$ and $|z'| > 2|z|$. On $|z'| \le 2|z|$, we have $|z-z'| \le 3|z|$, so
+\[
+I_1 \le C_\beta \int_{|z'|\le 2|z|} \big(|z-z'|^{-1-\beta} + |z'|^{-1-\beta}\big)\,dz' \le \frac{C_\beta}{1-\beta}|z|^{1-\beta}.
+\]
+On $|z'| > 2|z|$, the mean value theorem and \eqref{eq:k_decay} at $n = 1$ give $|k_\beta(z-z') - k_\beta(-z')| \le C_\beta |z|\,|z'|^{-2-\beta}$, so
+\[
+I_2 \le C_\beta |z| \int_{2|z|}^{2\pi} r^{-2-\beta} r\,dr \le \frac{C_\beta}{\beta}|z|^{1-\beta}.
+\]
+Combining $I_1$ and $I_2$ yields \eqref{eq:U_holder}.
+
+(3) Expanding $k_{\beta,d}(z) = J\nabla(G_\beta(z)\varrho(z_1/d)\varrho(z_2/d))$, we obtain
+\[
+|k_{\beta,d}(x,y)| \le C_\beta |z|^{-1-\beta}\mathbf{1}_{\{|x|\le d,\,|y|\le d\}} + \frac{C_\beta}{d}|z|^{-\beta}\big(\mathbf{1}_{\{d/2\le|x|\le d,\,|y|\le d\}} + \mathbf{1}_{\{|x|\le d,\,d/2\le|y|\le d\}}\big).
+\]
+In the second term, $|x|, |y| \le d$ implies $|z| \le \sqrt{2}\,d$, so $d^{-1}|z|^{-\beta} \le \sqrt{2}\,|z|^{-1-\beta}$ everywhere on its support. Therefore, pointwise on all of $\mathbb{R}^2$,
+\begin{equation}\label{eq:kd_pointwise}
+|k_{\beta,d}(x,y)| \le C_\beta (x^2 + y^2)^{-\frac{1+\beta}{2}} \qquad \text{uniformly in } d \in (0,\infty].
+\end{equation}
+Integrating \eqref{eq:kd_pointwise} first in $x \in \mathbb{R}$ and then in $y \in [-2Y_0, 2Y_0]$ gives
+\[
+\int_{-2Y_0}^{2Y_0}\int_{\mathbb{R}} (x^2+y^2)^{-\frac{1+\beta}{2}}\,dx\,dy
+= \left(\int_{\mathbb{R}} (u^2+1)^{-\frac{1+\beta}{2}}\,du\right)\int_{-2Y_0}^{2Y_0} |y|^{-\beta}\,dy
+= C_\beta' Y_0^{1-\beta},
+\]
+since $1 + \beta > 1$ and $\beta < 1$. This proves \eqref{eq:strip_schur}, and Schur's test gives the $L^p$ bound for all $1 \le p \le \infty$. The physical-coordinate version follows by scaling $z = \delta(X,Y)$.
+
+(4) Integrating \eqref{eq:kd_pointwise} over the support $[-r,r]^2$ of $k_{\beta,r}$ gives $\|k_{\beta,r}\|_{L^1(\mathbb{R}^2)} \le C_\beta \int_0^{2r} \rho^{-1-\beta}\rho\,d\rho \le C_\beta r^{1-\beta}$.
+\end{proof}
+
+\subsection{The $\beta$-dependent parameter hierarchy}\label{sec:params}
+
+Define the four fixed integer exponents depending only on $\beta \in (0,1)$:
+\begin{equation}\label{eq:beta_exps}
+a_\beta := \left\lceil \frac{10(1+\beta)}{\beta} \right\rceil \ge 21, \qquad
+m_\beta := \left\lceil \frac{2}{\beta} \right\rceil + 5 \ge 8, \qquad
+N_\beta := \left\lceil \frac{100}{\beta} \right\rceil, \qquad
+N_\beta' := \left\lceil \frac{4}{\beta} \right\rceil.
+\end{equation}
+Fix $L_1 = L_1(\beta)$ sufficiently large. The common time interval is $[0,T]$ with
+\[
+T := L_1^{a_\beta}.
+\]
+We define the recursive scale parameters by
+\begin{equation}\label{eq:params}
+\begin{gathered}
+L_j = L_{j-1}^{5/4}, \qquad Q_j = \exp\big((\log L_j)^2\big), \\
+H_1 = 1, \quad H_j = Q_j H_{j-1}, \qquad w_j = \exp\big(-\sqrt{L_{j-1}}\big) \quad (j \ge 2).
+\end{gathered}
+\end{equation}
+We use $Q_1 = \exp((\log L_1)^2)$ as well. Since $\sum_{i \ge 0} (4/5)^{2i} = 25/9 < 3$ and $\sum_{i \ge 1} (4/5)^{2i} = 16/9 < 2$, we have $H_j \le Q_j^3$ for every $j \ge 1$ and $H_{j-1} \le Q_j^{16/9} < Q_j^2$ for every $j \ge 2$.
+
+When working on a fixed strip $j \ge 2$, we drop the subscript $j$ and write
+\[
+L = L_j, \qquad l = L_{j-1} = L^{4/5}, \qquad Q = Q_j, \qquad H = H_j, \qquad H_p = H_{j-1}, \qquad w = w_j.
+\]
+We write $f \asymp g$ when $c g \le f \le C g$ for constants depending only on $\beta$ and the fixed shear profiles, and $C_m$ for constants also allowed to depend on a differentiation order $m$. All estimates are uniform in $j$ for $L_1(\beta)$ large enough; when an estimate is stated at each fixed order $m$, the lower bound on $L$ may depend on $m$ and $\beta$.
+
+We define the spatial cutoff lengths and accuracy parameter by
+\begin{equation}\label{eq:lengths}
+\begin{gathered}
+D := \exp\!\left(\frac{\beta^2}{10000}\sqrt{l}\right), \qquad
+D_* := D^{N_\beta}, \qquad
+R_0 := D_*^{N_\beta'}, \\
+\mathsf{M} := Q^{10000}, \qquad
+d := \frac{D}{100 \mathsf{M}}, \qquad
+d_1 := \frac{\gamma}{4},
+\end{gathered}
+\end{equation}
+where $\gamma > 0$ is a small constant determined solely by $\beta$ and the two fixed shear profiles in Section~\ref{sec:spectral}. We also set $\mathsf{M}_j := Q_j^{10000}$ for $j \ge 1$ (so $\mathsf{M} = \mathsf{M}_j$ for fixed $j \ge 2$, and $\mathsf{M}_1 = Q_1^{10000}$). Observe the exact exponent relations verified from \eqref{eq:beta_exps}--\eqref{eq:lengths}:
+\begin{equation}\label{eq:R0_bounds}
+D_* \le \exp(0.011\,\beta\sqrt{l}), \qquad R_0 \le \exp(0.06\sqrt{l}), \qquad
+D_*^{\beta/2} \ge D^{50}, \qquad R_0^\beta \ge D_*^4.
+\end{equation}
+Moreover, for any fixed $C, \varepsilon > 0$ (depending on $\beta$),
+\begin{equation}\label{eq:hierarchy}
+\begin{gathered}
+L^C = o(Q), \qquad Q^C = o(D^\varepsilon), \qquad \exp\big(C(\log Q)^2\big) = o(D^\varepsilon), \\
+\exp(Cl) = o(\exp(\varepsilon L)), \qquad l = o(\mathsf{M}^{3/2}).
+\end{gathered}
+\end{equation}
+Note in particular the last comparison in \eqref{eq:hierarchy}: $\log(\mathsf{M}^{3/2}) = 15000(\log L)^2 \gg \frac{4}{5}\log L = \log l$, so $\exp(Cl) \ll \exp(\mathsf{M}^{3/2}/10)$ for large $L$.
+
+\subsection{The linear part of the exterior velocity}\label{sec:linear_ext}
+
+Suppose that near the origin the velocity produced by the preceding strips is $M(t)z$, where $M:[0,T] \to \mathfrak{sl}_2(\mathbb{R})$ is a continuous trace-free matrix function. Let $F$ solve $\dot{F} = MF$, $F(0) = \mathrm{Id}$, and set
+\begin{equation}\label{eq:frame}
+\begin{gathered}
+g = |F e_1|, \qquad R = g(T), \qquad e = \frac{F e_1}{g}, \qquad e^\perp = Je, \qquad O = (e, e^\perp), \\
+\chi = e \cdot Me, \qquad b_* = e \cdot M e^\perp + e^\perp \cdot M e.
+\end{gathered}
+\end{equation}
+Then $\dot{g}/g = \chi$ and $\dot{e} = (e^\perp \cdot Me)e^\perp$. Define the moving rescaled coordinates, strip amplitude, rescaled velocity rate, and negative rescaled time by
+\begin{equation}\label{eq:rescaled_vars}
+\begin{pmatrix} X \\ Y \end{pmatrix} = \frac{O^t z}{\delta}, \qquad
+\delta = \frac{w}{g}, \qquad
+a = H \left(\frac{w}{R}\right)^\beta, \qquad
+\nu = \frac{a}{\delta^\beta} = H \left(\frac{g}{R}\right)^\beta, \qquad
+s = -\int_t^T \nu(u)\,du.
+\end{equation}
+Since $\det F = 1$, we have $O^t F = \begin{pmatrix} g & e\cdot Fe_2 \\ 0 & 1/g \end{pmatrix}$, so the image under $F(t)$ of the strip $|z_2| \le w$ has exact width $2\delta(t)$ in the $e^\perp$ direction. In the coordinates \eqref{eq:rescaled_vars}, the transport operator $\partial_t + Mz \cdot \nabla_z$ becomes
+\begin{equation}\label{eq:A_op}
+\mathcal{L}_M := \partial_t + (2\chi X + b_* Y)\partial_X,
+\end{equation}
+since the frame rotation cancels the lower-left entry of $O^t MO$ and the scaling $\dot{\delta}/\delta = -\chi$ adds $\chi$ to both diagonal entries, eliminating $\partial_Y$. Moreover, under $z = \delta O(X,Y)^t$, the homogeneity $-(1+\beta)$ of $K_\beta$ gives
+\[
+\frac{a}{\delta} O^t (K_{\beta,\delta d} \widetilde{W})(z) = \frac{a}{\delta} \cdot \delta^{1-\beta} (K_{\beta,d} W)(X,Y) = \nu (K_{\beta,d} W)(X,Y),
+\]
+where $\widetilde{W}(z) = W(O^t z/\delta)$.
+
+We assume that $M$ satisfies, for constants $c, C, \tau > 0$ independent of $j$:
+\begin{align}
+|M| \le C H_p, \qquad e^{cl} \le R \le e^{Cl}, \qquad \sup_{0 \le u \le t \le T} \frac{g(u)}{g(t)} \le L, \label{eq:M_hyp1}\\
+\chi \asymp \frac{H_p}{l^{a_\beta - 1}}, \qquad b_* \asymp H_p \qquad \text{for } T - \frac{\tau l^{a_\beta}}{H_p} \le t \le T. \label{eq:M_hyp2}
+\end{align}
+On this terminal interval we are also given a Lipschitz function $b_0$ satisfying
+\begin{equation}\label{eq:M_hyp3}
+|b_* - b_0| \le 2\exp(-l^{1/10}), \qquad |\dot{b}_0| \le C \frac{H_p^2}{l^{2a_\beta - 2}}.
+\end{equation}
+By \eqref{eq:M_hyp1}--\eqref{eq:M_hyp2}, $g/R \le 1$ on $[0,T]$ and $g/R \le L e^{-cl}$ before the terminal interval; hence $\nu \le H$, $|\log \delta| + |\log a| \le C l$, and $g \ge L^{-1}$.
+
+To compare solutions in physical variables, define for $\xi \le 2 R_0$ the nested rectangles
+\begin{equation}\label{eq:Omega_xi}
+B_*(t) := \frac{g(t)^2}{R^2} + \int_t^T \frac{g(t)^2}{g(u)^2}\big(2 + 2 Q^{100}\big)\,du, \qquad
+\Omega_\xi(t) := \{z : |X| < \xi B_*(t),\ |Y| < \xi\}.
+\end{equation}
+Then $\dot{B}_* = 2\chi B_* - (2 + 2 Q^{100})$ with $B_*(T) = 1$, and by \eqref{eq:M_hyp1} we have $\frac{1}{2} \le B_*(t) \le Q^{500}$ on $[0,T]$. Since $R_0 Q^{500} \delta \le \exp(0.07\sqrt{l} - \sqrt{l}) \ll 1$, every $\Omega_\xi(t)$ ($\xi \le 2R_0$) lies well inside a single coordinate chart of $\mathbb{T}^2$.
+
+\subsection{Horizontal rescaling and time intervals}\label{sec:rescaling}
+
+Let $\lambda_f = \lambda_f(L,\beta) \asymp 1$ be the horizontal wavenumber determined in Section~\ref{sec:spectral}. Set
+\begin{equation}\label{eq:lambda_x}
+\lambda(t) := \lambda_f \frac{R^2}{g(t)^2}, \qquad x := \lambda(t) X,
+\end{equation}
+so that $\mathcal{L}_M x = \lambda b_* Y$. Let $t_0 \in (0,T)$ be the unique time in the terminal interval of \eqref{eq:M_hyp2} at which
+\[
+\lambda(t_0) = Q^{3000/\beta},
+\]
+and put $s_0 := s(t_0)$. On $[0,t_0]$, \eqref{eq:M_hyp1} gives $g(t)/g(t_0) \le L$, whence $\lambda(t) \ge L^{-2} Q^{3000/\beta}$ and \eqref{eq:rescaled_vars} yields
+\begin{equation}\label{eq:nu_early}
+\nu(t) = H \left(\frac{\lambda_f}{\lambda(t)}\right)^{\beta/2} \le C L^\beta Q^{3 - 1500} \le Q^{-1496}.
+\end{equation}
+On $[s_0, 0]$, define $B := b_0/\nu$, $\hat{B} := b_*/\nu$, and $\eta := -\lambda_s/\lambda$. Using \eqref{eq:M_hyp2}--\eqref{eq:M_hyp3} and $\frac{d\nu}{ds} = \frac{\dot{\nu}}{\nu} = \beta\chi = \frac{\beta}{2}\eta\nu$, we obtain
+\begin{equation}\label{eq:s_bounds}
+\nu = H\left(\frac{\lambda_f}{\lambda}\right)^{\beta/2}, \qquad
+B \asymp \frac{\lambda^{\beta/2}}{Q}, \qquad
+\eta = \frac{2\chi}{\nu} \asymp \frac{\lambda^{\beta/2}}{Q l^{a_\beta - 1}}, \qquad
+-B_s \asymp \eta B, \qquad
+|\hat{B} - B| \le e^{-l^{1/10}/2}.
+\end{equation}
+For the fourth estimate in \eqref{eq:s_bounds}, note that $-B_s = \frac{\beta}{2}\eta B - \frac{\dot{b}_0}{\nu^2}$, where $|\dot{b}_0|/(\nu b_0) \le C H_p / (\nu l^{2a_\beta - 2}) = o(\eta)$ because $2a_\beta - 2 > a_\beta - 1$. Integrating $ds = -(\eta \lambda)^{-1}\,d\lambda$ over $\lambda \in [\lambda_f, Q^{3000/\beta}]$ gives
+\begin{equation}\label{eq:s0_size}
+|s_0| \asymp Q l^{a_\beta - 1} \int_{\lambda_f}^{Q^{3000/\beta}} \lambda^{-1-\beta/2}\,d\lambda \asymp_\beta Q l^{a_\beta - 1}.
+\end{equation}
+On any terminal subinterval of $[s_0,0]$ of length at most $L^C$, we have
+\begin{equation}\label{eq:terminal_J}
+|\lambda - \lambda_f| + |\lambda_s| + |\hat{B}| + |B| \le \frac{L^{C'}}{Q}
+\end{equation}
+for a constant $C'$ depending only on $C$ and $\beta$.
+
+We split $[s_0,0]$ into $I = [s_0, s_e]$ and $J = [s_e, 0]$, where
+\begin{equation}\label{eq:wave_scales}
+\begin{gathered}
+\mu := L^{-a_\beta}, \qquad h := \lambda_f \mu, \qquad r_0 := L^2 \mu^2 = L^{2-2a_\beta}, \qquad r(s) := r_0 e^{hs}, \\
+S := \frac{(\log Q)^2}{h}, \qquad s_e := -S.
+\end{gathered}
+\end{equation}
+Observe that $\sqrt{r_0}/\mu = L$ and $r_0/\mu = L^{2-a_\beta} \le L^{-18}$.
+
+\subsection{Statements of the single-strip propositions}\label{sec:single_strip_props}
+
+In addition to $M$ and $b_0$, suppose we are given two continuous-in-time odd vector fields $V_0, V_1$ in $(X,Y)$. Put $R_b := D Q^{1000}$. On the square $|X|, |Y| \le 2 R_b$, for every multi-index $\alpha$ with $n = |\alpha| \ge 0$, assume
+\begin{equation}\label{eq:V_bounds}
+|\partial^\alpha V_0| \le D^{-\frac{9}{10}\beta} C^{n+1} (n!)^2 d^{-n}, \qquad
+|\partial^\alpha V_1| \le e^{-c_1 L} C^{n+1} (n!)^2,
+\end{equation}
+where $c_1 > 0$ is any fixed small constant (chosen in Section~\ref{sec:compact_set}).
+
+\begin{proposition}\label{prop:strip}
+Under assumptions \eqref{eq:M_hyp1}--\eqref{eq:M_hyp3} and \eqref{eq:V_bounds}, for $L$ sufficiently large (depending on $\beta$ and the fixed constants in \eqref{eq:M_hyp1}--\eqref{eq:M_hyp3}, \eqref{eq:V_bounds}), there exists a centrally even scalar $W(t,X,Y)$ on $|X|,|Y| < R_b/10$ (which contains $\Omega_{3D}$ together with its $d$-neighborhood since $\frac{1}{2} \le B_*(t) \le Q^{500} \ll Q^{1000}/31$) with the following properties:
+\begin{enumerate}
+\item[(1)] $0 \le W \le 1$, $W = 1$ for $|Y| \le 4\gamma$, and $W = 0$ for $|Y| \ge 3$. On $\Omega_{3D}$, we have $|\nabla_{X,Y} W| \le Q^{100}$ and
+\begin{equation}\label{eq:W_res}
+\big|\mathcal{L}_M W + (\nu K_{\beta,d} W + V_0 + V_1) \cdot \nabla_{X,Y} W\big| \le e^{-2\mathsf{M}}.
+\end{equation}
+Moreover,
+\begin{align}
+\int_0^T \sup_{\Omega_{3D} \cap \{|Y| \le 3\gamma\}} \big|(\nu K_{\beta,d} W + V_0 + V_1)_2\big|\,dt &\le \frac{\gamma}{4}, \label{eq:W_vert}\\
+\int_0^T \sup_{\Omega_{3D} \cap \{4 \le |Y| \le 5\}} \big|(\nu K_{\beta,d} W + V_0 + V_1)_2\big|\,dt &\le \frac{1}{4}. \label{eq:W_vert_outer}
+\end{align}
+\item[(2)] There exists a smooth even function $q^0 : \mathbb{T}^2 \to [0,1]$ in the initial physical variables, supported in $|z| < R_b w$, vanishing for $|z_2| \ge 3w$, and equal to $1$ for $|z| \le 3\gamma w$, such that on $\Omega_{2D}(0)$,
+\[
+\big|q^0(z) - W(0, z_1/w, z_2/w)\big| \le e^{-2\mathsf{M}}.
+\]
+For any fixed integer $m \ge 0$, we may require
+\begin{equation}\label{eq:q0_Cm}
+w^i \|D^i q^0\|_\infty \le C_i \qquad (0 \le i \le m)
+\end{equation}
+whenever $L$ is sufficiently large depending on $m$ and $\beta$; at every order $i$, $\|D^i q^0\|_\infty$ admits a bound depending on $i, \beta$, and $L$.
+\item[(3)] Let
+\[
+A(t) := D_{X,Y}(K_{\beta,d} W)(t,0) = \begin{pmatrix} a_{11}(t) & a_{12}(t) \\ a_{21}(t) & -a_{11}(t) \end{pmatrix}.
+\]
+For $s \le s_e$, $A(t)$ differs from a fixed shear matrix $\begin{pmatrix} 0 & a_{12}^0 \\ 0 & 0 \end{pmatrix}$ ($a_{12}^0 > 0$) by at most $C_n Q^{-n}$ for every fixed $n \ge 1$. On $J = [s_e, 0]$,
+\begin{equation}\label{eq:A_bounds}
+c \le a_{12} \le C, \qquad
+|a_{11}| \le C r + L^{-10 a_\beta}, \qquad
+c r - L^{-10 a_\beta} \le a_{21} \le C r + L^{-10 a_\beta}.
+\end{equation}
+Furthermore, $|\partial_s A| \le C L^{2 - 2a_\beta}$ on $-2\tau L^{a_\beta} \le s \le 0$.
+\end{enumerate}
+The scalar $W$ is continuous on $[0,T]$ and has bounded first derivatives on each of the three subintervals $[0,t_0]$, $[t_0, t(s_e)]$, $[t(s_e), T]$, with \eqref{eq:W_res} holding away from the joining times. On any compact set of given histories $(M, b_0, V_0, V_1)$ (uniform convergence in time, and uniform convergence of every spatial derivative for $V_0, V_1$), $q^0$ and $A$ may be chosen to depend continuously on them in $C^\infty$ and $C([0,T])$, respectively.
+\end{proposition}
+
+The constants $c, C$ in \eqref{eq:A_bounds} and the bound on $\partial_s A$ depend only on $\beta$ and the fixed shear profile, and are therefore fixed prior to choosing the constants in \eqref{eq:M_hyp1}--\eqref{eq:M_hyp3}.
+
+For the first strip ($j = 1$), we work directly on $\mathbb{T}^2$ with the full periodic operator $U_\beta$, setting $s = t - T$, $L = L_1$, $\lambda_f = 1$, and $r(s) = L_1^{2-2a_\beta} e^{L_1^{-a_\beta} s}$.
+
+\begin{proposition}\label{prop:first_strip}
+Fix $c_1 > 0$ and constants $C_i$ for $i \ge 0$. Set $T = L_1^{a_\beta}$, $s = t - T$, and $r(s) = L_1^{2-2a_\beta} e^{L_1^{-a_\beta} s}$. For $L_1$ sufficiently large (depending on $\beta, c_1, C_i$), there exist a constant $a_1 \asymp 1$ and a smooth even function $q_1^0 : \mathbb{T}^2 \to [0,1]$, equal to $1$ for $|z_2| \le 4\gamma$, with the following property. For every continuous-in-time odd vector field $V$ satisfying $\|V(t)\|_{C^i(\mathbb{T}^2)} \le C_i e^{-c_1 L_1}$ for all $i \ge 0$, there exists an even solution $W_1 \in C^1([0,T]; C^\infty(\mathbb{T}^2))$ on $[0,T]$ of
+\begin{equation}\label{eq:first_strip}
+\partial_t W_1 + (a_1 U_\beta W_1 + V) \cdot \nabla W_1 = 0, \qquad W_1(0) = q_1^0,
+\end{equation}
+with uniformly bounded gradient, satisfying $W_1 = 1$ on $|z_2| \le 4\gamma$ and $\int_0^T \sup_{|z_2|\le 3\gamma} |(a_1 U_\beta W_1 + V)_2|\,dt \le \gamma/4$. The matrix $A_1(t) := a_1 D U_\beta W_1(t,0)$ depends continuously on $V$ in $C([0,T])$ and satisfies \eqref{eq:A_bounds} (with $L = L_1$, $s = t - T$, and $J$ replaced by $[0,T]$) together with the derivative bound $|\partial_t A_1| \le C L_1^{2-2a_\beta}$ on $[0,T]$.
+\end{proposition}
+
+
+\section{The increase in length}\label{sec:length}
+
+We now show that the matrix bounds in Propositions~\ref{prop:strip} and~\ref{prop:first_strip} propagate inductively across all strips, even in the presence of small matrix errors $\mathcal{R}_j$ coming from comparing the approximate strips with a genuine solution of \eqref{eq:gsqg}.
+
+Set $\hat{M}_1(t) := a_1 D U_\beta W_1(t,0)$. For $j \ge 2$, using $M = M_{j-1}$ in \eqref{eq:frame}--\eqref{eq:rescaled_vars}, denote $F, g, R$ by $F_{j-1}, g_{j-1}, R_{j-1}$ and $O, \delta, a, \nu$ by $O_j, \delta_j, a_j, \nu_j$, and set
+\begin{equation}\label{eq:Mhat}
+\hat{M}_j := M_{j-1} + \nu_j O_j A_j O_j^t.
+\end{equation}
+At every step $j \ge 1$, we allow a trace-free continuous error matrix $\mathcal{R}_j$ (Lipschitz on $I_j$) satisfying
+\begin{equation}\label{eq:Rj_bounds}
+\begin{gathered}
+M_j = \hat{M}_j + \mathcal{R}_j, \qquad \operatorname{tr} \mathcal{R}_j = 0, \qquad
+|\mathcal{R}_j| \le \rho_j := \exp(-L_j^{1/10}), \\
+|\dot{\mathcal{R}}_j| \le H_j^2 L_j^4 \quad \text{a.e. on } I_j := \left[T - \frac{\tau L_j^{a_\beta}}{H_j}, T\right].
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:length}
+For every $j \ge 1$, the matrix $M_j$ satisfies \eqref{eq:M_hyp1}--\eqref{eq:M_hyp3} for the application of Proposition~\ref{prop:strip} to strip $j+1$, where $b_0$ in \eqref{eq:M_hyp3} is defined by the formula for $b_*$ in \eqref{eq:frame} with $\hat{M}_j$ in place of $M_j$ while keeping the frame $O_{j+1}$ determined by $M_j$. Moreover,
+\begin{equation}\label{eq:Mj_extra}
+|M_j(T)| \ge c H_j, \qquad |\dot{\hat{M}}_j| \le C H_j^2 L_j^{2-2a_\beta} \quad \text{a.e.\ on } I_j,
+\end{equation}
+and $g_{j-1}/g_j \le C$ on $[0,T]$ (with $g_0 \equiv 1$).
+\end{lemma}
+
+\begin{proof}
+We first treat $j = 1$. Let $v = F_1 e_1$ and $z = v_2/v_1$. Since $\operatorname{tr} M_1 = 0$,
+\begin{equation}\label{eq:z_ode1}
+\dot{z} = (M_1)_{21} - 2(M_1)_{11} z - (M_1)_{12} z^2, \qquad \frac{d}{dt}\log v_1 = (M_1)_{11} + (M_1)_{12} z.
+\end{equation}
+On $[0,T] = [0, L_1^{a_\beta}]$, we have $s = t - T \in [-L_1^{a_\beta}, 0]$, so $r(s) \asymp L_1^{2-2a_\beta}$. Since $|\mathcal{R}_1| \le \exp(-L_1^{1/10}) \ll L_1^{-10 a_\beta}$, Proposition~\ref{prop:first_strip} implies $(M_1)_{12} \asymp 1$, $|(M_1)_{11}| \le C L_1^{2-2a_\beta}$, and $(M_1)_{21} \asymp L_1^{2-2a_\beta}$. Starting from $z(0) = 0$, the first equation in \eqref{eq:z_ode1} keeps $0 \le z(t) \le C L_1^{1-a_\beta}$ for all $t \in [0,T]$. Moreover, while $z \le c_0 L_1^{1-a_\beta}$ (for $c_0 > 0$ small enough), we have $\dot{z} \ge c' L_1^{2-2a_\beta}$, so $z$ reaches $c_0 L_1^{1-a_\beta}$ by time $C L_1^{a_\beta - 1} \ll T$ and stays in $[c_0 L_1^{1-a_\beta}, C L_1^{1-a_\beta}]$ thereafter. In particular, $v_1$ stays positive, and integrating the second equation in \eqref{eq:z_ode1} over $[0, L_1^{a_\beta}]$ yields
+\[
+e^{c L_1} \le g_1(T) \le e^{C L_1}, \qquad \sup_{0 \le u \le t \le T} \frac{g_1(u)}{g_1(t)} \le C.
+\]
+On $I_1 = [T - \tau L_1^{a_\beta}, T]$ (taking $\tau \le 1/2$), we have $z \asymp L_1^{1-a_\beta}$ and $|\dot{z}| \le C L_1^{2-2a_\beta}$, so $\chi_1 = \dot{g}_1/g_1 = \frac{d}{dt}\log v_1 + \frac{z\dot{z}}{1+z^2} \asymp L_1^{1-a_\beta}$ and the frame angular velocity $|\dot{e}_2| \le C |\dot{z}| \le C L_1^{2-2a_\beta}$. Since $|\dot{\hat{M}}_1| \le C L_1^{2-2a_\beta}$, this establishes all claims for $j = 1$.
+
+Now assume by induction that the conclusions hold up to strip $j-1$ ($j \ge 2$). Using the notation of Section~\ref{sec:one_strip} for strip $j$ (so $O = O_j$, $g = g_{j-1}$, $\nu = \nu_j$, $A = A_j$), define $v := O^t F_j e_1 / g$. Then $v(0) = e_1$, and using $\dot{O}^t O = \begin{pmatrix} 0 & e^\perp\cdot M_{j-1}e \\ -e^\perp\cdot M_{j-1}e & 0 \end{pmatrix}$ together with \eqref{eq:Mhat}--\eqref{eq:Rj_bounds}, we obtain
+\begin{equation}\label{eq:v_ode}
+\dot{v} = \left[\begin{pmatrix} 0 & b_* \\ 0 & -2\chi \end{pmatrix} + \nu A + O^t \mathcal{R}_j O\right] v.
+\end{equation}
+For $s \le s_e$, Proposition~\ref{prop:strip}(3) and \eqref{eq:Rj_bounds} allow us to replace $A$ by the constant upper-triangular shear $\begin{pmatrix} 0 & a_{12}^0 \\ 0 & 0 \end{pmatrix}$ and drop $O^t \mathcal{R}_j O$ at a matrix error of at most $C_n Q^{-n}$ for every fixed $n$. The fundamental matrix of the upper-triangular system from $u$ to $t$ has diagonal entries $1$ and $g(u)^2/g(t)^2 \le L^2$, and off-diagonal entry bounded by $C T (H_p + H) L^2$, and it fixes $e_1$. By Duhamel's formula (variation of constants),
+\[
+v(t) = e_1 + O_n(Q^{-n}) \qquad (s \le s_e)
+\]
+for every fixed $n \ge 1$.
+
+On $J = [s_e, 0]$, rewrite \eqref{eq:v_ode} in the rescaled time $s$ as $v_s = C(s) v$. By \eqref{eq:terminal_J} and \eqref{eq:A_bounds}, we have $\nu/H = 1 + O(L^{C'}/Q)$ and $\chi/\nu, b_*/\nu = O(L^{C'}/Q)$, while $|\mathcal{R}_j|/\nu \le \rho_j / \nu \ll L^{-10 a_\beta}$. Therefore,
+\[
+C_{12} \asymp 1, \qquad |C_{11}| + |C_{22}| \le C(r + L^{-10 a_\beta}), \qquad c r - 2 L^{-10 a_\beta} \le C_{21} \le C r + 2 L^{-10 a_\beta}.
+\]
+Setting $z = v_2/v_1$ yields
+\begin{equation}\label{eq:z_ode_J}
+z_s = C_{21} + (C_{22} - C_{11})z - C_{12} z^2.
+\end{equation}
+We claim that on all of $J$,
+\begin{equation}\label{eq:z_barrier}
+-L^{-3 a_\beta} \le z(s) \le C\big(\sqrt{r(s)} + L^{-3 a_\beta}\big).
+\end{equation}
+At $s = s_e$, $|z(s_e)| = O_n(Q^{-n}) \ll L^{-3a_\beta}$. Along the upper barrier $z_+ = C(\sqrt{r} + L^{-3a_\beta})$, we have $(z_+)_s = \frac{1}{2}Ch\sqrt{r} \ge 0$, whereas for $C$ large enough the right-hand side of \eqref{eq:z_ode_J} is strictly negative since $-C_{12}z_+^2 \le -c C^2(r + L^{-6a_\beta})$ dominates $C_{21} + (C_{22}-C_{11})z_+$. Suppose toward a contradiction that $z$ reaches the lower barrier $-L^{-3a_\beta}$ at a first time $s_2 \in J$, and let $s_1 \in [s_e, s_2)$ be the last prior time with $z(s_1) = 0$ (or $s_1 = s_e$ if $z < 0$ throughout $[s_e, s_2]$, in which case $|z(s_e)| = O_n(Q^{-n}) \ll L^{-3a_\beta}$). Then $-L^{-3a_\beta} \le z(s) \le 0$ throughout $[s_1, s_2]$, so $|z| \le L^{-3a_\beta}$ and $z^2 \le L^{-6a_\beta}$ on $[s_1, s_2]$. On this subinterval the negative part of $z_s$ is bounded by $C(L^{-10a_\beta} + (r + L^{-10a_\beta})|z| + z^2)$; integrating over $[s_1, s_2] \subset J$ (of length at most $S = (\log Q)^2 L^{a_\beta}/\lambda_f$, using $\int_J r\,ds \le r_0/h = L^{2-a_\beta}/\lambda_f \ll 1$) gives
+\[
+\begin{aligned}
+z(s_1) - z(s_2) &\le C S\big(L^{-10 a_\beta} + L^{-6 a_\beta}\big) + C L^{-3a_\beta}\int_J (r + L^{-10 a_\beta})\,ds \\
+&\le C(\log Q)^2 L^{-5a_\beta} + o(L^{-3a_\beta}) \ll L^{-3a_\beta},
+\end{aligned}
+\]
+contradicting $z(s_1) - z(s_2) \ge \frac{1}{2}L^{-3a_\beta}$. Hence $z$ never hits the lower barrier, proving \eqref{eq:z_barrier} and ensuring $v_1 > 0$ on $J$.
+
+Next, compute
+\[
+\int_J \sqrt{r(s)}\,ds \le \frac{2\sqrt{r_0}}{h} = \frac{2 L}{\lambda_f} \le C L.
+\]
+On $[-L^{a_\beta}/2, 0] \subset J$, we have $r(s) \asymp r_0 = L^{2-2a_\beta}$, so $z_s \ge c' L^{2-2a_\beta}$ whenever $z \le c_0 L^{1-a_\beta}$. Thus $z$ reaches $c_0 L^{1-a_\beta}$ within $C L^{a_\beta - 1}$ units of $s$-time and stays in $[c_0 L^{1-a_\beta}, C L^{1-a_\beta}]$ up to $s = 0$. Integrating $(\log v_1)_s = C_{11} + C_{12} z$ over $J$ gives
+\[
+e^{c L} \le |v(T)| \le e^{C L}, \qquad \sup_{0 \le u \le t \le T} \frac{|v(u)|}{|v(t)|} \le C.
+\]
+Since $g_j = g_{j-1}|v|$, we have $g_{j-1}/g_j \le C$, $e^{cL_j} \le R_j = g_j(T) \le e^{CL_j}$ (because $\sum_{i=1}^j L_i \le 2 L_j$), and $\sup_{u\le t} g_j(u)/g_j(t) \le C^j \le L_{j+1}$ for $L_1$ large enough.
+
+On $I_j = [T - \tau L^{a_\beta}/H, T]$ (for $\tau$ sufficiently small), we have $-2\tau L^{a_\beta} \le s \le 0$, where $z \asymp L^{1-a_\beta}$ and $|z_s| \le C L^{2-2a_\beta}$. Hence
+\[
+\chi_j = \frac{\dot{g}_j}{g_j} = \chi_{j-1} + \nu\left(C_{11} + C_{12} z + \frac{z z_s}{1+z^2}\right) \asymp \frac{H}{L^{a_\beta - 1}}.
+\]
+The tangent vector $e_{j+1} = F_j e_1/g_j$ makes angle $O(L^{1-a_\beta})$ with $e_j$, so by \eqref{eq:A_bounds} the off-diagonal sum $b_{*,j+1}$ in frame $O_{j+1}$ is comparable to $H$, and in particular $|M_j(T)| \ge c H$. Summing \eqref{eq:Mhat}--\eqref{eq:Rj_bounds} gives $|M_j| \le C H_j$.
+
+Finally, $I_j \subset I_{j-1}$. Differentiating \eqref{eq:Mhat} on $I_j$ (where $-2\tau L^{a_\beta} \le s \le 0$ since $\nu_j/H \le 2$), using $\dot{\nu}_j = \beta \chi_{j-1} \nu_j$, $|\dot{O}_j| \le C H_p$, $|\dot{\hat{M}}_{j-1}| \le C H_p^2 l^{2-2a_\beta}$, $|\dot{\mathcal{R}}_{j-1}| \le H_p^2 l^4$, and $|\partial_s A_j| \le C L^{2-2a_\beta}$, we obtain
+\[
+|\dot{\hat{M}}_j| \le C\big(H_p^2 l^4 + H H_p + H^2 L^{2-2a_\beta}\big) \le C' H^2 L^{2-2a_\beta},
+\]
+since $H/H_p = Q$ beats every power of $L$. The angular speed of $e_{j+1}$ is bounded by $|\dot{e}_j| + \nu|z_s| \le C(H_p + H L^{2-2a_\beta})$, which together with $|\dot{\hat{M}}_j| \le C' H^2 L^{2-2a_\beta}$ yields $|\dot{b}_0| \le C'' H^2 L^{2-2a_\beta}$ on $I_j$, verifying \eqref{eq:M_hyp3} at step $j+1$. Since the contributions of all preceding strips divided by the new scale rates tend to zero as $L_1 \to \infty$, all constants in \eqref{eq:M_hyp1}--\eqref{eq:M_hyp3} are uniform in $j$ once $L_1$ is chosen sufficiently large.
+\end{proof}
+
+

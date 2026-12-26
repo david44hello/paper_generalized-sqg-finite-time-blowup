@@ -1,0 +1,25 @@
+# Every Generalized SQG Equation Between Euler and SQG Has Smooth Periodic Solutions That Blow Up in Finite Time
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/RXWQX.NTFLM  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25645760  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25645759
+
+## Abstract
+
+For every 0 < β < 1 we construct smooth periodic initial data of zero mean for which the unforced, inviscid generalized surface quasi-geostrophic equation ∂_t θ + u · ∇θ = 0, u = ∇^⊥(−Δ)^{−1+β/2} θ on 𝕋² develops a singularity in finite time: the smooth solution has a finite maximal time of existence T_*, and ∫_0^{T_*} ‖∇θ(t, ·)‖_{L^∞(𝕋²)} dt = ∞. The initial datum can be taken even, with its strict global maximum at the origin, where all its derivatives of positive order vanish. At β = 0 the equation is the two-dimensional Euler equation in vorticity form, whose smooth periodic solutions exist for all time, so global regularity is lost as soon as β becomes positive. The proof adapts Silvestre's recent construction for the surface quasi-geostrophic equation, the case β = 1: a cascade of ever thinner unstable strips, in which a slowly growing wave on each strip stretches the next one. For β < 1 the truncated velocity operators are no longer bounded uniformly in the truncation radius, the velocity is much larger relative to the width of a strip, and errors are amplified on the long periodic cylinder on which the wave is constructed. We overcome this with estimates on horizontal strips that do not depend on the truncation radius, a continuity argument that confines the flow near the origin, and a slow modulation of the phase of the growing wave. The proof is self-contained.
+
+## Contents
+
+- `paper/generalized_sqg_finite_time_blowup_v1.pdf`: the paper (v1, 61 pages).
+- `paper/generalized_sqg_finite_time_blowup_v1.tex`: its LaTeX source.
+- `paper/sec1_3.tex, paper/sec4.tex, paper/sec5.tex, paper/sec6_10.tex, paper/sec11_13.tex`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

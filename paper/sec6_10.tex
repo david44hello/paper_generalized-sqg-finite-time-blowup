@@ -1,0 +1,871 @@
+\section{Level-Set Graph Formulation and Kernel Estimates}
+\label{sec:graphs}
+
+Fix $\beta \in (0,1)$ throughout. All implicit constants $c, C, C_m$ may depend on $\beta$ (and on the stated Sobolev or derivative order $m$), but never on the strip index $j$, the large parameter $L$, the period $N$, or the cutoff length $d$, unless explicitly noted.
+
+\subsection{The graph equation and its linearization}
+\label{subsec:graph-eq}
+
+Let $b$ be a smooth even real-valued function of $y$, and define
+\begin{equation}
+\label{eq:profile-weights}
+p := -b', \qquad \varphi := \sqrt{|p|}, \qquad j(y) := \operatorname{sgn}(y).
+\end{equation}
+We use two choices of $b$: on the strip $y \in \mathbb{R}$, $b$ is a compactly supported bump function; on the square torus $y \in \mathbb{T} = \mathbb{R}/(2\pi\mathbb{Z})$, we identify $\mathbb{T}$ with $(-\pi,\pi]$. In both settings, $\operatorname{supp} p = E := E_+ \cup E_-$, where $E_+ \subset (0,\infty)$ (respectively $E_+ \subset (0,\pi)$) is a compact interval at positive distance from $0$ (and from $\pi\mathbb{Z}$ on $\mathbb{T}$), $E_- = -E_+$, $p > 0$ on $\operatorname{int}(E_+)$, $p = j\varphi^2$, and $\varphi \in C^\infty(\mathbb{R})$ is flat at all endpoints of $E$.
+
+For a real function $Z(x,y)$ on $y \in E$ with small $C^1$ norm, define the scalar $\theta_Z$ implicitly by
+\begin{equation}
+\label{eq:theta-Z}
+\theta_Z\big(x, y + Z(x,y)\big) = b(y) \qquad (y \in E),
+\end{equation}
+extended by the corresponding constant values across the complementary gaps of $E$. Whenever $Z(-x,-y) = -Z(x,y)$, $\theta_Z$ is centrally even. To estimate Sobolev and $C^m$ norms up to a fixed finite order $m$, we extend $Z$ across $\partial E$ via a fixed bounded linear extension operator in $C^i$ and $H^i$ ($0 \le i \le m+2$) commuting with horizontal translations and reflection and vanishing outside a fixed neighborhood of $E$ (e.g., Seeley's reflection formula $\sum_{r=1}^{m+3} c_r Z(x, y_0 + r(y_0 - y))$ near each endpoint $y_0 \in \partial E$, multiplied by a fixed smooth cutoff). The scalar $\theta_Z$ is independent of the choice of extension, and by flatness of $\varphi$ at $\partial E$, zero extension of $pF$ or $\varphi F$ preserves $H^m(E)$ boundedly for every $m \ge 0$.
+
+In the rescaled variables $(s,x,Y)$ of Section~\ref{sec:one_strip} (with $x = \lambda X$, $\partial_X = \lambda \partial_x$, and spatial gradient $(\lambda \partial_x, \partial_Y)$ in units of strip width $\delta$), we take $x \in \mathbb{R}/(2\pi N \mathbb{Z})$ with $N \in \mathbb{Z}_{\ge 1}$ ($N = 1$ for the short-period wave, and $N \gg 1$ on the long cylinder; on the square torus, $\lambda = N = 1$). All Sobolev norms on the cylinder use unnormalized Lebesgue measure $dx\,dy$.
+
+Let $\mathcal{V}(Z)$ denote the velocity produced by $\theta_Z$ via the gSQG Biot--Savart law $u = J\nabla (-\Delta)^{-1+\beta/2}\theta_Z$ ($J(z_1,z_2) = (-z_2,z_1)$), evaluated along the graph $(x, y + Z(x,y))$, using either the full potential kernel $G_\beta(z) = c_{2,\beta}|z|^{-\beta}$ (lifted to $\mathbb{R}^2$ on the cylinder, or its periodic counterpart on $\mathbb{T}^2$) or the horizontally and vertically localized cutoff kernel $G_{\beta,d}^{\mathrm{cut}}(z) = \varrho(z_1/d)\varrho(z_2/d) G_\beta(z)$. On the cylinder, the full potential operator has Fourier multiplier
+\begin{equation}
+\label{eq:cyl-multiplier}
+\big((\lambda k)^2 + \xi^2\big)^{-1+\beta/2}, \qquad k \in N^{-1}\mathbb{Z},\ \xi \in \mathbb{R},
+\end{equation}
+where for $k = 0$ we always act on derivatives or mean-zero inputs (equivalently, we evaluate the velocity via the lifted planar kernel $K_\beta = J\nabla G_\beta$). Adding the linear background shear $(\widehat{B} Y, 0)$ and a prescribed exterior velocity field $\Phi(x,Y)$ evaluated on the graph, we write the total velocity on the graph as
+\[
+(A_Z, C_Z)(x,y) := \mathcal{V}(Z)(x,y) + \big(\widehat{B}(y + Z(x,y)),\, 0\big) + \Phi\big(x, y + Z(x,y)\big).
+\]
+Differentiating \eqref{eq:theta-Z} yields
+\[
+(\partial_s \theta_Z, \partial_x \theta_Z, \partial_Y \theta_Z)(x, y + Z) = \frac{p(y)}{1 + Z_y}(Z_s, Z_x, -1),
+\]
+so the level sets evolve with the flow if and only if
+\begin{equation}
+\label{eq:graph-evol}
+Z_s = \mathcal{F}(Z) := C_Z - \lambda A_Z Z_x.
+\end{equation}
+An error $F = Z_s - \mathcal{F}(Z)$ corresponds to a scalar residual $p F / (1 + Z_y)$ evaluated on the graph, and the transport equation holds identically on the constant gaps (including $\partial E$ by flatness).
+
+For any label function $q$ supported on $E$, define the graph potential operator
+\begin{equation}
+\label{eq:TZ-def}
+(T_Z q)(x,y) := \iint \widetilde{G}\left(\frac{x-x'}{\lambda},\, y - y' + Z(x,y) - Z(x',y');\, \frac{x'}{\lambda}\right) q(x',y')\,\frac{dx'}{\lambda}\,dy',
+\end{equation}
+where $\widetilde{G}(z_1, z_2; X')$ equals $G_\beta^{\mathrm{per}}(z_1,z_2)$ on $\mathbb{T}^2$, $G_{\beta,d}^{\mathrm{cut}}(z_1,z_2)$ for the cutoff kernel, and the renormalized planar kernel $G_\beta^{\mathrm{ren}}(z_1,z_2; X') := G_\beta(z_1,z_2) - G_\beta(X',0)\mathbf{1}_{|X'|\ge 1}$ for the full cylinder. Because $\beta \in (0,1)$, $|G_\beta^{\mathrm{ren}}(X-X', Y-Y'; X')| \le C_\beta(1 + |X| + |Y-Y'|)|X'|^{-(1+\beta)}$ for $|X'| \ge 2(1+|X|)$, so \eqref{eq:TZ-def} converges absolutely for every bounded $2\pi N$-periodic $q$ supported on $E$ and remains $2\pi N$-periodic in $x$ (indeed, shifting a symmetric cutoff $|X'| \le R$ by one horizontal period $P = 2\pi N/\lambda$ changes the subtracted term by $\int_{-R}^{-R+P} f(u)M(u)\,du - \int_R^{R+P} f(u)M(u)\,du$ with $f(u) = c_{2,\beta}|u|^{-\beta}\mathbf{1}_{|u|\ge 1}$ and $P$-periodic $M(u) = \int_E q(\lambda u, y')\,dy'$; since $\int_{-R}^{-R+P} M = \int_R^{R+P} M$, the leading $c_{2,\beta} R^{-\beta}\int_0^P M$ contributions cancel identically, leaving $O(P^2\|M\|_\infty R^{-1-\beta}) \to 0$ as $R \to \infty$). Moreover, the subtracted term $G_\beta(X',0)\mathbf{1}_{|X'|\ge 1}$ is independent of $(x,y)$ and therefore drops out identically from $\partial_x T_Z q$, from $(T_Z - T_0)q$, and from $T_Z q$ whenever $\int_E q(x',y')\,dy' = 0$; on horizontal Fourier modes $k \neq 0$, $T_0$ agrees with the multiplier \eqref{eq:cyl-multiplier} modulo a spatially constant ($k = 0$) shift, which vanishes under $\partial_x$ and whenever $\int_E q(x',y')\,dy' = 0$.
+
+On the full cylinder, the velocity $\mathcal{V}(Z)$ is defined directly by the absolutely convergent Biot--Savart integral
+\begin{equation}
+\label{eq:V-biot}
+\mathcal{V}(Z)(x,y) = \iint K_\beta\big(X - X',\, y + Z(x,y) - Y'\big)\,\theta_Z(\lambda X', Y')\,dX'\,dY' \qquad (X = x/\lambda),
+\end{equation}
+where $K_\beta(z) = J\nabla G_\beta(z) \sim |z|^{-(1+\beta)}$ is both locally integrable near $0$ and integrable along the horizontal strip $|z_2| \le 6$ at infinity (and identically with $K_{\beta,d}$ or $k_\beta$). Integrating by parts vertically (using $-\partial_Y \theta_Z = p/(1+Z_y)$, Jacobian $1 + Z_y$, and $\int_E p(y')\,dy' = 0$) yields $\mathcal{V}_1(Z) = T_Z p$ unconditionally, while for the vertical component, differentiating the renormalized streamfunction $P_Z$ below and integrating by parts horizontally gives
+\begin{equation}
+\label{eq:V-formula}
+\mathcal{V}_1(Z) = T_Z p, \qquad \mathcal{V}_2(Z) = \lambda T_Z(p Z_x) + C(Z),
+\end{equation}
+where $C(Z) := \lim_{R\to\infty}\int_{-R}^R G_\beta(X',0)\mathbf{1}_{|X'|\ge 1}\frac{d}{dX'}\!\big(\int_E p(y') Z(\lambda X', y')\,dy'\big)\,dX'$ on the full cylinder (and $C(Z) \equiv 0$ on $\mathbb{T}^2$ or for the cutoff kernel). In particular, whenever $Z$ is centrally odd ($Z(-x,-y) = -Z(x,y)$), $\int_E p(y') Z(\lambda X', y')\,dy'$ is even in $X'$, so its $X'$-derivative is odd and $C(Z) = 0$ identically; all constructed graphs in this paper are centrally odd.
+
+\begin{lemma}[Linearization of the graph equation]
+\label{lem:lin_graph}
+The Fr\'echet derivative of $\mathcal{F}$ at a smooth small graph $Z$ is
+\begin{equation}
+\label{eq:F-prime}
+\mathcal{F}'(Z) f = \lambda \partial_x\big(-A_Z f + T_Z(pf)\big) + (\lambda \partial_x \Phi_1 + \partial_Y \Phi_2)(x, y + Z) f.
+\end{equation}
+In particular, for the full velocity operator with $\Phi = 0$ and $\widehat{B} = B$, the linearization at $Z = 0$ is
+\begin{equation}
+\label{eq:L-lambda-B}
+L_{\lambda,B} f := \lambda \partial_x\big(-U_B f + T_0(pf)\big), \qquad U_B(y) := U(y) + B y, \qquad U := |D_y|^{-2+\beta} p.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $P_Z(X,Y) := \iint \widetilde{G}(X-X', Y-Y'; X')\,\theta_Z(\lambda X',Y')\,dX'\,dY'$ be the (renormalized) streamfunction of $\theta_Z$ in $(X,Y) = (x/\lambda, Y)$, which converges absolutely, is $2\pi N$-periodic in $x$, and satisfies $J\nabla P_Z = \mathcal{V}(Z)$ since the subtracted term in $G_\beta^{\mathrm{ren}}$ is independent of $(X,Y)$. Hence $\mathcal{V}(Z) = (-\partial_Y P_Z, \partial_X P_Z)(x/\lambda, y + Z)$, and the self-induced contribution to $\mathcal{F}(Z)$ is
+\[
+\partial_X P_Z(x/\lambda, y + Z) + \lambda Z_x \partial_Y P_Z(x/\lambda, y + Z) = \lambda \partial_x\big[P_Z(x/\lambda, y + Z)\big].
+\]
+Varying $Z$ by $f$ affects $P_Z(x/\lambda, y+Z)$ in two ways: varying the evaluation point produces $f\,\partial_Y P_Z(x/\lambda, y+Z) = -\mathcal{V}_1(Z) f$, while varying $\theta_Z$ at a fixed spatial point $(X,Y)$ gives $\delta \theta_Z(x/\lambda, y+Z) = p(y) f(x,y) / (1 + Z_y)$, whose Jacobian $1 + Z_y$ cancels in the integral for $\delta P_Z$, yielding $T_Z(pf)$. Applying $\lambda\partial_x$ gives the self-induced terms. Varying the shear $(\widehat{B}(y+Z),0)$ and exterior field $\Phi(x, y+Z)$ in $C_Z - \lambda A_Z Z_x$ by the product rule yields $-\lambda \partial_x\big((\widehat{B}(y+Z) + \Phi_1(x,y+Z))f\big) + (\lambda\partial_x\Phi_1 + \partial_Y\Phi_2)(x,y+Z)f$. Finally, at $Z = 0$ the horizontal velocity is $U(y) = -\partial_y (-\partial_y^2)^{-1+\beta/2} b(y) = |D_y|^{-2+\beta} p(y)$.
+\end{proof}
+
+Multiplying \eqref{eq:F-prime} by the fixed weight $j\varphi$ yields a closed equation for $v := j\varphi f$, since $pf = \varphi v$; the nonlocal term becomes $\lambda j\varphi \partial_x T_Z(\varphi v)$, with no division by $\varphi$ needed near $\partial E$.
+
+\subsection{Multilinear and kernel bounds for $0 < \beta < 1$}
+\label{subsec:kernel-bounds}
+
+We first record the exact $1\mathrm{D}$ kernel expansion of $G_\kappa^{(\beta)} := (\kappa^2 - \partial_y^2)^{-1+\beta/2}$, which governs both the flat potential $\partial_x T_0$ and the spectral analysis of Section~\ref{sec:spectral}.
+
+\begin{lemma}[1D reduced kernel for $0 < \beta < 1$]
+\label{lem:1d-kernel}
+For every $\beta \in (0,1)$ and $\kappa > 0$, the integral kernel of $G_\kappa^{(\beta)} = (\kappa^2 - \partial_y^2)^{-1+\beta/2}$ on $\mathbb{R}$ is
+\begin{equation}
+\label{eq:G-heat}
+G_\kappa^{(\beta)}(v) = \frac{1}{\Gamma(1-\beta/2)\sqrt{4\pi}} \int_0^\infty t^{-\frac{1+\beta}{2}} e^{-\kappa^2 t - \frac{v^2}{4t}}\,dt > 0 \qquad (\forall\, v \in \mathbb{R}).
+\end{equation}
+It satisfies $\|G_\kappa^{(\beta)}\|_{L^2(\mathbb{R})\to L^2(\mathbb{R})} = \kappa^{\beta - 2}$, and on any compact vertical set $E \subset [-3,3]$,
+\begin{equation}
+\label{eq:kG-strip}
+\|\kappa G_\kappa^{(\beta)}\|_{L^2(E)\to L^2(E)} \le C_\beta \min(\kappa^\beta, \kappa^{\beta-1}) \le C_\beta \qquad (\forall\,\kappa > 0),
+\end{equation}
+\begin{equation}
+\label{eq:dy-kG}
+\begin{gathered}
+\|\partial_y^i \kappa G_\kappa^{(\beta)} q\|_{L^2(\mathbb{R})} \le \kappa^\beta \|\partial_y^{i-1} q\|_{L^2(\mathbb{R})} \\
+(\forall\, i \ge 1,\ \kappa > 0,\text{ and } q \in H^{i-1}(E) \text{ whose zero extension lies in } H^{i-1}(\mathbb{R})).
+\end{gathered}
+\end{equation}
+Moreover, for $0 < \kappa |v| \le 3$,
+\begin{equation}
+\label{eq:G-expansion}
+G_\kappa^{(\beta)}(v) = C_{0,\beta}\kappa^{\beta-1} - c_{1,\beta}|v|^{1-\beta} + R_\beta(\kappa,v),
+\end{equation}
+where
+\begin{equation}
+\label{eq:C0-c1}
+C_{0,\beta} := \frac{\Gamma\big(\frac{1-\beta}{2}\big)}{2\sqrt{\pi}\,\Gamma\big(1-\frac{\beta}{2}\big)} > 0, \qquad c_{1,\beta} := \frac{1}{2\,\Gamma(2-\beta)\cos\big(\frac{\pi\beta}{2}\big)} = \frac{2^{\beta-1}\Gamma\big(\frac{1+\beta}{2}\big)}{(1-\beta)\sqrt{\pi}\,\Gamma\big(1-\frac{\beta}{2}\big)} > 0,
+\end{equation}
+and the remainder satisfies $R_\beta(\kappa,v) > 0$ together with
+\begin{equation}
+\label{eq:R-bound}
+0 < R_\beta(\kappa,v) + |\kappa \partial_\kappa R_\beta(\kappa,v)| \le C_\beta \kappa^{1+\beta} v^2 \qquad (0 < \kappa|v| \le 3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Using the Gamma identity $(\kappa^2 + \xi^2)^{-(1-\beta/2)} = \Gamma(1-\beta/2)^{-1}\int_0^\infty t^{-\beta/2} e^{-(\kappa^2+\xi^2)t}\,dt$ and taking the inverse Fourier transform in $\xi$ gives \eqref{eq:G-heat} by Fubini's theorem (the integrand is absolutely integrable in $(t,\xi)$ because $\beta < 1$). Plancherel immediately yields $\|G_\kappa^{(\beta)}\|_{2\to 2} = \kappa^{\beta-2}$. For \eqref{eq:kG-strip}, when $\kappa \ge 1$ we have $\|\kappa G_\kappa^{(\beta)}\|_{2\to 2} = \kappa^{\beta-1}$; when $0 < \kappa < 1$, $0 < G_\kappa^{(\beta)}(v) \le G_\kappa^{(\beta)}(0) = C_{0,\beta}\kappa^{\beta-1}$, so Schur's test on $E \times E$ gives $\|\kappa G_\kappa^{(\beta)}\|_{L^2(E)\to L^2(E)} \le |E| C_{0,\beta} \kappa^\beta$. For \eqref{eq:dy-kG}, the Fourier multiplier of $\partial_y \kappa G_\kappa^{(\beta)}$ satisfies
+\[
+\sup_{\xi\in\mathbb{R}} \frac{\kappa |\xi|}{(\kappa^2+\xi^2)^{1-\beta/2}} = \kappa^\beta \sup_{u\in\mathbb{R}} \frac{|u|}{(1+u^2)^{1-\beta/2}} \le \kappa^\beta.
+\]
+
+Evaluating \eqref{eq:G-heat} at $v = 0$ with $s = \kappa^2 t$ gives $G_\kappa^{(\beta)}(0) = C_{0,\beta}\kappa^{\beta-1}$. Next write
+\[
+G_\kappa^{(\beta)}(0) - G_\kappa^{(\beta)}(v) = \frac{1}{\Gamma(1-\beta/2)\sqrt{4\pi}} \int_0^\infty t^{-\frac{1+\beta}{2}} e^{-\kappa^2 t}\big(1 - e^{-v^2/(4t)}\big)\,dt.
+\]
+Setting $\kappa = 0$ and substituting $u = v^2/(4t)$ yields
+\[
+\int_0^\infty t^{-\frac{1+\beta}{2}}\big(1 - e^{-v^2/(4t)}\big)\,dt = \left(\frac{|v|}{2}\right)^{1-\beta} \int_0^\infty u^{\frac{\beta-3}{2}}(1-e^{-u})\,du = \left(\frac{|v|}{2}\right)^{1-\beta} \frac{2}{1-\beta}\,\Gamma\!\left(\frac{1+\beta}{2}\right),
+\]
+where the last equality is integration by parts (both boundary terms vanish since $\beta \in (0,1)$). Dividing by $\Gamma(1-\beta/2)\sqrt{4\pi}$ gives the second expression for $c_{1,\beta}$ in \eqref{eq:C0-c1}; Legendre's duplication formula $\Gamma(1-\beta) = 2^{-\beta}\pi^{-1/2}\Gamma(\frac{1-\beta}{2})\Gamma(1-\frac{\beta}{2})$ and Euler's reflection formula $\Gamma(\frac{1+\beta}{2})\Gamma(\frac{1-\beta}{2}) = \pi/\cos(\frac{\pi\beta}{2})$ convert it to $\frac{1}{2\Gamma(2-\beta)\cos(\pi\beta/2)}$.
+
+Hence \eqref{eq:G-expansion} holds with
+\[
+R_\beta(\kappa,v) = \frac{1}{\Gamma(1-\beta/2)\sqrt{4\pi}} \int_0^\infty t^{-\frac{1+\beta}{2}}(1 - e^{-\kappa^2 t})(1 - e^{-v^2/(4t)})\,dt > 0.
+\]
+For $0 < \kappa|v| \le 3$ (so $v^2/9 \le \kappa^{-2}$), split the integral at $t = v^2/9$ and $t = \kappa^{-2}$:
+\begin{itemize}
+\item on $(0, v^2/9]$: $1-e^{-\kappa^2 t} \le \kappa^2 t$ and $1-e^{-v^2/(4t)} \le 1$, giving $\le C_\beta \kappa^2 |v|^{3-\beta} \le 3 C_\beta \kappa^{1+\beta} v^2$;
+\item on $(v^2/9, \kappa^{-2}]$: $1-e^{-\kappa^2 t} \le \kappa^2 t$ and $1-e^{-v^2/(4t)} \le v^2/(4t)$, giving $\le C_\beta \kappa^{1+\beta} v^2$;
+\item on $(\kappa^{-2},\infty)$: $1-e^{-\kappa^2 t} \le 1$ and $1-e^{-v^2/(4t)} \le v^2/(4t)$, giving $\le C_\beta \kappa^{1+\beta} v^2$.
+\end{itemize}
+Applying $\kappa\partial_\kappa$ replaces $1-e^{-\kappa^2 t}$ by $2\kappa^2 t e^{-\kappa^2 t}$, which obeys the identical bounds $\le 2\kappa^2 t$ on $(0,\kappa^{-2}]$ and $\le 2e^{-1}$ on $(\kappa^{-2},\infty)$. This proves \eqref{eq:R-bound}.
+\end{proof}
+
+We now prove the multilinear bounds for $\mathcal{V}(Z)$ and $T_Z$. Because $0 < \beta < 1$, the differentiated kernels have singularity $|z|^{-(1+\beta)} \in L^1_{\mathrm{loc}}(\mathbb{R}^2)$, making the $L^2$ bounds follow directly by Young's inequality without Calderón--Zygmund cancellation.
+
+For the next lemma, take $\lambda = 1$ in a horizontal variable of period $P$ bounded below by a fixed positive constant, and for the cutoff kernel assume $d$ is sufficiently large compared with the vertical extent of $E$. All constants are independent of $P$ and $d$.
+
+\begin{lemma}[Multilinear and difference bounds]
+\label{lem:kernel_est}
+Let $m \ge 7$. For $Z$ sufficiently small in $C^{m+2}$ and $f$ small in $H^m$,
+\begin{align}
+\|\mathcal{V}(Z) - \mathcal{V}(0)\|_{C^{m+1}} &\le C_m \|Z\|_{C^{m+2}}, \label{eq:V-Cm}\\
+\|\mathcal{V}(Z+f) - \mathcal{V}(Z)\|_{H^m} &\le C_m \|f\|_{H^m}, \label{eq:V-Hm}\\
+\|\mathcal{V}(Z+f) - \mathcal{V}(Z) - \mathcal{V}'(Z)f\|_{H^m} &\le C_m \|f\|_{H^m}^2, \label{eq:V-quad}\\
+\|\partial_x (T_Z - T_0) q\|_{H^m} &\le C_m \|Z\|_{C^{m+2}} \|q\|_{H^m}. \label{eq:TZ-diff}
+\end{align}
+In \eqref{eq:TZ-diff}, $q$ has zero extension in $H^m$; the same bound holds when restricted to derivatives of total order at most $m$ with at most $j$ vertical derivatives (for any $0 \le j \le m$), and in $H_x^i L_y^2$ ($0 \le i \le m$) with no boundary condition on $q$. Moreover, on the full cylinder space $L^2 = L^2((\mathbb{R}/P\mathbb{Z})\times E)$, $\|T_Z - T_0\|_{L^2\to L^2} \le C\|Z\|_{C^1}$ and $\|\partial_x T_0\|_{L^2\to L^2} \le C$.
+
+Both $\mathcal{V}(Z)$ and $\partial_x T_Z q$ admit convergent expansions in homogeneous multilinear operators at $Z = 0$: at degree $n \ge 1$, the bounds hold with constants $C_m^{n+1}$ times the product of input norms ($C^{m+2}$ for smooth inputs, $H^m$ for the varying inputs in \eqref{eq:V-Hm}--\eqref{eq:V-quad}). Replacing the full kernel on the cylinder by $G_{\beta,d}^{\mathrm{cut}}$ changes every positive-degree term in $\mathcal{V}$ and $\partial_x T_Z$ (as well as the flat operator $\partial_x T_0$ on $H^m(E)$ for inputs with zero extension in $H^m$) by an operator with an extra factor $d^{-\beta}$, and changes $\mathcal{V}(0)$ by at most $C_m d^{-(1+\beta)}$ in $C^m$.
+\end{lemma}
+
+\begin{proof}
+Write $a = (x,y)$, $z = (z_1,z_2)$, $\Delta_z f = f(a) - f(a-z)$, and recall $K_\beta = J\nabla G_\beta$. Since $G_\beta(z) = c_{2,\beta}(z_1^2 + z_2^2)^{-\beta/2}$ extends holomorphically to the complex polydisk of radius $|z|/4$ around $z \in \mathbb{R}^2 \setminus \{0\}$ with $|G_\beta| \le C_\beta |z|^{-\beta}$, Cauchy's estimates give
+\begin{equation}
+\label{eq:cauchy-kernel}
+\frac{1}{n!} |\partial^\alpha G_\beta(z)| \le C_\beta^{n+1} |z|^{-\beta - |\alpha|} \qquad (|\alpha| \in \{n, n+1, n+2\}).
+\end{equation}
+To derive the multilinear expansion of $\mathcal{V}(Z) - \mathcal{V}(0)$ simultaneously for both components and all three kernels ($K_\beta$ on the cylinder, $K_{\beta,d}$, and $k_\beta$ on $\mathbb{T}^2$) without any symmetry restriction, shift the vertical variable $Y'' = Y' - Z(a)$ in \eqref{eq:V-biot} to write
+\[
+\mathcal{V}(Z)(a) - \mathcal{V}(0)(a) = \iint K_\beta(z_1, y - Y'')\big[\theta_Z(x - z_1, Y'' + Z(a)) - b(Y'')\big]\,dY''\,dz_1.
+\]
+For $\|Z\|_{C^1} < \frac{1}{8}$, define the orientation-preserving vertical homotopy $Y''(s, y') := y' - s\Delta_z Z$ ($s \in [0,1]$, where $\Delta_z Z := Z(a) - Z(x - z_1, y')$) and $\Theta_s(Y''(s,y')) := b(y')$, so that $\Theta_0 = b$ and $\Theta_1(Y'') = \theta_Z(x - z_1, Y'' + Z(a))$. Differentiating $\Theta_s(Y''(s,y')) = b(y')$ in $s$ and $y'$ gives $\partial_s \Theta_s(Y''(s,y'))\,\partial_{y'} Y''(s,y') = (\Delta_z Z)\,b'(y')$; integrating in $s \in [0,1]$, changing variables $Y'' = Y''(s,y')$, and setting $z_2 := y - y'$ yields the exact identity
+\[
+\mathcal{V}(Z)(a) - \mathcal{V}(0)(a) = \int_0^1 \iint K_\beta(z_1, z_2 + s\Delta_z Z)\,b'(y - z_2)\,\Delta_z Z\,dz\,ds.
+\]
+Since $|\Delta_z Z| \le \sqrt{2}\|Z\|_{C^1}|z| < |z|/4$ stays strictly inside the holomorphy polydisk around every $z \neq 0$, Taylor-expanding $K_\beta(z_1, z_2 + s\Delta_z Z)$ in $s\Delta_z Z$ and integrating $\int_0^1 s^{n-1}\,ds = \frac{1}{n}$ gives the polarized degree-$n$ ($n \ge 1$) homogeneous term of $\mathcal{V}$ as
+\begin{equation}
+\label{eq:V-multilin}
+\frac{1}{n!} \int \partial_2^{n-1} K_\beta(z)\, b'(y - z_2) \prod_{i=1}^n \Delta_z f_i \, dz,
+\end{equation}
+valid unconditionally for arbitrary (not necessarily odd) perturbations $f_i$, without horizontal integration by parts or any renormalization constant. By \eqref{eq:cauchy-kernel}, the Taylor series converges absolutely for small $\|Z\|_{C^1}$.
+
+In \eqref{eq:V-multilin}, the kernel $\frac{1}{n!}\partial_2^{n-1} K_\beta(z)$ is bounded by $C_\beta^{n+1}|z|^{-(n+\beta)}$. Differentiate in $a$ at fixed $z$.
+\begin{itemize}
+\item For \eqref{eq:V-Cm}, all inputs lie in $C^{m+2}$, so even after $m+1$ derivatives every factor $\Delta_z f_i$ supplies a factor $|z|$ on $|z| \le 1$, leaving $|z|^{-\beta} \in L^1(B_1)$. On $|z| \ge 1$, the vertical support of $b'(y-z_2)$ restricts $|z_2| \le 6$, and $|z|^{-(n+\beta)} \le (1+|z_1|)^{-(1+\beta)} \in L^1(\mathbb{R})$. Summing over $n \ge 1$ yields \eqref{eq:V-Cm}.
+\item For \eqref{eq:V-Hm}--\eqref{eq:V-quad}, distribute at most $m$ derivatives across the factors and pick one $H^m$ input $f_{i_*}$ to estimate in $L^2$ (selecting the one carrying $> m-4$ derivatives if present; there is at most one since $2(m-3) > m$ for $m \ge 7$). Every other differentiated factor has at most $m-4$ derivatives, hence bounded $C^1$ norm by Sobolev embedding on rectangles of fixed size (uniformly in $P \ge c > 0$). Keep $\Delta_z f_{i_*}$ unexpanded and bound the remaining $n-1$ differences by $C|z|$ on $B_1$. The resulting kernel on $B_1$ is bounded by $C_m^{n+1} |z|^{-(1+\beta)} \in L^1(B_1)$ (since $1+\beta < 2$). On $|z| \ge 1$ with $|z_2| \le 6$, the horizontal tail is bounded by $C_m^{n+1}(1+|z_1|)^{-(1+\beta)} \in L^1(\mathbb{R})$. Applying Minkowski's inequality in $z$ directly proves \eqref{eq:V-Hm} and \eqref{eq:V-quad} with constants $C_m^{n+1}$, without requiring singular-integral cancellation. On the square torus $\mathbb{T}^2$, the smooth periodic remainder has the same bounds by summing \eqref{eq:cauchy-kernel} over nonzero lattice translates $m \in \mathbb{Z}^2 \setminus \{0\}$ (which converge absolutely in $2\mathrm{D}$ since $n+\beta \ge 2+\beta > 2$ for $n \ge 2$, and pairing $\pm m$ for $n=1$ gives $|K_\beta(z+2\pi m)+K_\beta(z-2\pi m)| \lesssim |z|\,|m|^{-(2+\beta)}$).
+\end{itemize}
+Density of smooth functions in $H^m$ identifies the summed multilinear expansion with $\mathcal{V}(Z)$ exactly as for any locally integrable Biot--Savart kernel.
+
+For $T_Z - T_0$, the degree-$n$ kernel is $\frac{1}{n!}\partial_2^n G_\beta(z) \prod_{i=1}^n \Delta_z Z_i$, bounded by $C_\beta^{n+1}|z|^{-\beta}\prod \|Z_i\|_{C^1}$ on $B_1$ and $C_\beta^{n+1}(1+|z_1|)^{-(1+\beta)}$ on $|z|\ge 1, |z_2|\le 6$ (for $n=1$, $|\partial_2 G_\beta(z)| = \beta c_{2,\beta}|z_2|\,|z|^{-2-\beta} \le C_\beta (1+|z_1|)^{-2-\beta}$), proving $\|T_Z - T_0\|_{L^2\to L^2} \le C\|Z\|_{C^1}$. For $\partial_x (T_Z - T_0) q$, take the first $\partial_x$ holding $a - z$ fixed, which differentiates either $G_\beta$ (giving $\frac{1}{n!}\partial_1\partial_2^n G_\beta(z)$, bounded by $C_\beta^{n+1}|z|^{-(n+1+\beta)}$) or one $Z_i(a)$ (leaving $\frac{1}{n!}\partial_2^n G_\beta(z)$ times $n-1$ factors of $\Delta_z Z_j$). On $B_1$, the remaining differences supply $|z|^n$ in the first case and $|z|^{n-1}$ in the second, leaving $|z|^{-(1+\beta)} \in L^1(B_1)$ in both cases; on $|z| \ge 1, |z_2| \le 6$, the tail is $(1+|z_1|)^{-(2+\beta)} \in L^1(\mathbb{R})$ in both cases. Higher derivatives at fixed $z$ place no more vertical derivatives on $q$ than on the output, proving \eqref{eq:TZ-diff} and its anisotropic variants. The flat bound $\|\partial_x T_0\|_{L^2\to L^2} \le C$ follows immediately from \eqref{eq:kG-strip} by Plancherel in $x$.
+
+Finally, replacing $G_\beta$ by $G_{\beta,d}^{\mathrm{cut}}$ leaves the kernel unchanged for $|z_1| \le d/2$ (since $|z_2| \le 6 < d/2$ on the strip). On $|z_1| \ge d/2$, the discarded tail of $|\partial_2^{n-1} K_\beta|$ and $|\partial_1\partial_2^n G_\beta|$ (including terms where $\partial_{z_1}$ hits $\varrho(z_1/d)$, which contribute $d^{-1}|z_1|^{-(n+\beta-1)} \mathbf{1}_{d/2\le|z_1|\le d}$) has horizontal $L^1$ integral bounded by
+\[
+C_m^{n+1} \left(\int_{d/2}^\infty r^{-(1+\beta)}\,dr + \frac{1}{d}\int_{d/2}^d r^{-\beta}\,dr\right) \le C_m^{n+1} d^{-\beta}.
+\]
+For the flat velocity $\mathcal{V}_1(0) = T_0 p$, the kernel is $-\partial_2 G_\beta(z) = \beta c_{2,\beta} z_2 |z|^{-2-\beta}$, whose integral over $|z_1| \ge d/2, |z_2| \le 6$ is $O(d^{-(1+\beta)})$.
+\end{proof}
+
+\begin{remark}[Dependence on $\lambda$ and nonlinear remainder]
+\label{rem:lambda-dependence}
+For period $P < 1$, repeating the period on a unit rectangle costs a fixed power of $1 + P^{-1}$ per input in Sobolev embedding. Thus for $\lambda \in [c, Q^{3000/\beta}]$, Lemma~\ref{lem:kernel_est} holds with constants $Q^{C_m/\beta}$ in a ball of radius $Q^{-C_m/\beta}$. For $\lambda$ in a fixed compact subset of $(0,\infty)$, the multilinear coefficients are Lipschitz in $\lambda$ with uniform bounds (differentiating $\lambda^{-1} G_\beta(z_1/\lambda, z_2)$ in $\lambda$ preserves degree and integrability).
+
+As in any translation-invariant multilinear expansion, if $Z$ consists solely of harmonics $k = \pm 1$, every term of first order in $Z$ inside $\mathcal{F}'(Z) - \mathcal{F}'(0)$ for the self-induced velocity shifts horizontal frequencies by exactly $\pm 1$. Finally, separating the real transport term at a smooth reference graph $Z$,
+\begin{equation}
+\label{eq:F-split}
+\mathcal{F}(Z+f) - \mathcal{F}(Z) = \mathcal{F}'(Z) f - \lambda (A_{Z+f} - A_Z) f_x + \mathcal{Q}_Z(f),
+\end{equation}
+we have, for $\lambda$ in a compact subset of $(0,\infty)$, $Z$ small in $C^{m+2}$, and $|\widehat{B}| + \|\Phi\|_{C^{m+2}}$ bounded,
+\begin{equation}
+\label{eq:Q-bounds}
+\|\lambda(A_{Z+f} - A_Z)\|_{H^m} \le C_m \|f\|_{H^m}, \qquad \|\mathcal{Q}_Z(f)\|_{H^m} \le C_m \|f\|_{H^m}^2,
+\end{equation}
+and for $m \ge 8$ the corresponding difference bounds $C_m\|f-g\|_{H^{m-1}}$ and $C_m(\|f\|_{H^m}+\|g\|_{H^m})\|f-g\|_{H^{m-1}}$ (using uniform norms of $Z$ independently of $N$).
+\end{remark}
+
+For a time weight $\omega(s) > 0$ on an interval $I$ and spatial norm $X$, we write $\|F\|_{\omega,X;I} := \operatorname{ess\,sup}_{s\in I} \|F(s)\|_X / \omega(s)$.
+
+\section{Spectral Analysis of the Linearized Shear Flow}
+\label{sec:spectral}
+
+In this section we use the full velocity operator. We first treat the strip $y \in \mathbb{R}$, then the first shear on the square torus $\mathbb{T}^2$.
+
+\subsection{The smooth strip profile and quadratic forms}
+\label{subsec:strip-profile}
+
+Choose $\phi \in C_c^\infty(\mathbb{R})$ supported in $[0,1]$, positive on $(0,1)$, with $\int_0^1 \phi = 1$ and $\sqrt{\phi} \in C_c^\infty(\mathbb{R})$. Fix a sufficiently small $\varepsilon_0 \in (0, 1/4)$ (chosen below depending only on $\beta$) and set
+\begin{equation}
+\label{eq:strip-b}
+p(y) := \varepsilon_0^{-1} \phi\big((y-1)/\varepsilon_0\big) \quad (y > 0), \qquad p(-y) := -p(y), \qquad b(y) := \int_y^\infty p(z)\,dz.
+\end{equation}
+Then $b = 1$ on $[-1,1]$, $b = 0$ outside $[-1-\varepsilon_0, 1+\varepsilon_0]$, and $E_+ = [1, 1+\varepsilon_0]$. By Lemma~\ref{lem:1d-kernel}, the 1D potential kernel of $|D_y|^{-2+\beta}$ acting on odd functions of zero integral is $-c_{1,\beta}|y - z|^{1-\beta}$, so the background horizontal shear velocity $U = |D_y|^{-2+\beta} p$ is odd and given by
+\begin{equation}
+\label{eq:U-formula}
+U(y) = c_{1,\beta} \int_{E_+} \big(|y + z|^{1-\beta} - |y - z|^{1-\beta}\big) p(z)\,dz.
+\end{equation}
+In particular,
+\begin{equation}
+\label{eq:U-props}
+U'(0) = 2 c_{1,\beta}(1-\beta) \int_{E_+} z^{-\beta} p(z)\,dz > 0, \qquad U(y) = c_{1,\beta} 2^{1-\beta} + O(\varepsilon_0^{1-\beta}) \quad (y \in E_+).
+\end{equation}
+For $\varepsilon_0$ sufficiently small, $U_B(y) = U(y) + By$ has the exact sign of $p(y)$ on $\operatorname{int}(E)$ for every $B \ge 0$, with $|U_B(y)| \asymp 1 + B$ uniformly on $E$.
+
+On horizontal Fourier mode $k > 0$, write $\kappa := \lambda k > 0$ (negative modes follow by complex conjugation, and mode $k = 0$ is stationary under $L_{\lambda,B}$). Define the bounded self-adjoint operator on $L^2(E)$:
+\[
+\mathcal{B} := |U_B| - \varphi G_\kappa^{(\beta)} \varphi,
+\]
+where functions on $E$ are extended by zero before applying $G_\kappa^{(\beta)}$ and restricted back to $E$. On mode $k$, the graph equation and the weighted equation for $v = j\varphi Z$ take the form
+\begin{equation}
+\label{eq:mode-eq}
+Z_s = -i\kappa\big(U_B Z - G_\kappa^{(\beta)}(pZ)\big), \qquad v_s = -i\kappa j \mathcal{B} v.
+\end{equation}
+Decomposing $v = e + j f$ with $e, f \in L^2_{\mathrm{even}}(E)$, let
+\[
+D := \mathcal{B}|_{\mathrm{even}}, \qquad K := (j\mathcal{B} j)|_{\mathrm{even}}.
+\]
+Both $D$ and $K$ are bounded self-adjoint operators on $L^2_{\mathrm{even}}(E)$, and \eqref{eq:mode-eq} becomes
+\begin{equation}
+\label{eq:ef-sys}
+e_s = -i\kappa K f, \qquad f_s = -i\kappa D e,
+\end{equation}
+which conserves the quadratic form $\langle e, D e \rangle + \langle f, K f \rangle$ for frozen $(\kappa, B)$.
+
+Set
+\begin{equation}
+\label{eq:spectral-not}
+\ell_\kappa := \max(1, \kappa^{\beta - 1}), \qquad b := 1 + B, \qquad \vartheta := \min(1, B + \kappa^{1+\beta}), \qquad u := \frac{\varphi}{\|\varphi\|_2}, \qquad \Pi := u \otimes u.
+\end{equation}
+Notice that $\|\varphi\|_2^2 = \int_E |p| = 2$.
+
+\begin{lemma}[Power-law spectral gap on $u^\perp$ and neutral crossing]
+\label{lem:spec_perp}
+For $\varepsilon_0 > 0$ sufficiently small (depending only on $\beta$), the following bounds hold uniformly for all $\kappa > 0$ and $B \ge 0$:
+\begin{align}
+D/b &= \mathcal{A} - m_* \Pi, \qquad m_* := \frac{2 C_{0,\beta}}{b} \kappa^{\beta - 1} \mathbf{1}_{\kappa \le 1}, \qquad \|\mathcal{A}\| \le C, \qquad \mathcal{A}|_{u^\perp} \ge c\,\mathrm{Id}, \label{eq:D-struct}\\
+c(\vartheta \Pi + \mathrm{Id} - \Pi) &\le K/b \le C(\vartheta \Pi + \mathrm{Id} - \Pi), \qquad \|(\mathrm{Id}-\Pi) K u\| \le C b \vartheta. \label{eq:K-struct}
+\end{align}
+The spectral bottom $\Delta(\kappa, B) := \inf \operatorname{spec}(D/b)$ is a simple isolated eigenvalue whenever it lies below a fixed positive constant $c_0 > 0$. For each $B \ge 0$, $\Delta(\cdot, B)$ vanishes at a unique $\kappa_c(B) > 0$ with $\partial_\kappa \Delta(\kappa_c(B), B) > 0$, and $\Delta(\kappa, B) < 0$ for all $0 < \kappa < \kappa_c(B)$.
+\end{lemma}
+
+\begin{proof}
+First establish the lower bound on $u^\perp$ for both $D$ and $K$ (working first with real-valued $F$, then extending to complex functions by polarization). Take $F \in L^2_{\mathrm{even}}(E)$ with $F \perp u$. Then $\int_{E_+} \varphi F = 0$, so both $\varphi F$ (even) and $j\varphi F$ (odd) have zero integral on each of $E_+$ and $E_-$. By monotonicity of $(\kappa^2+\xi^2)^{-1+\beta/2}$ in $\kappa$, the quadratic forms of $\varphi G_\kappa^{(\beta)} \varphi$ and $j\varphi G_\kappa^{(\beta)} \varphi j$ on $F$ are bounded above by their limits as $\kappa \to 0^+$. By \eqref{eq:G-expansion}, for any $g \in \{\varphi F, j\varphi F\}$,
+\[
+\lim_{\kappa\to 0^+} \langle g, G_\kappa^{(\beta)} g \rangle = -c_{1,\beta} \iint_{E \times E} |y - y'|^{1-\beta} g(y) g(y')\,dy\,dy',
+\]
+because the divergent constant $C_{0,\beta}\kappa^{\beta-1}$ integrates to zero against $g$. Split $E \times E$ into same-sign pairs ($E_+\times E_+$ and $E_-\times E_-$) and opposite-sign pairs ($E_+\times E_-$ and $E_-\times E_+$):
+\begin{itemize}
+\item On $E_+ \times E_+$, $|y - y'|^{1-\beta} \le \varepsilon_0^{1-\beta}$.
+\item On $E_+ \times E_-$, $|y - y'| = y + (-y') = 2 + O(\varepsilon_0)$, so $|y - y'|^{1-\beta} = 2^{1-\beta} + O(\varepsilon_0)$; since $\int_{E_+} g = \int_{E_-} g = 0$, the constant $2^{1-\beta}$ integrates to zero.
+\end{itemize}
+Using $\int_E \varphi^2 = 2$, Cauchy--Schwarz yields
+\[
+\big|\langle g, G_\kappa^{(\beta)} g \rangle\big| \le C_\beta \varepsilon_0^{1-\beta} \|F\|_2^2 \qquad (\forall\, F \in u^\perp,\ \kappa > 0).
+\]
+Meanwhile, by \eqref{eq:U-props}, $|U_B(y)| \ge \frac{1}{2} c_{1,\beta} 2^{1-\beta} + B \ge c_\beta b$ on $E$ for $\varepsilon_0$ small enough. Choosing $\varepsilon_0$ small enough that $C_\beta \varepsilon_0^{1-\beta} \le \frac{1}{2} c_\beta$ gives both $D|_{u^\perp} \ge c b\,\mathrm{Id}$ and $K|_{u^\perp} \ge c b\,\mathrm{Id}$ uniformly for all $\kappa > 0, B \ge 0$. We now fix $\varepsilon_0$ once and for all.
+
+For $D$ on all of $L^2_{\mathrm{even}}(E)$: when $\kappa > 1$, $\|G_\kappa^{(\beta)}\|_{2\to 2} = \kappa^{\beta-2} \le 1$, so $m_* = 0$ and $\|D/b\| \le C$. When $0 < \kappa \le 1$, \eqref{eq:G-expansion}--\eqref{eq:R-bound} separate out the rank-one term $-C_{0,\beta}\kappa^{\beta-1}(\varphi \otimes \varphi) = -b m_* \Pi$, leaving a uniformly bounded operator $\mathcal{A} = D/b + m_*\Pi$ whose restriction to $u^\perp$ equals $(D/b)|_{u^\perp} \ge c\,\mathrm{Id}$. This proves \eqref{eq:D-struct}.
+
+For $K$: since $j\varphi$ is odd, the constant $C_{0,\beta}\kappa^{\beta-1}$ cancels identically in $j\varphi G_\kappa^{(\beta)} \varphi j$. At $\kappa = B = 0$, $G_0^{(\beta)} p = U$ on odd functions (since $U = |D_y|^{-2+\beta} p$ and $p = j\varphi^2 = \sqrt{2}\,j\varphi u$), so $K u = 0$. For $0 < \kappa \le 1$, \eqref{eq:R-bound} shows that the operator norm of $K(\kappa, B) - K(0,0)$ is $O(B + \kappa^{1+\beta})$. Moreover, by Plancherel, since $\hat{p}(\xi) = -i M_b \xi + O(|\xi|^3)$ as $\xi \to 0$ with $M_b := \int_{\mathbb{R}} b(y)\,dy > 0$,
+\begin{equation}
+\label{eq:uKu-asympt}
+\langle u, K u \rangle = B \langle u, |y| u \rangle + \frac{1}{2} \int_{\mathbb{R}} |\hat{p}(\xi)|^2 \left(|\xi|^{\beta-2} - (\xi^2+\kappa^2)^{-1+\beta/2}\right) \frac{d\xi}{2\pi}.
+\end{equation}
+Rescaling $\xi = \kappa \zeta$ in the integral gives, as $\kappa \to 0^+$,
+\begin{equation}
+\label{eq:uKu-exact}
+\begin{split}
+&\int_{\mathbb{R}} |\hat{p}(\xi)|^2 \left(|\xi|^{\beta-2} - (\xi^2+\kappa^2)^{-1+\beta/2}\right) \frac{d\xi}{2\pi} \\
+&\qquad = \kappa^{1+\beta} \left(\frac{M_b^2}{\pi} \int_0^\infty \zeta^2 \Big(\zeta^{\beta-2} - (1+\zeta^2)^{-1+\beta/2}\Big)\,d\zeta + o(1)\right) \asymp \kappa^{1+\beta},
+\end{split}
+\end{equation}
+because $\zeta^2(\zeta^{\beta-2} - (1+\zeta^2)^{-1+\beta/2}) \sim (1-\frac{\beta}{2})\zeta^{\beta-2}$ as $\zeta \to \infty$, which is strictly integrable on $[1,\infty)$ for $\beta \in (0,1)$. The off-diagonal block $(\mathrm{Id}-\Pi) K u = (\mathrm{Id}-\Pi)(K(\kappa,B)-K(0,0)) u$ has norm $O(B + \kappa^{1+\beta})$, and its square is absorbed by the uniform lower bound $K|_{u^\perp} \ge c b\,\mathrm{Id}$ for small $(B,\kappa)$. Away from $(0,0)$, strict monotonicity of $\langle F, K F \rangle$ in $B$ and $\kappa$, compactness of $j\varphi G_\kappa^{(\beta)}\varphi j$, and $\|G_\kappa^{(\beta)}\|_{2\to 2} = \kappa^{\beta-2} \to 0$ as $\kappa \to \infty$ give \eqref{eq:K-struct} globally.
+
+Finally, $D/b$ is a compact perturbation of multiplication by $|U_B|/b \ge c > 0$. By the gap $\mathcal{A}|_{u^\perp} \ge c\,\mathrm{Id}$ and min-max characterization, any spectrum below $c/2$ consists of a single simple isolated eigenvalue $\Delta(\kappa,B)$. As $\kappa \to 0^+$, $\langle u, (D/b) u\rangle = \langle u, \mathcal{A} u\rangle - m_* \to -\infty$; as $\kappa \to \infty$, $D/b \to |U_B|/b \ge c > 0$. Whenever $\Delta < c/2$, the Hellmann--Feynman formula gives
+\[
+\partial_\kappa \Delta(\kappa,B) = -\frac{1}{b}\langle \varphi v_0, (\partial_\kappa G_\kappa^{(\beta)}) \varphi v_0 \rangle = \frac{2-\beta}{b} \kappa \int_{\mathbb{R}} \frac{|\widehat{\varphi v_0}(\xi)|^2}{(\kappa^2+\xi^2)^{2-\beta/2}}\,\frac{d\xi}{2\pi} > 0,
+\]
+since $\varphi v_0 \not\equiv 0$. Thus $\Delta(\cdot, B)$ has a unique zero $\kappa_c(B) > 0$ with $\partial_\kappa \Delta > 0$ there.
+\end{proof}
+
+\subsection{Growing and decaying modes and frozen-parameter evolution}
+\label{subsec:frozen-evol}
+
+Set $H := K^{1/2} D K^{1/2}$. In the variables $(K^{-1/2} e, K^{1/2} f)$, the system \eqref{eq:ef-sys} for frozen parameters is $\partial_s (K^{-1/2}e, K^{1/2}f)^t = -i\kappa \binom{0 \ \mathrm{Id}}{H \ 0} (K^{-1/2}e, K^{1/2}f)^t$. When $\Delta < 0$, Sylvester's law of inertia implies $H$ has a unique simple negative eigenvalue $-z^2$ ($z > 0$); set $\sigma := \kappa z$, and set $\sigma := 0$ when $\Delta \ge 0$. For a real unit eigenvector $w$ of $H$ with $Hw = -z^2 w$, define
+\[
+q := K^{1/2} w / z, \qquad P := K^{-1/2} w,
+\]
+so that
+\begin{equation}
+\label{eq:qP-ident}
+Dq = -z P, \qquad KP = z q, \qquad \langle q, Dq \rangle = -1, \qquad \langle P, KP \rangle = 1, \qquad \langle q, P \rangle = 1/z.
+\end{equation}
+The solutions $(q, \pm i P) e^{\pm \sigma s}$ grow and decay at rates $\pm \sigma$, while the invariant complementary subspace $\{e \perp P,\ f \perp q\}$ preserves the positive form $\langle e, De\rangle + \langle f, Kf\rangle$.
+
+\begin{lemma}[Quantitative eigenvector bounds]
+\label{lem:spec_smallk}
+Throughout the unstable region $\Delta < 0$, let $(q, P)$ be the eigenvectors satisfying $Dq = -z P$ and $KP = z q$ with normalization $\langle q, Dq\rangle = -1$ and $\langle P, KP\rangle = 1$ (so $\langle q, P\rangle = 1/z$). Then
+\begin{equation}
+\label{eq:comp-forms}
+\langle e, De \rangle \asymp b\|e\|_2^2 \quad (e \perp P), \qquad \langle f, Kf \rangle \asymp b\|f\|_2^2 \quad (f \perp q).
+\end{equation}
+When $m_*$ is bounded above by a fixed constant,
+\begin{equation}
+\label{eq:qP-moderate}
+z \asymp b\sqrt{|\Delta|}, \qquad \|q\|_2 \asymp (b|\Delta|)^{-1/2}, \qquad \|P\|_2 \asymp b^{-1/2}.
+\end{equation}
+When $m_*$ is larger than a sufficiently large fixed constant,
+\begin{equation}
+\label{eq:qP-large}
+z \asymp b\sqrt{m_* \vartheta}, \qquad \|q\|_2 \asymp (b m_*)^{-1/2}, \qquad \|P\|_2 \asymp (b\vartheta)^{-1/2}, \qquad \|(\mathrm{Id}-\Pi)P\|_2 \le C m_*^{-1}\|P\|_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+When $m_* \le C_1$, $\kappa$ is bounded below by $c(C_1, b)$ in the sense that if $\kappa$ is small then $b \ge c\kappa^{\beta-1}$, so $B \gtrsim 1$ and $\vartheta \asymp 1$; if $\kappa \ge c_1$ then $\vartheta \asymp 1$ as well. Thus $K/b$ and $(K/b)^{-1}$ are uniformly bounded, and congruence by $(K/b)^{1/2}$ yields \eqref{eq:comp-forms} and \eqref{eq:qP-moderate} immediately from the spectral gap of $D/b$ on $u^\perp$.
+
+When $m_*$ is large, write $q = q_0 u + q_1$ with $q_1 \in u^\perp$. By \eqref{eq:K-struct} and the Schur complement formula on $\mathbb{R} u \oplus u^\perp$, $(K/b)^{-1}$ has upper-left entry $\asymp \vartheta^{-1}$, bounded off-diagonal blocks, and lower-right block bounded above and below by positive constants. Projecting $(D/b + (z/b)^2 (K/b)^{-1}) q = 0$ onto $u^\perp$ gives a coercive operator bounded below by $c(1+(z/b)^2)$ acting on $q_1$, with right-hand side bounded by $C(1+(z/b)^2)|q_0|$; hence $\|q_1\|_2 \le C|q_0|$. Together with \eqref{eq:K-struct}, this implies $\langle f, Kf \rangle \asymp b\|f\|_2^2$ for $f \perp q$ (as $f \perp q$ forces $|f_0| \le C\|f_1\|$). Now $-1 = \langle q, Dq\rangle = b(\langle q, \mathcal{A} q\rangle - m_* |q_0|^2)$ gives $|q_0| \asymp (b m_*)^{-1/2}$ and $\|q\|_2 \asymp (b m_*)^{-1/2}$. Next, $z^{-2} = \langle q, K^{-1} q\rangle \asymp b^{-1}(|q_0|^2/\vartheta + \|q_1\|_2^2) \asymp (b^2 m_* \vartheta)^{-1}$, giving $z \asymp b\sqrt{m_* \vartheta}$. Finally, $P = -Dq/z = (b/z)(m_* q_0 u - \mathcal{A} q)$ yields $\|P\|_2 \asymp (b/z) m_* |q_0| \asymp (b\vartheta)^{-1/2}$ and $\|(\mathrm{Id}-\Pi)P\|_2 \le C m_*^{-1}\|P\|_2$. Consequently, for $e \perp P$ we have $|\langle u, e\rangle| \le C m_*^{-1}\|e\|_2$, so $m_* |\langle u, e\rangle|^2 \le C m_*^{-1}\|e\|_2^2$ is absorbed by $\mathcal{A}|_{u^\perp} \ge c\,\mathrm{Id}$, yielding the first bound in \eqref{eq:comp-forms}.
+\end{proof}
+
+Let $\lambda_c := \kappa_c(0)$, and let $S_\kappa(t)$ denote the evolution group of \eqref{eq:ef-sys} at $B = 0$. For $\sigma > 0$, let $P_\pm$ be the spectral projections onto $(q, \pm i P)$ along the other mode and the complementary subspace $\{e \perp P, f \perp q\}$.
+
+\begin{corollary}[Frozen-parameter evolution bounds for $0 < \beta < 1$]
+\label{cor:semigroup}
+Set $\lambda_c := \kappa_c(0)$ and $\sigma(\kappa, 0) := 0$ for $\kappa \ge \lambda_c$. At $B = 0$ and small $\kappa > 0$,
+\begin{equation}
+\label{eq:small-k-evol}
+\sigma(\kappa, 0) \asymp \kappa^{1+\beta}, \qquad \|P_\pm\| \le C\kappa^{-1}, \qquad \|S_\kappa(t)\| \le C\big(1 + |t|\kappa^\beta\big) e^{|t|\sigma}.
+\end{equation}
+Near the upper neutral endpoint $\lambda_c$, on the unstable side $0 < \lambda_c - \kappa \ll 1$,
+\begin{equation}
+\label{eq:upper-evol}
+\sigma(\kappa, 0) \asymp \sqrt{\lambda_c - \kappa}, \qquad \|P_\pm\| \le C (\lambda_c - \kappa)^{-1/2},
+\end{equation}
+and for $|\lambda_c - \kappa| \ll 1$ on both sides of (and at) $\lambda_c$,
+\begin{equation}
+\label{eq:near-crit-evol}
+\|S_\kappa(t)\| \le C\Big(1 + \min\big(|t|,\, |\lambda_c - \kappa|^{-1/2}\big)\Big) e^{|t|\sigma}.
+\end{equation}
+Everywhere in the unstable region, the complementary evolution and the joint projection $P_+ + P_-$ are uniformly bounded; away from $\{0, \lambda_c\}$, $P_\pm$ are uniformly bounded on the unstable side and $S_\kappa(t)$ is uniformly bounded on the stable side.
+\end{corollary}
+
+\begin{proof}
+In the unstable region, introduce scalar coordinates and complementary variables:
+\begin{equation}
+\label{eq:x1x2-coords}
+x_1 := -\langle Dq, e \rangle = z\langle P, e \rangle, \qquad x_2 := \langle KP, f \rangle = z\langle q, f \rangle, \qquad e_c := e - x_1 q, \qquad f_c := f - x_2 P.
+\end{equation}
+By Lemma~\ref{lem:spec_smallk}, $z\|q\|_2\|P\|_2 \le C$, so $P_+ + P_-$ is uniformly bounded and $(e_c, f_c)$ preserves a norm uniformly equivalent to $L^2$. The scalar pair satisfies $(x_1)_s = -i\sigma x_2$, $(x_2)_s = i\sigma x_1$, whose off-diagonal evolution in the original norm costs at most $z(\|q\|_2^2 + \|P\|_2^2)|\sinh(\sigma t)|$. At $B = 0$ and small $\kappa$, $b = 1$, $m_* \asymp \kappa^{\beta-1}$, and $\vartheta \asymp \kappa^{1+\beta}$, so Lemma~\ref{lem:spec_smallk} gives $z \asymp \kappa^\beta$, $\sigma = \kappa z \asymp \kappa^{1+\beta}$, $\|P_\pm\| = \frac{z}{2}(\|q\|_2^2 + \|P\|_2^2) \asymp \kappa^\beta \kappa^{-(1+\beta)} = \kappa^{-1}$, and
+\[
+z(\|q\|_2^2 + \|P\|_2^2)|\sinh(\sigma t)| \le C \kappa^{-1} \cdot \min(1, \sigma |t|) e^{|t|\sigma} \le C |t|\kappa^\beta e^{|t|\sigma}.
+\]
+Near $\lambda_c$, $K$ and $K^{-1}$ are uniformly bounded and the simple eigenvalue of $H$ crosses $0$ with strictly positive $\kappa$-derivative by Lemma~\ref{lem:spec_perp}; \eqref{eq:upper-evol} follows from \eqref{eq:qP-moderate}, while \eqref{eq:near-crit-evol} follows identically on the stable side (with $\sin$ replacing $\sinh$) and at $\lambda_c$ (linear growth in $t$).
+\end{proof}
+
+Since $G_\kappa^{(\beta)}$ depends smoothly in operator norm on $\kappa > 0$ and $\partial_\kappa \Delta(\lambda_c, 0) > 0$, for every sufficiently small $\mu > 0$ there is a unique frequency $\lambda_f$ near $\lambda_c$ satisfying
+\begin{equation}
+\label{eq:lambda-f}
+\lambda_f = \lambda_c - c_* \mu^2 + O(\mu^4), \qquad c_* > 0, \qquad z(\lambda_f, 0) = \mu,
+\end{equation}
+so that the mode $k = 1$ at $\lambda = \lambda_f$ has growth rate $h := \lambda_f \mu$.
+
+\subsection{The first shear on the square torus}
+\label{sec:first_shear}
+
+For the first strip on $\mathbb{T}^2$, where the horizontal frequency $k \in \mathbb{Z}$ is discrete, we tune the shear profile instead of $\lambda$. Let $\chi_a \in C^\infty(\mathbb{T})$ be an even, $\pi$-periodic cutoff vanishing within distance $a$ of $\pi\mathbb{Z}$, positive elsewhere, and equal to $1$ at distance $\ge 2a$ from $\pi\mathbb{Z}$ (using a fixed rescaled profile near each endpoint). For small fixed $a > 0$ and small real parameter $\alpha$, set
+\begin{equation}
+\label{eq:torus-p}
+p_\alpha(y) := \sin y\,\chi_a(y)^2(1 + \alpha \cos 2y), \qquad b_\alpha' = -p_\alpha, \qquad \int_{\mathbb{T}} b_\alpha = 0.
+\end{equation}
+On $\mathbb{T}$, the uncut velocity $U_{\alpha,0} := |D_y|^{-2+\beta}(\sin y(1 + \alpha \cos 2y))$ is explicitly
+\begin{equation}
+\label{eq:U-torus-uncut}
+U_{\alpha,0}(y) = \sin y + \frac{\alpha}{2}\big(3^{\beta-2}\sin 3y - \sin y\big).
+\end{equation}
+The omitted piece $p_{\alpha,0} - p_\alpha$ has size $O(a)$ on support of length $O(a)$ near $0$ and $\pi$. Because the periodic 1D kernel of $|D_y|^{-2+\beta}$ is continuous on $\mathbb{T}$ with derivative $O(|y|^{-\beta})$ near $0$ (by splitting the differentiated Fourier series $\sum_{n\ge 1} n^{\beta-1}\sin(ny)$ at $n \sim |y|^{-1}$ and summing the tail by parts), the cutoff changes $U_\alpha$ by $O(a^2)$ uniformly in $y$ (also after $\partial_\alpha$), and changes $U_\alpha'(y)$ uniformly by $O\!\left(a\int_{\operatorname{dist}(z,\pi\mathbb{Z})\le 2a} \operatorname{dist}_{\mathbb{T}}(y,z)^{-\beta}\,dz\right) = O(a^{2-\beta})$. By oddness around $0$ and $\pi$, $(U_{\alpha,0} - U_\alpha)(y) = O(a^{2-\beta}\sin y)$ (also after $\partial_\alpha$), so for $a$ and $|\alpha|$ sufficiently small, $U_\alpha \asymp \sin y > 0$ on $E_+ = [a, \pi - a]$ and $U_\alpha'(0) \ge c > 0$.
+
+On $\mathbb{T}$, let $G_k^{(\beta)} := (k^2 - \partial_y^2)^{-1+\beta/2}$ ($k \in \mathbb{Z}_{\ge 1}$). The operator $\mathcal{B} = |U_\alpha| - \varphi_\alpha G_k^{(\beta)} \varphi_\alpha$ on $E$ is congruent via $|U_\alpha|^{1/2}$ to $\mathrm{Id} - S_\alpha G_k^{(\beta)} S_\alpha$, where $S_\alpha := \sqrt{p_\alpha / U_\alpha}$ on $E$ and $0$ off $E$. At $a = 0, \alpha = 0$ we have $S_0 \equiv 1$, so for $k = 1$, $\mathrm{Id} - G_1^{(\beta)}$ has the simple kernel of constants and is $\ge (1 - 2^{-1+\beta/2})\,\mathrm{Id}$ on $1^\perp$, while for all $k \ge 2$, $\mathrm{Id} - G_k^{(\beta)} \ge (1 - 2^{\beta-2})\,\mathrm{Id} > 0$. Differentiating $S_{\alpha,0}^2 = p_{\alpha,0}/U_{\alpha,0}$ at $\alpha = 0$ using \eqref{eq:U-torus-uncut} gives
+\begin{equation}
+\label{eq:torus-deriv}
+\left.\frac{\partial}{\partial\alpha} S_{\alpha,0}^2\right|_{\alpha=0} = \frac{\frac{1}{2}(\sin 3y - \sin y) - \frac{1}{2}(3^{\beta-2}\sin 3y - \sin y)}{\sin y} = \frac{1 - 3^{\beta-2}}{2}(1 + 2\cos 2y).
+\end{equation}
+Pairing with the normalized constant eigenfunction yields the strictly negative crossing derivative
+\[
+\left.\frac{d}{d\alpha} \lambda_{\min}\big(\mathrm{Id} - S_{\alpha,0} G_1^{(\beta)} S_{\alpha,0}\big)\right|_{\alpha=0} = -\frac{1 - 3^{\beta-2}}{2} < 0 \qquad (\forall\,\beta \in (0,1)).
+\]
+For small $a > 0$, $S_\alpha$ and $\partial_\alpha S_\alpha$ are uniformly bounded and converge pointwise a.e.\ to their uncut counterparts; since $G_1^{(\beta)}$ is compact on $L^2(\mathbb{T})$, $S_\alpha G_1^{(\beta)} S_\alpha$ and its $\alpha$-derivative converge in operator norm as $a \to 0$. Hence for fixed sufficiently small $a > 0$, there is a simple zero $\alpha_c = o(1)$ (as $a \to 0^+$) with strictly negative $\alpha$-derivative and uniform positive gap on the orthogonal complement and on all modes $k \ge 2$, and $K$ is uniformly positive. Choosing
+\begin{equation}
+\label{eq:torus-alpha}
+\alpha = \alpha_c + c_{**}\mu^2 + O(\mu^4), \qquad c_{**} > 0,
+\end{equation}
+fixes the growth rate of $k = 1$ at $h = \mu$ (with $\lambda_f = 1$), and all modes $|k| \ge 2$ remain strictly stable with uniformly bounded evolution. We now fix $\gamma > 0$ sufficiently small that both profiles ($b$ on $\mathbb{R}$ and $b_\alpha$ on $\mathbb{T}$) are constant on $|y| \le 10\gamma$.
+
+\section{A Slowly Growing Perturbation}
+\label{sec:approx_wave}
+
+In this section we take $B = 0$, $\lambda = \lambda_f$ (with $\lambda_f = 1$ and $\alpha$ as in \eqref{eq:torus-alpha} on $\mathbb{T}^2$), $N = 1$, and denote by $\mathcal{F}_f$ the right-hand side of \eqref{eq:graph-evol} with the full velocity operator and $\Phi = 0$.
+
+\subsection{Positivity of the cross-gradient at the origin}
+\label{subsec:sign-pert}
+
+Let $q, P$ be the normalized eigenvectors \eqref{eq:qP-ident} for the mode $k = 1$ at $\lambda = \lambda_f, B = 0$, and define
+\begin{equation}
+\label{eq:Z1-def}
+v_+ := \mu(q + i j P), \qquad F := \frac{G_{\lambda_f}^{(\beta)}(\varphi v_+)}{U - i\mu}, \qquad Z_1(x,y) := -\operatorname{Re}\big(e^{ix} F(y)\big).
+\end{equation}
+Direct substitution into \eqref{eq:mode-eq} shows $j\varphi F = v_+$ (without dividing by $\varphi$ at $\partial E$), $F(-y) = -\overline{F(y)}$, $Z_1(-x,-y) = -Z_1(x,y)$, and $L_{\lambda_f,0} Z_1 = h Z_1$. Since $|U| \ge c > 0$ on $E$ and $\|v_+\|_2 \asymp 1$ (by \eqref{eq:qP-moderate}), bootstrapping via \eqref{eq:dy-kG} (which gains $2 - \beta > 1$ derivatives in $y$, using $p F = \varphi v_+$) shows that $F$ is uniformly bounded in every fixed $C^m(E)$.
+
+As $\mu \to 0^+$, $\mu q$ converges (up to sign) to a nonzero null vector $q_c$ of $D$ at $\lambda_c$, while $\mu P \to 0$. By \eqref{eq:G-heat} (and the identical periodized heat-kernel formula on $\mathbb{T}$), the kernel of $G_{\lambda_c}^{(\beta)}$ is strictly positive everywhere. Hence replacing $q_c$ by $|q_c|$ strictly lowers $\langle q_c, D q_c\rangle = 0$ if $q_c$ changes sign; choosing the sign so $q_c > 0$ on $\operatorname{int}(E)$, the integral equation $|U| q_c = \varphi G_{\lambda_c}^{(\beta)}(\varphi q_c)$ yields strict positivity on $\operatorname{int}(E)$. By continuity and evenness of $\varphi q_c$,
+\begin{equation}
+\label{eq:pos-origin}
+G_{\lambda_f}^{(\beta)}(p F)(0) = G_{\lambda_f}^{(\beta)}(\varphi v_+)(0) \ge c_\beta > 0
+\end{equation}
+(the value is real because the imaginary part $j\varphi P$ is odd). Since $\theta_{r Z_1} = b - r\operatorname{Re}(e^{ix} p F) + O(r^2)$ and the vertical velocity is the $X$-derivative of the potential, evaluating the $2\times 2$ velocity gradient matrix $A = \binom{a_{11}\ a_{12}}{a_{21}\ -a_{11}}$ at the origin in $(X,Y)$ variables gives
+\begin{equation}
+\label{eq:A21-sign}
+a_{21} = r \lambda_f^2 G_{\lambda_f}^{(\beta)}(p F)(0) + O(r^2), \qquad a_{12} = U'(0) + O(r), \qquad a_{11} = O(r),
+\end{equation}
+all justified by integrating away from $0$ since $\theta_{r Z_1}$ is constant on $|Y| \le 5\gamma$ (equal to $1$ on the strip and to $b_\alpha(0)$ on $\mathbb{T}^2$).
+
+\subsection{High-order approximate solution}
+\label{subsec:approx-sol}
+
+Recall from \eqref{eq:beta_exps} and \eqref{eq:wave_scales} that
+\begin{equation}
+\label{eq:a-beta}
+a_\beta = \left\lceil \frac{10(1+\beta)}{\beta} \right\rceil \ge 21, \qquad \mu = L^{-a_\beta}, \qquad r_0 = L^2 \mu^2 = L^{2 - 2 a_\beta}, \qquad r(s) = r_0 e^{hs}.
+\end{equation}
+Observe that $\sqrt{r_0}/\mu = L$ and $r_0 / \mu = L^{2 - a_\beta} \le L^{-18}$.
+
+\begin{lemma}[Formal power-series approximate wave]
+\label{lem:approx-solution}
+For any fixed positive integers $m, A$, if $L$ is sufficiently large there exists a trigonometric polynomial in $x$,
+\[
+Z^a(s,x,y) = \sum_{j=1}^n r(s)^j Z_j(x,y) \qquad (s \le 0),
+\]
+real-valued and odd under $(x,y) \mapsto (-x,-y)$, with $Z_1$ as in \eqref{eq:Z1-def} and $n$ independent of $L$, such that
+\begin{align}
+\|Z^a - r Z_1\|_{C^m} &\le C_{m,A}(r^2 + r^3/\mu^2), \label{eq:Za-close}\\
+\|\partial_s Z^a - \mathcal{F}_f(Z^a)\|_{H^m} &\le L^{-A} r(s). \label{eq:Za-err}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Matching coefficients of $r(s)^j$ ($j \ge 2$) in $\partial_s Z^a = \mathcal{F}_f(Z^a)$ yields the recursive linear equations
+\begin{equation}
+\label{eq:Zj-rec}
+(j h - L_{\lambda_f,0}) Z_j = \sum_{\substack{i_1+\dots+i_d = j \\ d \ge 2,\ i_\ell \ge 1}} \mathcal{F}_{f,d}(Z_{i_1}, \dots, Z_{i_d}),
+\end{equation}
+where $\mathcal{F}_{f,d}$ is the polarized degree-$d$ homogeneous part of $\mathcal{F}_f$. By translation invariance, the right-hand side contains only harmonics $|k| \le j$ with $k \equiv j \pmod 2$, and its zero mode vanishes because $\mathcal{F}_f(Z)$ is a total horizontal derivative of a periodic potential; we set the mean of $Z_j$ to zero.
+
+For fixed $j \ge 2$, let $g_k$ denote the $k$-th horizontal Fourier mode of the right-hand side of \eqref{eq:Zj-rec}. Inverting $j h - L_{\lambda_f,0}$ on mode $k > 0$ ($\kappa = k\lambda_f$) in weighted variables reduces to inverting $H + (jh/\kappa)^2\,\mathrm{Id}$. For $k \ge 2$, $D, K$ are uniformly positive so the inverse is bounded uniformly in $\mu$; for $k = 1$, the single small eigenvalue of $H + (j\mu)^2\,\mathrm{Id}$ is $(j^2 - 1)\mu^2$, so inversion costs at most $C_j \mu^{-2}$ in $L^2$. Passing back to the graph for $k > 0$ via $Z_{j,k} = (G_\kappa^{(\beta)}(\varphi v_k) + g_k/(i\kappa))/(U - i j h/\kappa)$ (which satisfies $j\varphi Z_{j,k} = v_k$), obtaining negative modes $k < 0$ by complex conjugation $Z_{j,-k} = \overline{Z_{j,k}}$, and bootstrapping vertical derivatives using \eqref{eq:dy-kG} preserves the same $\mu$-power in every fixed $C^i(E)$ norm while respecting reality and oddness.
+
+We prove by induction on $j$ that $\|Z_j\|_{C^i} \le C_{i,j} \mu^{-2\lfloor (j-1)/2 \rfloor}$ for every fixed $i \ge 0$. The base $j = 1$ holds above. For $j \ge 2$, Lemma~\ref{lem:kernel_est} bounds each multilinear term on the right of \eqref{eq:Zj-rec} using $\sum_{\ell=1}^d \lfloor (i_\ell-1)/2\rfloor \le \lfloor (j-d)/2\rfloor$. If $j$ is even, no $k = \pm 1$ harmonic occurs, so no $\mu^{-2}$ loss arises and $\lfloor(j-d)/2\rfloor \le \lfloor(j-1)/2\rfloor$. If $j$ is odd, $\lfloor(j-d)/2\rfloor \le (j-3)/2$, leaving room for the $\mu^{-2}$ inversion on $k = \pm 1$. This closes the induction and proves \eqref{eq:Za-close} (since $r_0/\mu \le L^{-18}$). Finally, using the weaker bound $C_{i,j}\mu^{1-j}$ and the multilinear remainder estimate of Lemma~\ref{lem:kernel_est}, all unmatched terms of degree $\ge n+1$ sum to $O_{m,n}(r (r/\mu)^n) = O_{m,n}(L^{(2-a_\beta)n} r)$; choosing $n$ with $(a_\beta - 2)n > A$ gives \eqref{eq:Za-err}.
+\end{proof}
+
+\section{Passing Through the Endpoint of Instability}
+\label{sec:crossing}
+
+We now work on the interval $I = [s_0, s_e]$, where $\lambda(s)$ decreases from $Q^{3000/\beta}$ to $\lambda(s_e) = \lambda_f + O(L^C/Q)$ and $B(s)$ decreases to $O(L^C/Q)$. Recall from Section~\ref{sec:rescaling} that on $I$,
+\begin{equation}
+\label{eq:I-params}
+-\frac{\lambda_s}{\lambda} = \eta \asymp \frac{\lambda^{\beta/2}}{Q l^{a_\beta - 1}}, \qquad -B_s \asymp \eta B, \qquad \int_I \eta\,ds = \log\frac{\lambda(s_0)}{\lambda(s_e)} \le \frac{3001}{\beta}\log Q,
+\end{equation}
+and hence
+\begin{equation}
+\label{eq:I-length}
+|I| = |s_0| - S \le |s_0| = \int_{\lambda_f}^{Q^{3000/\beta}} \frac{d\lambda}{\lambda \eta(\lambda)} \asymp Q l^{a_\beta - 1} \int_{\lambda_f}^{Q^{3000/\beta}} \lambda^{-1-\beta/2}\,d\lambda \asymp Q l^{a_\beta - 1} \le Q^2,
+\end{equation}
+because $\beta > 0$ makes $\lambda^{-1-\beta/2}$ integrable at infinity.
+
+Fix a small constant $\alpha_0 \in (0, c_1/4)$ (independent of $L$, where $c_1$ is the exterior-field decay rate in Section~\ref{sec:single_strip_props}) and define the nondecreasing time weight
+\begin{equation}
+\label{eq:weight-I}
+\omega(s) := \exp\big(-\min(\alpha_0 L,\, h(s_e - s))\big), \qquad s_b := s_e - \alpha_0 L / h.
+\end{equation}
+The terminal subinterval $[s_b, s_e]$ has length $\alpha_0 L / h \asymp L^{a_\beta + 1}$, so on $[s_b, s_e]$ the parameters $(\lambda, B)$ stay within $L^C/Q$ of $(\lambda_f, 0)$.
+
+Let $\sigma_f(k) := \sigma(|k|\lambda_f, 0)$ for $k \neq 0$ and $\sigma_f(0) := 0$. For any fixed symmetric set $A_+ \subset \{k \in N^{-1}\mathbb{Z} : \sigma_f(k) \ge h\}$, let $\mathcal{P}$ denote the spectral projection $P_+$ at the frozen parameters $(\lambda_f, 0)$ on modes $k \in A_+$ and zero on all other modes, acting on weighted functions $v = j\varphi Z$. Define the corresponding graph lift $\mathcal{Z}$ mode by mode for $k > 0$ in $A_+$ by
+\begin{equation}
+\label{eq:lift-def}
+(\mathcal{Z} a)_k := \frac{G_{\lambda_f k}^{(\beta)}(\varphi a_k)}{U - i\sigma_f(k)/(\lambda_f k)},
+\end{equation}
+and by conjugation for $k < 0$, so that $j\varphi \mathcal{Z} a = a$. On $A_+$, Corollary~\ref{cor:semigroup} and \eqref{eq:lambda-f} give $|k| \ge c_\beta \mu^{\frac{1}{1+\beta}} = c_\beta L^{-\frac{a_\beta}{1+\beta}}$ and $1 - |k| \ge -C\mu^2$; hence Corollary~\ref{cor:semigroup}, \eqref{eq:kG-strip}, and the vertical bootstrap via \eqref{eq:dy-kG} (using the eigenvector relation on $\operatorname{Ran}\mathcal{P}$) yield
+\begin{equation}
+\label{eq:PZ-bounds}
+\|\mathcal{P}\|_{L^2 \to L^2} + \|\mathcal{Z}\|_{\operatorname{Ran}\mathcal{P} \subset L^2 \to H^m} \le L^{C_m}.
+\end{equation}
+
+\begin{proposition}[Linear solver across the neutral crossing on $I$]
+\label{prop:crossing}
+For any admissible history $(\lambda, B)$ with $B \ge 0$, any fixed integer $m \ge 0$, any $a \in \operatorname{Ran}\mathcal{P}$, and any strongly measurable source $F \in L^\infty_\omega(I; H^m)$ (so $\|F\|_{\omega, H^m; I} < \infty$; equivalently $F \in L^\infty(I; H^m)$ at fixed $L$) restricted to horizontal frequencies $|k| \le 3/2$, there exists a linear choice of solution $Z \in L^\infty(I, H^m) \cap C(I, H^{\max(m-1,0)})$ (restricted to $|k| \le 3/2$) to
+\begin{equation}
+\label{eq:I-lin}
+Z_s = L_{\lambda,B} Z + F, \qquad \mathcal{P}\big(j\varphi Z(s_e)\big) = a
+\end{equation}
+such that
+\begin{align}
+\|Z\|_{\omega, H^m; I} &\le Q^{C_m}\big(\|F\|_{\omega, H^m; I} + \|a\|_{L^2}\big), \label{eq:I-bound}\\
+\|Z(s_e) - \mathcal{Z} a\|_{H^m} &\le Q^{C_m}\|F\|_{\omega, H^m; I} + \frac{L^{C_m}}{Q}\|a\|_{L^2}, \label{eq:I-trace}
+\end{align}
+with the same solution operator satisfying \eqref{eq:I-bound}--\eqref{eq:I-trace} at every lower order $0 \le i \le m$ whenever $F \in L^\infty_\omega(I; H^i)$.
+The constants are independent of $N$ and $A_+$. On any compact set of admissible histories $(\lambda, B)$ at fixed $L, N$, the solution operator may be chosen to depend continuously on the history and data, simultaneously at any finite list of Sobolev orders.
+\end{proposition}
+
+We prove Proposition~\ref{prop:crossing} in seven steps, first building an unweighted mode-by-mode solver up to an arbitrary endpoint $s' \le s_e$, then incorporating the weight $\omega$ and the sharp trace bound \eqref{eq:I-trace}.
+
+\subsection{The stable regime and form monotonicity}
+\label{subsec:stable-I}
+
+Fix $0 < k \le 3/2$ and set $\kappa(s) := k\lambda(s)$, so $-\kappa_s/\kappa = \eta \asymp (\kappa/k)^{\beta/2} / (Q l^{a_\beta - 1})$. Mode $k = 0$ is immediate by direct time integration since $L_{\lambda,B} = 0$ on $k = 0$. If $k < Q^{-2000/\beta}$, then by \eqref{eq:kG-strip} and \eqref{eq:I-params} the potential integral over $I$ satisfies
+\[
+\int_I \|\kappa G_\kappa^{(\beta)} p\|_{L^2(E)\to L^2(E)}\,ds \le C_\beta k^\beta \int_{\lambda_f}^{Q^{3000/\beta}} \frac{\lambda^{\beta-1}}{\eta(\lambda)}\,d\lambda \asymp_\beta k^\beta Q l^{a_\beta - 1} Q^{1500} \le C_\beta Q^{-499} l^{a_\beta - 1} \ll 1.
+\]
+Since multiplication by $-i\kappa U_B$ is skew-adjoint, forward integration of \eqref{eq:mode-eq} from zero initial data at $s_0$ gives an $O(1)$ bound in $L^2(E)$ (and polynomial in $Q$ in $H^m(E)$ via \eqref{eq:dy-kG} and $|U_B| \le C Q^{1500}$). Henceforth assume $k \ge Q^{-2000/\beta}$, so $\kappa, \kappa^{-1}, b, \ell_\kappa$ are bounded by fixed powers of $Q$ (depending only on $\beta$).
+
+Differentiating $D = |U_B| - \varphi G_\kappa^{(\beta)} \varphi$ and $K = (j \mathcal{B} j)|_{\mathrm{even}}$ in $s$ gives two nonnegative self-adjoint operators
+\[
+B_e := -D_s = (-B_s)|y| + \varphi(\partial_s G_\kappa^{(\beta)})\varphi \ge 0, \qquad B_o := -K_s = (-B_s)|y| + j\varphi(\partial_s G_\kappa^{(\beta)})\varphi j \ge 0,
+\]
+because $B_s \le 0$ and $\partial_s G_\kappa^{(\beta)} = -\eta \kappa\partial_\kappa G_\kappa^{(\beta)}$ has strictly positive Fourier multiplier $\eta(2-\beta)\kappa^2(\kappa^2+\xi^2)^{-2+\beta/2} > 0$. By \eqref{eq:G-expansion}--\eqref{eq:R-bound},
+\begin{equation}
+\label{eq:BeBo-bounds}
+0 \le B_e \le C_\beta \eta \big(b\,\mathrm{Id} + b m_* \Pi\big), \qquad 0 \le B_o \le C_\beta \eta K.
+\end{equation}
+Indeed, for $B_e$, $-\eta\kappa\partial_\kappa(C_{0,\beta}\kappa^{\beta-1}) = \eta(1-\beta)C_{0,\beta}\kappa^{\beta-1}$ contributes the rank-one term $O(\eta b m_*\Pi)$, while $-\eta\kappa\partial_\kappa R_\beta(\kappa,v)$ is $O(\eta \kappa^{1+\beta}) = O(\eta)$ for $\kappa \le 1$, and $\|\kappa\partial_\kappa G_\kappa^{(\beta)}\|_{2\to 2} \le (2-\beta)\kappa^{\beta-2} \le C$ for $\kappa > 1$. For $B_o$, the constant term cancels by oddness of $j\varphi$; on $u$, Plancherel and \eqref{eq:uKu-exact} give $\langle u, j\varphi(\partial_s G_\kappa^{(\beta)})\varphi j u\rangle \asymp \eta \kappa^{1+\beta} \lesssim \eta b\vartheta$ for $0 < \kappa \le 1$ (and bounded by $C_\beta \eta \kappa^{\beta-2} \le C_\beta \eta b\vartheta$ for $\kappa > 1$), and on $u^\perp$ it is $O(\eta) \le C\eta b$, so $B_o \le C_\beta \eta K$ follows from \eqref{eq:K-struct}.
+
+At $s = s_0$, since $k \ge Q^{-2000/\beta}$ and $\lambda(s_0) = Q^{3000/\beta}$, we have $\kappa(s_0) = k\lambda(s_0) \ge Q^{1000/\beta} \gg 1$, so $\|G_{\kappa(s_0)}^{(\beta)}\|_{2\to 2} = \kappa(s_0)^{\beta-2} \ll 1$ and $m_*(\kappa(s_0)) = 0$; hence $\Delta(s_0) \ge c > 0$. Let $\delta_0 > 0$ be small enough that $D/b$ has a simple isolated eigenvalue whenever $\Delta \le \delta_0$. Throughout the region $|\Delta| \le \delta_0$, \eqref{eq:D-struct} forces $m_* \le C$ (and in fact $b \asymp \ell_\kappa$ whenever $\kappa \le 1$, while large $\kappa$ is ruled out by $\|G_\kappa^{(\beta)}\|_{2\to 2} = \kappa^{\beta-2} \to 0$, and $B \gg 1$ with $\kappa \gtrsim 1$ is ruled out by $D/b \ge c\,\mathrm{Id} - O(b^{-1})$). Hence on $|\Delta| \le \delta_0$,
+\begin{equation}
+\label{eq:crossing-region}
+-\Delta_s \asymp \eta, \qquad b \asymp \ell_\kappa, \qquad K/b \asymp \mathrm{Id}, \qquad \kappa \le C, \qquad 0 \le B_e \le C_\beta \eta b\,\mathrm{Id}.
+\end{equation}
+To verify $-\Delta_s \asymp \eta$, differentiate $\Delta = \langle v_0, (D/b) v_0\rangle$ for the unit eigenvector $v_0$:
+\[
+-\Delta_s = \frac{-B_s}{b}\big(\langle v_0, |y| v_0\rangle - \Delta\big) + \frac{1}{b}\langle \varphi v_0, (\partial_s G_\kappa^{(\beta)})\varphi v_0\rangle.
+\]
+When $B \ge 1$, the first term is $\asymp \eta$ (for $\delta_0$ small) and the second is nonnegative; when $0 \le B \le 1$, $\kappa$ lies in a compact subset of $(0,\infty)$, so the second term is $\asymp \eta$. The upper bound follows from $B_e \le C\eta b\,\mathrm{Id}$ (valid throughout $\Delta \ge -\delta_0$ since $m_* \le C$ there). Thus $|\Delta| \le \delta_0$ is crossed at most once.
+
+On the stable region $\Delta > 0$, the positive energy $E(e,f) := \langle e, De\rangle + \langle f, Kf\rangle$ satisfies $|E_s| \le C\eta(1 + \Delta^{-1}) E$ for homogeneous solutions by \eqref{eq:BeBo-bounds} (with $m_* \le C$). By \eqref{eq:crossing-region} and \eqref{eq:I-params}, $\int \eta(1+\Delta^{-1})\,ds \le C\log Q$ down to any fixed inverse power of $Q$, and $E$ is equivalent to $L^2$ up to powers of $Q$. Hence forward or backward evolution on $\Delta \ge Q^{-C}$ costs at most a power of $Q$.
+
+\subsection{Crossing the turning point $|\Delta| \le \delta_0$}
+\label{subsec:turning-pt}
+
+If $\Delta$ reaches $\delta_0$ before $s'$, let $s_*$ denote the unique zero $\Delta(s_*) = 0$ (or $s_* := s'$ if $\Delta > 0$ on $[s_0, s']$), write $\kappa_* := \kappa(s_*)$ and $b(s_*) := 1 + B(s_*)$, and set
+\begin{equation}
+\label{eq:Tc-def}
+T_c := Q l^{a_\beta - 1} k^{\beta/2} \kappa_*^{1 - \beta/2} b(s_*).
+\end{equation}
+By \eqref{eq:crossing-region} and $\eta \asymp (\kappa/k)^{\beta/2}/(Q l^{a_\beta - 1})$, we have $T_c \asymp \kappa b / \eta$ throughout $|\Delta| \le \delta_0$, and $\int_{|\Delta|\le\delta_0} \eta\,ds \le C$. If $T_c \le C_{\mathrm{cut}}$ (for a fixed sufficiently large constant $C_{\mathrm{cut}}$), we integrate \eqref{eq:mode-eq} directly forward from $\Delta = \delta_0$ to $s'$: multiplication by $-i\kappa U_B$ is skew, and by \eqref{eq:kG-strip} and $b(s_*) \ge c \kappa_*^{\beta - 1}$, the potential integral is bounded by
+\begin{equation}
+\label{eq:small-Tc-int}
+C_\beta \int_{\kappa \le C\kappa_*} \kappa^\beta\,ds \le C_\beta \int_0^{C\kappa_*} \frac{\kappa^{\beta-1}}{\eta(\kappa)}\,d\kappa \asymp Q l^{a_\beta - 1} k^{\beta/2} \int_0^{C\kappa_*} \kappa^{\beta/2 - 1}\,d\kappa \asymp Q l^{a_\beta - 1} k^{\beta/2} \kappa_*^{\beta/2} \le C'_\beta T_c.
+\end{equation}
+
+Otherwise ($T_c > C_{\mathrm{cut}}$), set $\varepsilon := C_0 T_c^{-2/3}$ with a large fixed $C_0$ (choosing $C_{\mathrm{cut}}$ so $\varepsilon < \delta_0/4$). Use the stable bound down to $\Delta = \varepsilon$. On $|\Delta| \le \varepsilon$, define $K_0 := K/b$, $D_0 := D/b$, $H_0 := K_0^{1/2} D_0 K_0^{1/2}$, $a_0 := K_0^{-1/2} e$, $c_0 := K_0^{1/2} f$. Then
+\[
+(a_0)_s = -i\kappa b c_0 + O(\eta)(\|a_0\|+\|c_0\|), \qquad (c_0)_s = -i\kappa b H_0 a_0 + O(\eta)(\|a_0\|+\|c_0\|),
+\]
+using $K_0 \asymp \mathrm{Id}$ and $\|(K_0)_s\| + \|(D_0)_s\| \le C\eta$. The simple lowest eigenvalue $\delta$ of $H_0$ satisfies $|\delta| \le C\varepsilon$ with eigenprojection $\Pi_0$ obeying $\|(\Pi_0)_s\| + |\delta_s| \le C\eta$, and $H_0$ is uniformly positive on $(\operatorname{Ran}\Pi_0)^\perp$. Differentiating the positive modified energy $\|c_0\|^2 + \langle a_0, (H_0 + (\varepsilon - \delta)\Pi_0) a_0\rangle$ yields a logarithmic growth rate bounded by $C(\kappa b \sqrt{\varepsilon} + \eta/\varepsilon)$, whose integral over $|\Delta| \le \varepsilon$ is bounded by $C(T_c \varepsilon^{3/2} + 1) = O(1)$ (using $\int_{|\Delta|\le\varepsilon}\eta\,ds \le C\varepsilon$). Converting back to $(e,f)$ costs only a power of $Q$. If $\Delta$ never reaches $-\varepsilon$, we stop with the forward solution; otherwise let $s_-$ be the unique time with $\Delta(s_-) = -\varepsilon$.
+
+\subsection{Moving coordinates in the unstable regime}
+\label{subsec:moving-coords}
+
+On $[s_-, s']$, fix the sign of $(q,P)$ by $\langle u, q\rangle > 0$ (which makes $q, P$ locally absolutely continuous since $\langle q, Dq\rangle = -1$ and $D|_{u^\perp} > 0$). Write
+\[
+b_e := \langle q, B_e q\rangle \ge 0, \qquad b_o := \langle P, B_o P\rangle \ge 0.
+\]
+Differentiating the normalizations \eqref{eq:qP-ident} gives
+\begin{equation}
+\label{eq:qP-derivs}
+q_s = -\frac{b_e}{2} q + \tilde{q}, \qquad P_s = \frac{b_o}{2} P + \tilde{P}, \qquad \tilde{q} \perp P, \qquad \tilde{P} \perp q, \qquad (\log z)_s = \frac{b_e - b_o}{2}.
+\end{equation}
+We verify the exact bounds
+\begin{equation}
+\label{eq:bebo-bounds}
+0 \le b_o \le C_\beta \eta, \qquad 0 \le b_e \le C_\beta \eta(1 + |\Delta|^{-1}), \qquad \int_{s_-}^{s'} (\eta + b_e + b_o)\,ds \le C_\beta \log Q.
+\end{equation}
+The bound on $b_o$ is immediate from $B_o \le C_\beta \eta K$ and $\langle P, KP\rangle = 1$. For $b_e$: when $m_*$ is bounded, $B_e \le C_\beta\eta b\,\mathrm{Id}$ and $\|q\|_2^2 \asymp (b|\Delta|)^{-1}$ give $b_e \le C_\beta \eta |\Delta|^{-1}$; when $m_*$ is large, \eqref{eq:BeBo-bounds} and $\|q\|_2^2 \asymp (b m_*)^{-1}$ (from \eqref{eq:qP-large}) give an exact cancellation:
+\[
+b_e = \langle q, B_e q\rangle \le C_\beta \eta b (1 + m_*)\|q\|_2^2 \le C_\beta \eta b m_* \cdot (b m_*)^{-1} = C_\beta \eta.
+\]
+The integral bound in \eqref{eq:bebo-bounds} then follows by integrating $(\log z)_s = (b_e - b_o)/2$ (since $z, z^{-1}$ are bounded by powers of $Q$ by Lemma~\ref{lem:spec_smallk}).
+
+Moreover, differentiating $Dq = -zP$ and $KP = zq$ and substituting \eqref{eq:qP-derivs} gives the two symplectic identities
+\begin{equation}
+\label{eq:symp-ident}
+D\tilde{q} + z\tilde{P} = B_e q - b_e z P, \qquad K\tilde{P} - z\tilde{q} = B_o P - b_o z q.
+\end{equation}
+Pairing with $\tilde{q}$ and $\tilde{P}$ (using $\tilde{q} \perp P$, $\tilde{P} \perp q$) and adding cancels the $\pm z\langle \tilde{q}, \tilde{P}\rangle$ cross terms, yielding
+\[
+\langle \tilde{q}, D\tilde{q}\rangle + \langle \tilde{P}, K\tilde{P}\rangle = \langle \tilde{q}, B_e q\rangle + \langle \tilde{P}, B_o P\rangle.
+\]
+Applying Cauchy--Schwarz to the nonnegative forms $B_e, B_o$, we bound $\langle \tilde{P}, B_o \tilde{P}\rangle \le C_\beta\eta \langle \tilde{P}, K\tilde{P}\rangle$ directly. For $\langle \tilde{q}, B_e \tilde{q}\rangle$ (and identically for $\langle e_c, B_e e_c\rangle$ whenever $e_c \perp P$), when $m_*$ is bounded $B_e \le C_\beta\eta b\,\mathrm{Id}$ gives $\le C_\beta\eta\langle\tilde{q}, D\tilde{q}\rangle$ by \eqref{eq:comp-forms}; when $m_*$ is large, $\tilde{q} \perp P$ and $\|(\mathrm{Id}-\Pi)P\|_2 \le C m_*^{-1}\|P\|_2$ from \eqref{eq:qP-large} imply $|\langle u, \tilde{q}\rangle| \le C m_*^{-1}\|\tilde{q}\|_2$, giving a second exact cancellation:
+\[
+\langle \tilde{q}, B_e \tilde{q}\rangle \le C_\beta \eta b \big(\|\tilde{q}\|_2^2 + m_* |\langle u, \tilde{q}\rangle|^2\big) \le C_\beta \eta b (1 + m_*^{-1})\|\tilde{q}\|_2^2 \le C_\beta \eta \langle \tilde{q}, D\tilde{q}\rangle.
+\]
+Absorbing the square root of the left-hand side gives
+\begin{equation}
+\label{eq:qtilde-bound}
+\langle \tilde{q}, D\tilde{q}\rangle + \langle \tilde{P}, K\tilde{P}\rangle \le C_\beta \eta (b_e + b_o).
+\end{equation}
+In the coordinates \eqref{eq:x1x2-coords} with complementary energy $E_c := \langle e_c, D e_c\rangle + \langle f_c, K f_c\rangle$, differentiating \eqref{eq:ef-sys} produces the scalar-to-complement couplings $z\langle \tilde{P}, e_c\rangle$ and $z\langle \tilde{q}, f_c\rangle$ (together with $-\langle D e_c, \tilde{q}\rangle$ and $-\langle K f_c, \tilde{P}\rangle$ in $(E_c)_s$). Pairing \eqref{eq:symp-ident} with $e_c \perp P$ and $f_c \perp q$ eliminates $z$ completely:
+\[
+z\langle \tilde{P}, e_c\rangle = \langle B_e q - D\tilde{q}, e_c\rangle, \qquad z\langle \tilde{q}, f_c\rangle = \langle K\tilde{P} - B_o P, f_c\rangle,
+\]
+both bounded by $C_\beta\sqrt{\eta(b_e+b_o)}\,E_c^{1/2}$ via \eqref{eq:qtilde-bound} and $\langle e_c, B_e e_c\rangle + \langle f_c, B_o f_c\rangle \le C_\beta\eta E_c$. Hence all coordinate-change and form-derivative terms after removing the frozen evolution have logarithmic rate bounded by
+\begin{equation}
+\label{eq:E-rate}
+\mathcal{E} := C_\beta (\eta + b_e + b_o).
+\end{equation}
+
+\subsection{Triangular decoupling and unweighted mode bound}
+\label{subsec:triangular}
+
+We choose $s_+ \in [s_-, s']$ so that
+\begin{equation}
+\label{eq:splus-prop}
+\sigma \ge 100\,\mathcal{E} \quad \text{on } [s_-, s_+], \qquad \int_{s_+}^{s'} \sigma\,ds \le C_\beta.
+\end{equation}
+On $\varepsilon \le -\Delta \le \delta_0$, $\sigma/\eta \asymp T_c\sqrt{|\Delta|} \ge C_0^{3/2}$ by \eqref{eq:qP-moderate} and $\varepsilon = C_0 T_c^{-2/3}$, while $\mathcal{E}/\eta \le C|\Delta|^{-1}$, so $\sigma/\mathcal{E} \ge c T_c |\Delta|^{3/2} \ge c C_0^{3/2} \ge 100$ for $C_0$ large. On $-\Delta \ge \delta_0$, Lemma~\ref{lem:spec_smallk} gives $z \asymp \sqrt{b \kappa^{\beta-1}\vartheta}$ (since $b m_* \asymp \kappa^{\beta-1}$ for $\kappa \le 1$, and $b \asymp 1, \vartheta \asymp 1, m_* \le C$ for $\kappa \asymp 1$) and $\mathcal{E} \asymp \eta$, whence
+\begin{equation}
+\label{eq:T-ratio}
+\frac{\sigma}{\eta} = \frac{\kappa z}{\eta} \asymp T(\kappa) := Q l^{a_\beta - 1} k^{\beta/2} \kappa^{1/2} \sqrt{b\vartheta}.
+\end{equation}
+Since $\kappa, b, \vartheta$ are all nondecreasing functions of $\kappa$ (hence nonincreasing in $s$), $T$ is nonincreasing in $s$ and satisfies the pure square-root ratio
+\[
+\frac{T(s_2)}{T(s_1)} \le C_\beta \left(\frac{\kappa(s_2)}{\kappa(s_1)}\right)^{1/2} \qquad (s_2 \ge s_1).
+\]
+Let $s_+$ be the first time in $[s_-, s']$ (inside $-\Delta \ge \delta_0$) at which $T$ drops to a sufficiently large fixed threshold $T_0$ (choosing $C_{\mathrm{cut}}$ large enough relative to $T_0/\sqrt{\delta_0}$ so $T > T_0$ when $-\Delta = \delta_0$, and setting $s_+ = s'$ if $T$ stays above $T_0$). Integrating $\sigma\,ds = (\sigma/\eta)\eta\,ds$ in $-\log\kappa$ on $[s_+, s']$ gives $\int_{s_+}^{s'}\sigma\,ds \le C_\beta T_0 \int_0^1 r^{1/2}\,dr/r = 2 C_\beta T_0 = O_\beta(1)$, proving \eqref{eq:splus-prop}. By \eqref{eq:bebo-bounds}, forward evolution on $[s_+, s']$ costs at most $Q^C$.
+
+Write $(e,f) = u_+(q, iP) + u_-(q, -iP) + (e_c, f_c)$, and set $u := u_+$, $Y := (u_-, e_c, f_c)$ with $\|Y\|^2 := |u_-|^2 + E_c$. On $[s_-, s_+]$, the forced system has the form
+\[
+u' = (\sigma + \alpha_1) u + \beta_1 Y + F_+, \qquad Y' = \mathcal{L} Y + \zeta u + F_c,
+\]
+with $|\alpha_1| + \|\beta_1\| + \|\zeta\| \le \mathcal{E}$, $\frac{d}{ds}\|Y\| \le \mathcal{E}\|Y\| + \|\zeta u + F_c\|$, and source norms bounded by $Q^C \|F_k\|_{L^2(E)}$. Let $(u_{\mathrm{hom}}, Y_{\mathrm{hom}})$ solve the homogeneous system with $u_{\mathrm{hom}}(s_-) = 1, Y_{\mathrm{hom}}(s_-) = 0$; then $\Gamma := Y_{\mathrm{hom}}/u_{\mathrm{hom}}$ satisfies $\frac{d}{ds}\|\Gamma\| \le -\sigma\|\Gamma\| + \mathcal{E}(1+\|\Gamma\|)^2$, so \eqref{eq:splus-prop} keeps $\|\Gamma\| \le 1/10$ throughout $[s_-, s_+]$. Setting $\widetilde{Y} := Y - \Gamma u$ decouples the system into a forward equation for $\widetilde{Y}$ and a backward equation for $u$:
+\begin{equation}
+\label{eq:triangular}
+\widetilde{Y}' = (\mathcal{L} - \Gamma\beta_1)\widetilde{Y} + F_c - \Gamma F_+, \quad \widetilde{Y}(s_-) = 0; \qquad u' = (\sigma + \alpha_1 + \beta_1\Gamma) u + \beta_1 \widetilde{Y} + F_+, \quad u(s_+) = \mathrm{b}.
+\end{equation}
+The forward propagator for $\widetilde{Y}$ is bounded by $\exp(2\int \mathcal{E}) \le Q^C$, and the backward propagator for $u$ from $v$ to $s \le v$ is bounded by
+\begin{equation}
+\label{eq:back-kernel}
+Q^C \exp\!\left(-\int_s^v \sigma(w)\,dw\right).
+\end{equation}
+Continuing backwards from $s_-$ through the crossing and stable regime to $s_0$, and forwards from $s_+$ to $s'$, gives the unweighted bound
+\begin{equation}
+\label{eq:unweighted-v}
+\sup_{s_0 \le s \le s'} \|v_k(s)\|_{L^2(E)} \le Q^C \left(|\mathrm{b}| + \int_{s_0}^{s'} \|F_k(u)\|_{L^2(E)}\,du\right),
+\end{equation}
+with $\mathrm{b} = 0$ whenever no component is prescribed (and purely forward integration from zero at $s_0$ in the non-crossing or small-$T_c$ cases).
+
+\subsection{Graph recovery, time weight, and trace matching}
+\label{subsec:weight-trace}
+
+At $s_-$, lift the multiple of the growing vector to a graph via $G_{\kappa(s_-)}^{(\beta)}(\varphi v_k)/(U_{B(s_-)} - iz(s_-))$ (costing at most $Q^{C_m}$ in $H^m(E)$ via \eqref{eq:dy-kG}), and solve the unweighted graph equation \eqref{eq:mode-eq} forwards and backwards from $s_-$ (or purely forwards from zero in the direct cases). By \eqref{eq:kG-strip} and \eqref{eq:dy-kG}, $\|\kappa G_\kappa^{(\beta)}(p Z_k)\|_2 \le C_\beta \|\varphi v_k\|_2$ and $\|\partial_y^i \kappa G_\kappa^{(\beta)}(p Z_k)\|_2 \le \kappa^\beta \|\partial_y^{i-1}(p Z_k)\|_2$ ($i \ge 1$), while multiplying by $-i\kappa U_B$ is skew and differentiating $U_B$ costs at most $C_i b$ times lower derivatives; induction in $i$ yields \eqref{eq:unweighted-v} for $Z_k$ in $H^m(E)$ with $Q^{C_m}$.
+
+Now incorporate the weight $\omega$ and prescribed data at $s_e$.
+\begin{itemize}
+\item \emph{Case 1: $\sigma_f(k) \ge h$.} By Corollary~\ref{cor:semigroup}, $\kappa_f = k\lambda_f$, $-\Delta(\kappa_f, 0)$, $\vartheta_f$, and $z_f$ are bounded below by inverse powers of $L$, and on $[s_b, s_e]$ all spectral quantities have first parameter derivatives bounded by powers of $L$, yielding $|\sigma - \sigma_f(k)| + \mathcal{E} \le L^C / Q$ and $\sigma \ge h - L^C/Q$ on $[s_b, s_e]$. Taking $s' = s_e$, we have $T_c \ge Q/L^C$ and $T \ge Q/L^C$ on $[s_b, s_e]$, so $[s_b, s_e] \subset [s_-, s_+]$ and $s_+ = s_e$. All forward bounds remain valid upon dividing by the nondecreasing weight $\omega$; in \eqref{eq:back-kernel}, $\omega(v)/\omega(s) \le e^{h(v-s)}$ on $[s_b, s_e]$ is absorbed by $\exp(-\int_s^v \sigma) \le \exp(-(h - L^C/Q)(v-s))$ up to $\exp((s_e - s_b)L^C/Q) \le 2$, while on $[s_0, s_b]$ $\omega$ is constant. For $F = 0$, on the second half of $[s_b, s_e]$ the differential inequality for $\Gamma$ gives $\|\Gamma(s)\| \le L^C/Q$ (the initial transient decays by $e^{-c\alpha_0 L}$) and $|u' - \sigma u| \le (L^C/Q)|u|$. Comparing $Z_k$ with $u Z_+$, where $Z_+(s)$ is the instantaneous graph lift of $v_+(s) := q + ijP$, the difference $R_k := Z_k - u Z_+$ satisfies the exact equation
+\[
+(R_k)_s + i\kappa U_B R_k = i\kappa G_\kappa^{(\beta)}\big(\varphi(v_k - u v_+)\big) - (u_s - \sigma u) Z_+ - u (Z_+)_s,
+\]
+with $\varphi(v_k - u v_+) = p R_k$, $\|v_k - u v_+\|_2 + |u_s - \sigma u| \le (L^C/Q)|u|$, and $\|(Z_+)_s\|_{H^m} \le L^{C_m}/Q$ on the second half $[s_m, s_e]$ of $[s_b, s_e]$ (length $O(L^{a_\beta+1})$). Starting from $\|R_k(s_m)\|_{H^m} \le Q^{C_m} e^{-\alpha_0 L/2}|\mathrm{b}| \ll Q^{-10}|\mathrm{b}|$ (by the weighted bound already established) and inducting in vertical derivatives via \eqref{eq:kG-strip}--\eqref{eq:dy-kG}—specifically $\|\partial_y^i \kappa G_\kappa^{(\beta)}(p R_k)\|_2 \le \kappa^\beta \|p R_k\|_{H^{i-1}}$ for $i \ge 1$, requiring no division by $\varphi$—yields
+\[
+\|Z_k(s_e) - \mathrm{b}\, Z_+(s_e)\|_{H^m(E)} \le \frac{L^{C_m}}{Q}|\mathrm{b}|.
+\]
+Hence the map $\mathrm{b} \mapsto P_+(j\varphi Z_k(s_e))$ differs from multiplication by $q_f + ijP_f$ by at most $L^C/Q$, so it is invertible at cost $L^C$. For nonzero $F$, first solve with $\mathrm{b} = 0$, subtract its outgoing projection from $a_k$, and add the homogeneous inverse, proving \eqref{eq:I-bound}--\eqref{eq:I-trace} on $A_+$ (and taking $\mathrm{b} = 0$ on modes with $\sigma_f(k) \ge h$ outside $A_+$).
+
+\item \emph{Case 2: $\sigma_f(k) < h$.} Apply the unweighted construction with $\mathrm{b} = 0$ up to $s' = s_b$ (where $\omega$ is constant), then solve forwards on $[s_b, s_e]$. By Corollary~\ref{cor:semigroup}, the frozen evolution divided by $\omega$ has norm at most $L^C$ on $[0, s_e - s_b]$ (keeping both modes together via \eqref{eq:small-k-evol}--\eqref{eq:near-crit-evol}). The actual generator on $|k| \le 3/2$ differs from the frozen one by at most $L^C/Q$ in operator norm (by \eqref{eq:kG-strip} and the uniform logarithmic derivative bound $|\kappa\partial_\kappa(\kappa G_\kappa^{(\beta)})| \le C_\beta \kappa^\beta$), which Duhamel absorbs over length $O(L^{a_\beta+1})$. Recovering the graph forwards preserves the weighted bound.
+\end{itemize}
+Summing over $k$ in $\ell^2$ by Minkowski's integral inequality (replacing time integrals by $\sup_I$ at cost $|I| \le Q^2$) establishes \eqref{eq:I-bound}--\eqref{eq:I-trace}.
+
+Finally, to obtain continuous dependence on a compact set of histories at fixed $L, N$: at any fixed history $(\lambda_*, B_*)$, freeze the right inverse just constructed on the finitely many modes $|k| \le 3/2$. On a small neighborhood, the operator difference tends to $0$ uniformly in time on $H^m$, so a Neumann series yields a continuous local right inverse with doubled constants and trace error within $2 L^{C_m}/Q$ times $\|a\|_{L^2}$. Gluing finitely many local right inverses via a time-independent partition of unity and averaging over complex conjugation and $(x,y) \mapsto (-x,-y)$ preserves reality and symmetry. This completes the proof of Proposition~\ref{prop:crossing}.
+
+\section{Linear Estimates on the Full Interval $I$ and the Final Interval $J$}
+\label{sec:last-interval}
+
+Fix an integer $m \ge 8$. All linear estimates below hold simultaneously at orders $m$ and $m-1$ with the same choice of solution. Let $P_l$ and $P_H$ denote the horizontal Fourier projections onto $|k| \le 3/2$ and $|k| > 3/2$, respectively.
+
+\subsection{High frequencies and perturbations on $I$}
+\label{subsec:high-I}
+
+\begin{lemma}[Full-frequency linear solver on $I$]
+\label{lem:high_freq}
+Fix an integer $m \ge 8$. Consider on $I = [s_0, s_e]$ the perturbed equation
+\begin{equation}
+\label{eq:I-full}
+f_s = L_{\lambda,B} f - c \partial_x f + R f + F, \qquad \mathcal{P}\big(j\varphi f(s_e)\big) = a \in \operatorname{Ran}\mathcal{P},
+\end{equation}
+where $(\lambda, B)$ is admissible with $B \ge 0$, $c = c_{\mathrm{sm}} + c_r$ is real-valued, the coefficients are strongly measurable in $s$, and
+\[
+\operatorname{ess\,sup}_{s\in I}\Big(\|c_{\mathrm{sm}}\|_{C^{m+1}} + \|c_r\|_{H^m} + \|R\|_{H^i \to H^i}\Big) \le Q^{-P_m} \qquad (i = m-1, m)
+\]
+for a sufficiently large fixed $P_m$. Then for $L$ sufficiently large (depending on $m$ and $\beta$) and every strongly measurable source $F \in L^\infty_\omega(I; H^m)$ (so $\|F\|_{\omega, H^m; I} < \infty$; equivalently $F \in L^\infty(I; H^m)$ at fixed $L$), there is a linear choice of solution $f \in L^\infty(I, H^m) \cap C(I, H^{m-1})$ (with $P_H f(s_0) = 0$) satisfying \eqref{eq:I-bound} and \eqref{eq:I-trace} on all horizontal frequencies, with a possibly larger $C_m$ independent of $N$ and $A_+$; moreover, for every strongly measurable source $F \in L^\infty_\omega(I; H^{m-1})$, the same solution operator yields $f \in L^\infty(I, H^{m-1}) \cap C(I, H^{m-2})$ satisfying \eqref{eq:I-bound} and \eqref{eq:I-trace} at order $m - 1$.
+\end{lemma}
+
+\begin{proof}
+First solve the high-frequency problem $f_{H,s} = L_{\lambda,B} f_H - P_H(c\partial_x f_H) + F_H$ with $f_H(s_0) = 0$. For $Y := \partial_x^i \partial_y^j f_H$ and $v := j\varphi Y$, define
+\[
+N(Y)^2 := \sum_{|k| > 3/2} \langle v_k, \mathcal{B}_k v_k \rangle + Q^{-10}\|Y\|_{L^2}^2,
+\]
+where $\mathcal{B}_k$ is the form of Section~\ref{sec:spectral} at $(|k|\lambda, B)$. Since $\frac{3}{2}\lambda \ge \frac{3}{2}\lambda_f > \lambda_c$ with a fixed margin and $B \ge 0$, $\mathcal{B}_k \asymp b\,\mathrm{Id}$ uniformly on $|k| > 3/2$, and $\partial_s \mathcal{B}_k \le 0$. Under $L_{\lambda,B}$, the first sum is nonincreasing; in the second term, $-i\lambda k U_B$ is skew and $\|\kappa G_\kappa^{(\beta)}(p Y_k)\|_2 \le C_\beta \|\varphi v_k\|_2$ by \eqref{eq:kG-strip}, contributing a logarithmic rate at most $C Q^{-5}$ to $N(Y)^2$.
+
+For the transport $-P_H(c\partial_x f_H)$, integration by parts bounds the multiplication part of $\langle v_k, \mathcal{B}_k v_k\rangle$ by $C\|c_x\|_\infty N(Y)^2$. For the nonlocal part, write $\mathcal{G}_H := P_H T_0 P_H$, so that $\sum_{|k| > 3/2}\langle v_k, \mathcal{B}_k v_k\rangle = \langle v, |U_B| v\rangle - \langle \varphi v, \mathcal{G}_H(\varphi v)\rangle$ (as multiplication by $\varphi(y)$ commutes with $P_H$). Because both the left projection $P_H$ and $\partial_x$ annihilate the spatially constant ($k = 0$) renormalization shift in $T_0$, Plancherel in $x$ yields the uniform-in-$N$ operator bounds
+\[
+\begin{gathered}
+\|\mathcal{G}_H\|_{L^2 \to L^2} = \|P_H T_0 P_H\|_{L^2 \to L^2} \le \left(\tfrac{3}{2}\lambda\right)^{\beta-2} \le C_\beta \lambda^{-1}, \\
+\|\partial_x \mathcal{G}_H\|_{L^2 \to L^2} = \|\partial_x T_0 P_H\|_{L^2 \to L^2} \le \left(\tfrac{3}{2}\right)^{\beta-1}\lambda^{\beta-2} \le C_\beta \lambda^{-1}
+\end{gathered}
+\]
+(using $|k|\cdot (\lambda|k|)^{\beta-2} = \lambda^{\beta-2}|k|^{\beta-1} \le (\frac{3}{2})^{\beta-1}\lambda^{\beta-2}$ for $|k| > 3/2$ and $\lambda \ge \lambda_f > 0$). Integrating horizontally by parts in the nonlocal transport pairing
+\[
+\big\langle \varphi \mathcal{G}_H(\varphi v),\, P_H(c\partial_x v)\big\rangle = \big\langle \mathcal{G}_H(\varphi v),\, \varphi c\partial_x v\big\rangle = -\big\langle (\partial_x \mathcal{G}_H)(\varphi v),\, \varphi c v\big\rangle - \big\langle \mathcal{G}_H(\varphi v),\, \varphi c_x v\big\rangle
+\]
+bounds this contribution by $C_\beta(\|c\|_\infty \|\partial_x\mathcal{G}_H\|_{2\to 2} + \|c_x\|_\infty \|\mathcal{G}_H\|_{2\to 2})\|v\|_2^2 \le C_\beta \|c\|_{C^1}\lambda^{-1}\|v\|_2^2$, giving a logarithmic rate at most $C_\beta \|c\|_{C^1} N(Y)^2$ uniformly in $N$. Flat commutators with $L_{\lambda,B}$ use at most $j-1$ vertical derivatives at the same total order (by \eqref{eq:dy-kG}, with constants polynomial in $Q$), while commutators with $c\partial_x$ are bounded by $C_m(\|c_{\mathrm{sm}}\|_{C^m} + \|c_r\|_{H^m})\|f_H\|_{H^m}$. Summing $Q^{-2Aj} N(\partial_x^i \partial_y^j f_H)^2$ over $i + j \le m$ with $A$ large enough to absorb flat commutators, and taking $P_m$ large enough to absorb all remaining commutators and weight conversions, produces an energy equivalent to $\|f_H\|_{H^m}^2$ up to powers of $Q$ whose logarithmic rate is at most $C_m Q^{-4}$. Since $|I| \le Q^2$ and $\omega$ is nondecreasing, this gives $\|f_H\|_{\omega, H^m; I} \le Q^{C_m}\|F_H\|_{\omega, H^m; I}$ (with existence by Galerkin truncation in $k$ and uniqueness at order $0$).
+
+Combining this forward high-frequency inverse with Proposition~\ref{prop:crossing} on $P_l$, all remaining cross-terms $P_l(c\partial_x f)$, $c\partial_x P_l f$, and $R f$ have norm at most $C_m Q^{-P_m}$ in $H^i$ for both $i = m$ and $i = m - 1$ (writing $P_l(c\partial_x Y) = \partial_x P_l(cY) - P_l(c_x Y)$ at top order so $c_r$ never needs $m+1$ derivatives). Choosing $P_m$ sufficiently large closes the identical Neumann series simultaneously in $H^m$ and $H^{m-1}$, absorbing the $Q^{C_m - P_m}\|a\|_2$ trace perturbation into \eqref{eq:I-trace} at both orders.
+\end{proof}
+
+\subsection{Two-point boundary value problem on the final interval $J$}
+\label{subsec:interval-J}
+
+Let $J = [s_e, 0]$ with $s_e = -S = -(\log Q)^2 / h$ (and $s_e = -L^{a_\beta}$ on $\mathbb{T}^2$). Define
+\[
+\Omega(s) := e^{h(s - s_e)}, \qquad A_+ := \{k \in N^{-1}\mathbb{Z} : \sigma_f(k) > h\},
+\]
+with $\mathcal{P}, \mathcal{Z}$ as in Section~\ref{sec:crossing} for this strict set $A_+$ (so $k = \pm 1$ take initial data at $s_e$, and $\mathcal{P} = 0$ when $N = 1$). Recall $a_\beta = \lceil 10(1+\beta)/\beta \rceil \ge 21$, $\mu = L^{-a_\beta}$, and $r_0 = L^2\mu^2 = L^{2-2a_\beta}$.
+
+Let $Z = Z^{(1)} + Z^{(2)}$ be a smooth reference graph on $J$ satisfying uniformly in $s \in J$:
+\begin{equation}
+\label{eq:ref-J}
+\begin{gathered}
+\operatorname{supp} \widehat{Z^{(1)}} \subset \{-1, 1\}, \qquad \|Z^{(1)}\|_{C^{m+2}} \le C_m r_0, \\
+\|Z^{(2)}\|_{C^{m+2}} + |\lambda - \lambda_f| + |\widehat{B}| + \|\Phi\|_{C^{m+2}} \le L^{-(2a_\beta + 4)}.
+\end{gathered}
+\end{equation}
+We allow either the full velocity or the cutoff velocity with $d^{-\beta} \le L^{-(2a_\beta + 4)}$ on the cylinder (and the full velocity on $\mathbb{T}^2$).
+
+\begin{proposition}[Two-point linear solver on $J$ for $0 < \beta < 1$]
+\label{prop:linear_J}
+Fix an integer $m \ge 8$, and let $Z$ be a smooth reference graph on $J$ satisfying \eqref{eq:ref-J} (using either the full velocity, or the cutoff velocity with $d^{-\beta} \le L^{-(2a_\beta + 4)}$). Let $f_I \in H^m$ satisfy $\mathcal{P}(j\varphi f_I) = 0$, and let $c_r$ be real-valued and strongly measurable in $s$ with $\operatorname{ess\,sup}_J \|c_r\|_{H^m} \le L^{-P_m}$ for a sufficiently large fixed $P_m$. Then for $L$ sufficiently large (depending on $m$ and $\beta$) and every $F \in L^\infty(J, H^m)$, the linear boundary-value problem
+\begin{equation}
+\label{eq:J-bvp}
+f_s = \mathcal{F}'(Z) f - c_r f_x + F, \qquad f(s_e) = f_I + \mathcal{Z} a, \quad a \in \operatorname{Ran}\mathcal{P}, \qquad \mathcal{P}\big(j\varphi f(0)\big) = 0
+\end{equation}
+has a unique solution $f \in L^\infty(J, H^m) \cap C(J, H^{m-1})$ (including the choice of $a$), satisfying
+\begin{align}
+\|j\varphi f\|_{\Omega, L^2; J} + \|a\|_{L^2} &\le C_\beta L^{2a_\beta + 1/2}\big(\|f_I\|_{L^2} + \|F\|_{\Omega, L^2; J}\big), \label{eq:J-L2}\\
+\|f\|_{\Omega, H^m; J} &\le L^{C_m}\big(\|f_I\|_{H^m} + \|F\|_{\Omega, H^m; J}\big), \label{eq:J-Hm}
+\end{align}
+with all constants independent of $N \ge 1$. For every $f_I \in H^{m-1}$ with $\mathcal{P}(j\varphi f_I) = 0$ and every strongly measurable $F \in L^\infty(J, H^{m-1})$, the same solution operator yields $f \in L^\infty(J, H^{m-1}) \cap C(J, H^{m-2})$ satisfying the corresponding bounds at order $m-1$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: Weighted $L^2$ problem.} By Lemma~\ref{lem:lin_graph}, $v := j\varphi f$ satisfies
+\begin{equation}
+\label{eq:J-v-eq}
+v_s = L_f v - c \partial_x v + R v + j\varphi F, \qquad c := \lambda A_Z - \lambda_f U + c_r,
+\end{equation}
+where $L_f$ is the frozen operator \eqref{eq:mode-eq} at $(\lambda_f, 0)$ and $R$ combines multiplication by $-\lambda (A_Z)_x + (\lambda\partial_x \Phi_1 + \partial_Y \Phi_2)(x, y+Z)$ with $j\varphi(\lambda\partial_x T_Z - \lambda_f \partial_x T_{0,f})\varphi$. By Lemma~\ref{lem:kernel_est}, Remark~\ref{rem:lambda-dependence}, and \eqref{eq:ref-J},
+\[
+\|c - c_r\|_{C^{m+1}} + \|R\|_{H_x^i L_y^2 \to H_x^i L_y^2} \le C_m r_0 \qquad (0 \le i \le m),
+\]
+and expanding to first order in $Z^{(1)}$ splits both $c - c_r$ and $R$ into a piece shifting horizontal frequencies by exactly $\pm 1$ plus a remainder of norm at most $C_m L^{-(2a_\beta + 4)}$ (using $r_0^2 = L^{4 - 4a_\beta} \ll L^{-(2a_\beta + 4)}$ since $a_\beta \ge 21$).
+
+\emph{Step 2: Frozen bounds on $\mathcal{T}$ and $\mathcal{O}$.} Partition the low frequencies $|k| \le 3/2$ into
+\[
+\mathcal{T} := \big\{k : \big||k| - 1\big| \le \mu\big\}, \qquad \mathcal{O} := \{|k| \le 3/2\} \setminus \mathcal{T}.
+\]
+For the frozen equation $v_s = L_f v + G$: on modes with $\sigma_f(k) > h$, integrate the growing component backwards from $0$ and the remaining components forwards from $s_e$; on modes with $\sigma_f(k) \le h$, integrate the entire mode forwards from $s_e$. Divide every kernel by $\Omega(s)/\Omega(u) = e^{h(s-u)}$.
+\begin{itemize}
+\item On $\mathcal{T}$: by \eqref{eq:upper-evol}--\eqref{eq:near-crit-evol} (and Section~\ref{sec:first_shear} on $\mathbb{T}^2$), each weighted integral kernel has norm at most $C(1 + S)$ (since $e^{(\sigma_f - h)(s-u)} \le 1$ in the chosen direction, with no division by $|\sigma_f - h|$). Integrating over $J$ of length $S = (\log Q)^2 / h \asymp L^{a_\beta}(\log L)^4$ gives a bound $C(1+S)^2 \le L^{2a_\beta + 1/2}$ for large $L$.
+\item On $\mathcal{O}$: near $|k| = 1$, $||k|-1| > \mu$ gives $|\lambda_c - \kappa| \ge c\mu$ by \eqref{eq:lambda-f}, so \eqref{eq:upper-evol}--\eqref{eq:near-crit-evol} yield kernel norm $\le C\mu^{-1/2} = C L^{a_\beta/2}$ and time-integrated cost $\le C S \mu^{-1/2} \le L^{\frac{3}{2}a_\beta + 1/2}$. Near $k = 0$, by Corollary~\ref{cor:semigroup} ($\sigma(\kappa,0) \asymp \kappa^{1+\beta}$):
+  \begin{itemize}
+  \item if $\sigma_f(k) > h$, then $|k| \ge c_\beta \mu^{\frac{1}{1+\beta}}$, so $\|P_\pm\| \le C|k|^{-1} \le C_\beta L^{\frac{a_\beta}{1+\beta}}$ and time integration costs at most $C_\beta S L^{\frac{a_\beta}{1+\beta}} \le L^{b_\beta}$;
+  \item if $\sigma_f(k) \le h$, then $|k| \le C_\beta \mu^{\frac{1}{1+\beta}}$, so \eqref{eq:small-k-evol} gives kernel norm $\le C_\beta(1 + S\kappa^\beta)$ and time integration costs at most
+  \[
+  C_\beta S\big(1 + S\mu^{\frac{\beta}{1+\beta}}\big) \le C_\beta S^2 L^{-\frac{\beta a_\beta}{1+\beta}} \le L^{2a_\beta - \frac{\beta a_\beta}{1+\beta} + 1/2} = L^{b_\beta},
+  \]
+  \end{itemize}
+  where $b_\beta := a_\beta\big(1 + \frac{1}{1+\beta}\big) + \frac{1}{2}$ (since $1 + \frac{1}{1+\beta} > \frac{3}{2}$ for $0 < \beta < 1$, the $k \approx 0$ bound dominates).
+\end{itemize}
+Summarizing, the frozen solution operators on $\|\cdot\|_{\Omega, L^2; J}$ have norms bounded by
+\begin{equation}
+\label{eq:BT-BO}
+B_{\mathcal{T}} := L^{2a_\beta + 1/2} \quad \text{on } \mathcal{T}, \qquad B_{\mathcal{O}} := L^{b_\beta} = L^{a_\beta\left(1+\frac{1}{1+\beta}\right) + \frac{1}{2}} \quad \text{on } \mathcal{O}.
+\end{equation}
+
+\emph{Step 3: High frequencies and $\mathcal{T}$--$\mathcal{O}$ contraction.} On $|k| > 3/2$, include $-P_H(c\partial_x P_H v)$ in the high-frequency operator using the frozen positive energy $\sum_{|k|>3/2}\langle v_k, \mathcal{B}_{f,k} v_k\rangle = \langle P_H v, |U| P_H v\rangle - \langle \varphi P_H v, \mathcal{G}_{H,f}(\varphi P_H v)\rangle \asymp \|P_H v\|_{L^2}^2$, where $\mathcal{G}_{H,f} := P_H T_{0,f} P_H$. As in Lemma~\ref{lem:high_freq} (via horizontal integration by parts on $\mathcal{G}_{H,f}$), the transport commutator costs logarithmic rate $C_\beta\|c\|_{C^1} \le C_\beta r_0 = o(h)$ uniformly in $N$, which is absorbed by $\Omega$, giving a weighted high-frequency bound $C/h \le B_{\mathcal{O}}$.
+
+Let $T_1 := \|P_{\mathcal{T}} v\|_{\Omega, L^2; J}$, $T_2 := \|P_{\mathcal{O}} v\|_{\Omega, L^2; J} + \|P_H v\|_{\Omega, L^2; J}$, and $\mathcal{I} := \|j\varphi f_I\|_2 + \|j\varphi F\|_{\Omega, L^2; J}$. Because a frequency shift by $\pm 1$ cannot map $\mathcal{T}$ into itself, the coupled system reads
+\begin{equation}
+\label{eq:T1T2-sys}
+T_1 \le C_\beta B_{\mathcal{T}}\Big(\mathcal{I} + L^{-(2a_\beta + 4)} T_1 + r_0 T_2\Big), \qquad T_2 \le C_\beta B_{\mathcal{O}}\Big(\mathcal{I} + r_0 T_1 + r_0 T_2\Big).
+\end{equation}
+Check the three contraction products using $a_\beta = \lceil 10(1+\beta)/\beta \rceil$ and $r_0 = L^{2-2a_\beta}$:
+\begin{align*}
+B_{\mathcal{O}} r_0 &= L^{a_\beta\left(1+\frac{1}{1+\beta}\right)+\frac{1}{2} + 2 - 2a_\beta} = L^{\frac{5}{2} - a_\beta\frac{\beta}{1+\beta}} \le L^{-7.5} \to 0,\\
+B_{\mathcal{T}} B_{\mathcal{O}} r_0^2 &= L^{(2a_\beta + \frac{1}{2}) + \left(a_\beta\left(1+\frac{1}{1+\beta}\right)+\frac{1}{2}\right) + 4 - 4a_\beta} = L^{5 - a_\beta\frac{\beta}{1+\beta}} \le L^{-5} \to 0,\\
+B_{\mathcal{T}} L^{-(2a_\beta + 4)} &= L^{-3.5} \to 0.
+\end{align*}
+Solving the second inequality for $T_2$ by contraction and substituting into the first yields a strict contraction for $T_1$, proving existence, uniqueness, and $T_1 + T_2 \le C_\beta L^{2a_\beta + 1/2}\mathcal{I}$. The missing initial data is $a = v(s_e) - j\varphi f_I \in \operatorname{Ran}\mathcal{P}$, which obeys the identical bound without applying $\mathcal{P}$, proving \eqref{eq:J-L2}.
+
+\emph{Step 4: Graph recovery and $H^m$ bootstrap.} With the initial trace $f(s_e) = f_I + \mathcal{Z} a \in H^m$ fixed, forward solution of \eqref{eq:J-bvp} yields a unique $f \in L^\infty(J, H^m) \cap C(J, H^{m-1})$ with $j\varphi f = v$. Set $\mathcal{I}_m := \|f_I\|_{H^m} + \|F\|_{\Omega, H^m; J}$ and $X_m := \|f\|_{\Omega, H^m; J}$. On $P_l$, all horizontal derivatives of $v$ are bounded directly by \eqref{eq:J-L2}. Differentiating the high-frequency equation horizontally up to $m$ times and using the high-frequency energy (with $\|[\partial_x^i, c_r]\partial_x v\|_2 \le C_m\|c_r\|_{H^m}\|f\|_{H^m}$ and $r_0 = o(h)$) gives
+\begin{equation}
+\label{eq:v-Hxm}
+\|v\|_{\Omega, H_x^m L_y^2; J} \le L^{C_m}\big(\mathcal{I}_m + L^{-P_m} X_m\big).
+\end{equation}
+Finally, write the unweighted equation \eqref{eq:J-bvp} as
+\begin{equation}
+\label{eq:unweighted-J}
+f_s + (\lambda_f U + c) f_x = \lambda_f \partial_x T_{0,f}(\varphi v) + R_0 f + F,
+\end{equation}
+where $R_0$ has norm at most $C_m r_0$ on derivatives of total order $\le m$ with at most $j$ vertical derivatives (by Lemma~\ref{lem:kernel_est}). For $j = 0$ (horizontal derivatives only), $\lambda_f \partial_x T_{0,f}(\varphi v)$ is bounded by \eqref{eq:v-Hxm} and \eqref{eq:kG-strip}. For $j \ge 1$, applying \eqref{eq:dy-kG} mode by mode with $\kappa = \lambda_f|k|$ and $\kappa^\beta \le C_\beta(1 + |k|)$ gives
+\[
+\|\partial_y^j \partial_x^i \lambda_f \partial_x T_{0,f}(pf)\|_{L^2} \le C_\beta\Big(\|\partial_y^{j-1}\partial_x^{i+1}(pf)\|_{L^2} + \|\partial_y^{j-1}\partial_x^i(pf)\|_{L^2}\Big),
+\]
+using strictly fewer vertical derivatives at total order $\le i + j$. Commutators with $\lambda_f U$ also lower the vertical derivative count, commutators with $c - c_r$ cost $C_m r_0$ at vertical order $\le j$, and commutators with $c_r$ cost $C_m L^{-P_m} X_m$. Because $\|\partial_x c\|_\infty = o(h)$, the weighted transport estimate costs $C/h = O(L^{a_\beta})$. Inducting on $j = 0, 1, \dots, m$ (absorbing $C_m r_0 / h = O(L^{2 - a_\beta}) \ll 1$ at each step) gives $X_m \le L^{C_m}(\mathcal{I}_m + L^{-P_m} X_m)$. Taking $P_m$ sufficiently large proves \eqref{eq:J-Hm}.
+\end{proof}

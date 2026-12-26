@@ -1,0 +1,274 @@
+\section{Choosing the initial data and proof of Theorem~\ref{thm:main}}\label{sec:initial_data}
+
+In this section we prove Theorem~\ref{thm:main}, assuming Propositions~\ref{prop:strip} and~\ref{prop:first_strip} together with the comparison lemmas of Section~\ref{sec:comparison} (Lemmas~\ref{lem:old_mass}, \ref{lem:far_vel}, \ref{lem:compare}, and Remark~\ref{rem:first_compare}).
+
+\subsection{Local well-posedness and continuation for $0 < \beta < 1$}\label{sec:lwp}
+
+We first record the elementary local well-posedness, continuous dependence, and continuation criterion for \eqref{eq:gsqg} on $\mathbb{T}^2$. Because $0 < \beta < 1$, the Biot--Savart kernel $k_\beta$ lies in $L^1(\mathbb{T}^2)$, making these estimates substantially simpler than for $\beta = 1$.
+
+\begin{lemma}\label{lem:lwp}
+Let $\beta \in (0,1)$ and $m \ge 4$ be an integer. For every smooth solution $\theta$ of \eqref{eq:gsqg} on $\mathbb{T}^2$,
+\begin{equation}\label{eq:grad_u_inf}
+\|\nabla u\|_{L^\infty(\mathbb{T}^2)} \le C_\beta \|\nabla \theta\|_{L^\infty(\mathbb{T}^2)},
+\end{equation}
+and
+\begin{equation}\label{eq:Hm_apriori}
+\frac{d}{dt}\|\theta(t)\|_{H^m(\mathbb{T}^2)} \le C_{m,\beta} \|\nabla \theta(t)\|_{L^\infty(\mathbb{T}^2)} \|\theta(t)\|_{H^m(\mathbb{T}^2)}.
+\end{equation}
+Consequently, for every $\theta_0 \in C^\infty(\mathbb{T}^2)$, there exists a unique maximal smooth solution $\theta \in C^\infty([0,T_*)\times \mathbb{T}^2)$ of \eqref{eq:gsqg}. If $T_* < \infty$, then $\int_0^{T_*} \|\nabla \theta(t)\|_{L^\infty(\mathbb{T}^2)}\,dt = +\infty$. Moreover, on any closed interval $[0,T] \subset [0,T_*)$, the solution map $\tilde{\theta}_0 \mapsto \tilde{\theta}$ is defined and continuous from a $C^\infty(\mathbb{T}^2)$-neighborhood of $\theta_0$ into $C([0,T]; C^\infty(\mathbb{T}^2))$.
+\end{lemma}
+
+\begin{proof}
+Since $\nabla$ commutes with convolution by $k_\beta$, we have $\nabla u = k_\beta * \nabla \theta$ on $\mathbb{T}^2$; Lemma~\ref{lem:op_bounds}(2) at $p = \infty$ immediately gives \eqref{eq:grad_u_inf}. Moreover, for every $k \in \mathbb{Z}^2 \setminus \{0\}$, $|\widehat{u}(k)| = |k|^{-1+\beta}|\widehat{\theta}(k)| \le |\widehat{\theta}(k)|$ since $\beta < 1$, whence $\|u\|_{H^s(\mathbb{T}^2)} \le \|\theta\|_{H^s(\mathbb{T}^2)}$ for all $s \ge 0$.
+
+For any multi-index $\alpha$ with $|\alpha| = m \ge 4$, apply $\partial^\alpha$ to \eqref{eq:gsqg}, test against $\partial^\alpha \theta$, and integrate the highest-order transport term $\int (u\cdot\nabla\partial^\alpha\theta)\partial^\alpha\theta\,dz = 0$ by parts using $\nabla\cdot u = 0$:
+\[
+\frac{1}{2}\frac{d}{dt}\|\partial^\alpha\theta\|_{L^2}^2
+= -\sum_{0 < \gamma \le \alpha} \binom{\alpha}{\gamma} \int_{\mathbb{T}^2} (\partial^\gamma u \cdot \nabla \partial^{\alpha-\gamma}\theta)\,\partial^\alpha\theta\,dz.
+\]
+For each $0 < \gamma \le \alpha$ with $|\gamma| = k \in \{1,\dots,m\}$, write $p_k = 2(m-1)/(k-1)$ and $q_k = 2(m-1)/(m-k)$ (with $p_1 = \infty, q_1 = 2$ and $p_m = 2, q_m = \infty$), so $\frac{1}{p_k} + \frac{1}{q_k} = \frac{1}{2}$. By the Gagliardo--Nirenberg interpolation inequality on $\mathbb{T}^2$,
+\[
+\|\partial^\gamma u\|_{L^{p_k}} \le C_m \|\nabla u\|_{L^\infty}^{1 - \frac{k-1}{m-1}} \|D^m u\|_{L^2}^{\frac{k-1}{m-1}}, \qquad
+\|\nabla \partial^{\alpha-\gamma}\theta\|_{L^{q_k}} \le C_m \|\nabla \theta\|_{L^\infty}^{\frac{k-1}{m-1}} \|D^m \theta\|_{L^2}^{1 - \frac{k-1}{m-1}}.
+\]
+Multiplying these two bounds, using $\|D^m u\|_{L^2} \le \|D^m \theta\|_{L^2}$ and \eqref{eq:grad_u_inf}, and summing over $|\alpha| \le m$ yields \eqref{eq:Hm_apriori}.
+
+At $m = 4$, Sobolev embedding $\|\nabla \theta\|_\infty \le C \|\theta\|_{H^4}$ gives $\frac{d}{dt}\|\theta\|_{H^4} \le C_\beta \|\theta\|_{H^4}^2$. The identical estimates hold for Fourier-Galerkin truncations $\partial_t \theta_N + P_N(u_N \cdot \nabla \theta_N) = 0$ (since $P_N$ is self-adjoint and commutes with $U_\beta$), giving a common short existence time and uniform $H^m$ bounds for every $m \ge 4$, hence a smooth solution by compactness. By Gr\"onwall's inequality applied to \eqref{eq:Hm_apriori}, if $\int_0^{T_*} \|\nabla \theta(t)\|_\infty\,dt < \infty$ then $\|\theta(t)\|_{H^m}$ stays bounded for every $m \ge 4$, allowing continuation past $T_*$.
+
+Finally, if $\Theta$ and $\theta = \Theta + f$ are two smooth solutions on $[0,T]$, then $\partial_t f + (U_\beta(\Theta+f))\cdot\nabla f + (U_\beta f)\cdot\nabla\Theta = 0$. The same commutator estimate gives
+\[
+\frac{d}{dt}\|f\|_{H^m} \le C_{m,\beta}\big(\|\Theta\|_{H^{m+1}} + \|f\|_{H^m}\big)\|f\|_{H^m} \qquad (m \ge 4),
+\]
+which implies uniqueness ($f(0)=0 \implies f\equiv 0$) and continuity of $\theta_0 \mapsto \theta$ in $C([0,T]; C^\infty(\mathbb{T}^2))$.
+\end{proof}
+
+\subsection{A compact convex set of initial data}\label{sec:compact_set}
+
+We fix the constants in strict logical order: first the two shear profiles in Section~\ref{sec:spectral} fix $\gamma, \tau$ and the constants in \eqref{eq:A_bounds}; Lemma~\ref{lem:length} then fixes the uniform constants in \eqref{eq:M_hyp1}--\eqref{eq:M_hyp3}; finally we choose $L_1 = L_1(\beta)$ sufficiently large. The same $L_1$ and $T = L_1^{a_\beta}$ are fixed for all strips.
+
+For $j = 1$, take $a_1 q_1^0$ from Proposition~\ref{prop:first_strip}. For $j \ge 2$, let the amplitude $a_j$ and initial profile $q_j^0$ vary independently as follows. Since $a_j = H_j (w_j / R_{j-1})^\beta$ with $e^{c L_{j-1}} \le R_{j-1} \le e^{C L_{j-1}}$ and $w_j = e^{-\sqrt{L_{j-1}}}$, choose $0 < c_2 < C_2$ so that $a_j$ from \eqref{eq:rescaled_vars} always lies in
+\begin{equation}\label{eq:aj_range}
+e^{-C_2 \beta L_{j-1}} \le a_j \le e^{-c_2 \beta L_{j-1}} \qquad (j \ge 2).
+\end{equation}
+Because $L_i = L_{i-1}^{5/4}$, we then have for every $j \ge 1$ (for $L_1$ large enough),
+\begin{equation}\label{eq:aj_tail}
+\sum_{i > j} a_i \le e^{-\frac{1}{2} c_2 \beta L_j}.
+\end{equation}
+Fix $0 < c_1 < \frac{1}{4} c_2 \beta$ in \eqref{eq:V_bounds} and Proposition~\ref{prop:first_strip}, and fix a large constant $C$ in \eqref{eq:V_bounds} accommodating \eqref{eq:k_diff_decay}, \eqref{eq:far_vel_est}, and the Taylor estimates below.
+
+Let $\mathcal{K}_j$ be the set of smooth even functions $q_j^0 : \mathbb{T}^2 \to [0,1]$, supported in $|z| \le R_{b,j} w_j$, vanishing for $|z_2| \ge 3 w_j$, and equal to $1$ for $|z| \le 3\gamma w_j$, satisfying the $C^i$ bounds \eqref{eq:q0_Cm} through order $m_j$ (where $m_j \le j + m_0$ is the largest integer for which $L_j \ge L(m_j)$, with $L(m)$ the nondecreasing threshold in Proposition~\ref{prop:strip} and Lemma~\ref{lem:length}, so $m_j \to \infty$ as $j \to \infty$), together with the $L_j$-dependent $C^i$ bounds of Proposition~\ref{prop:strip}(2) for $i > m_j$. Enlarging these constants if needed to contain a rescaled smooth cutoff ensures $\mathcal{K}_j$ is nonempty; by Arzel\`a--Ascoli and a diagonal argument, $\mathcal{K}_j$ is compact and convex in $C^\infty(\mathbb{T}^2)$.
+
+Define the compact convex product space
+\[
+\mathcal{X} := \prod_{j=2}^\infty \Big([e^{-C_2 \beta L_{j-1}},\, e^{-c_2 \beta L_{j-1}}] \times \mathcal{K}_j\Big),
+\]
+equipped with the product topology (uniform convergence in $C^\infty$ on each factor). For each $(a_j, q_j^0)_{j\ge 2} \in \mathcal{X}$, define
+\begin{equation}\label{eq:theta0_sum}
+\theta_0 := \sum_{j=1}^\infty a_j q_j^0.
+\end{equation}
+For every fixed differentiation order $m \ge 0$ and all sufficiently large $j$ (so $m_j \ge m$), \eqref{eq:q0_Cm} and \eqref{eq:aj_range} give
+\[
+a_j \|D^m q_j^0\|_\infty \le C_m a_j w_j^{-m} \le C_m \exp\!\big(-c_2 \beta L_{j-1} + m\sqrt{L_{j-1}}\big),
+\]
+which is rapidly summable in $j$ for every fixed $\beta \in (0,1)$ and every $m \ge 0$. Hence \eqref{eq:theta0_sum} defines a continuous map $\mathcal{X} \to C^\infty(\mathbb{T}^2)$. Since every normalized profile $q_j^0$ is constant equal to $1$ near $0$ (so each summand $a_j q_j^0$ equals $a_j$ near $0$), while for every $z \in \mathbb{T}^2 \setminus \{0\}$ all sufficiently large $j \ge 2$ satisfy $R_{b,j} w_j < |z|$ and hence $q_j^0(z) = 0 < 1 = q_j^0(0)$, the sum $\theta_0$ is even, attains its strict global maximum at $0$, and satisfies $\partial^\alpha \theta_0(0) = 0$ for all $|\alpha| > 0$.
+
+Assume toward a contradiction that every $\theta_0$ of the form \eqref{eq:theta0_sum} admits a smooth solution $\theta$ of \eqref{eq:gsqg} on $[0,T]$. For each element of $\mathcal{X}$, let $q_j(t,\cdot)$ denote the transport of $q_j^0$ by the smooth velocity $u = U_\beta \theta$, and set
+\[
+\theta = \sum_{j=1}^\infty a_j q_j, \qquad P_j := \sum_{i=1}^j a_i(q_i - 1), \qquad v_j^+ := \sum_{i > j} a_i q_i.
+\]
+By Lemma~\ref{lem:lwp} and smooth dependence of ODE flows, each $q_j, P_j, v_j^+$ depends continuously on the element of $\mathcal{X}$ in $C([0,T]; C^\infty(\mathbb{T}^2))$. Every $q_j$ is even with $0 \le q_j \le 1$, and $u(t,0) = 0$.
+
+\subsection{The continuous map $\mathcal{X} \to \mathcal{X}$ and its fixed point}\label{sec:fixed_point}
+
+We define a continuous map $\Phi : \mathcal{X} \to \mathcal{X}$ recursively using two continuous retractions onto the admissible error classes.
+
+Start at $j = 1$ with $V := (U_\beta - K_{\beta, d_1}) v_1^+$. By \eqref{eq:k_diff_decay} and \eqref{eq:aj_tail}, $\|V(t)\|_{C^i(\mathbb{T}^2)} \le C_i e^{-c_1 L_1}$ for all $i \ge 0$. Apply Proposition~\ref{prop:first_strip} to obtain $W_1$ and $\hat{M}_1 = a_1 D U_\beta W_1(t,0)$. At each step $i \ge 1$, after computing $\hat{M}_i$, set
+\begin{equation}\label{eq:Mi_proj}
+r_i := \gamma \delta_i, \qquad M_i^o := D U_\beta(P_i \psi_i)(0), \qquad M_i := \hat{M}_i + \Pi_i(M_i^o - \hat{M}_i),
+\end{equation}
+where $\delta_1 := 1$ and $\psi_i$ is a fixed smooth radial cutoff rescaled to vanish on $B_{r_i/2}$ and equal $1$ outside $B_{r_i}$, with values in $[0,1]$. All matrices are trace-free, equipped with the Euclidean (Frobenius) norm $|\cdot|$ on $\mathfrak{sl}_2(\mathbb{R})$. Here $\Pi_i$ is a continuous retraction onto the closed convex set $\mathcal{E}_i$ of continuous trace-free matrix paths satisfying \eqref{eq:Rj_bounds}: first project pointwise onto the closed ball $\{|\mathcal{R}| \le \rho_i\}$, then on $I_i$ take the unique $L^2(I_i)$-nearest element of the closed convex set satisfying both bounds in \eqref{eq:Rj_bounds} (continuous in $C(I_i)$ by compactness of $\mathcal{E}_i$ in $C(I_i)$ and uniqueness of the nearest point), and on $[0, T - \tau L_i^{a_\beta}/H_i]$ add the boundary jump at the joining time and project once more onto the ball of radius $\rho_i$.
+
+At step $j \ge 2$, use $M_{j-1}$ and $b_0$ from Lemma~\ref{lem:length} to define $O_j, \delta_j, R_{j-1}, \Omega_\xi$, and the new amplitude $\tilde{a}_j := H_j (w_j / R_{j-1})^\beta \in [e^{-C_2\beta L_{j-1}}, e^{-c_2\beta L_{j-1}}]$. On $|X|, |Y| \le 2 R_b$, set $z = \delta O(X,Y)^t$ and define the odd divergence-free fields
+\begin{equation}\label{eq:V0_V1}
+\begin{aligned}
+V_0^o(t,X,Y) &:= \frac{O^t}{\delta}\Big[U_\beta\big(P_{j-1}\mathbf{1}_{\Omega_{D_*}^c}\big)(z) - M_{j-1}z + a_j (U_\beta - K_{\beta, \delta d}) q_j(z)\Big], \\
+V_1(t,X,Y) &:= \frac{O^t}{\delta}(U_\beta - K_{\beta, \delta d_1}) v_j^+(z).
+\end{aligned}
+\end{equation}
+Both fields depend continuously on the input in $\mathcal{X}$ (in the first term of $V_0^o$, the cutoff boundary stays at distance $\ge c \delta D_* \gg \delta R_b$, where $k_\beta$ is smooth and symmetric differences of nearby rectangles have small area).
+
+We check that $V_1$ satisfies the second bound in \eqref{eq:V_bounds} automatically. By \eqref{eq:k_diff_decay} with radius $\delta d_1$ ($\delta d_1 \ll 1$), for $n = |\alpha| = 0$,
+\[
+\int_{\mathbb{T}^2} |(k_\beta - k_{\beta, \delta d_1})(z')|\,dz' \le C_\beta \int_0^{2\pi} (\delta d_1 + \rho)^{-1-\beta} \rho\,d\rho \le \frac{C_\beta}{1-\beta},
+\]
+while for $n = |\alpha| \ge 1$, rescaled differentiation multiplies by $\delta^n$ and integrates against $(\delta d_1 + \rho)^{-1-\beta-n}$:
+\[
+\delta^n \int_{\mathbb{T}^2} |\partial_z^\alpha(k_\beta - k_{\beta, \delta d_1})(z')|\,dz'
+\le C_{\beta,\gamma}^{n+1}(n!)^2 \delta^n (\delta d_1)^{1-\beta-n}
+= C_{\beta,\gamma}^{n+1}(n!)^2 \delta^{1-\beta}.
+\]
+Dividing by $\delta$ (and using $\delta^{-\beta} \le \delta^{-1}$ for $\delta \le 1$) gives, for every $n \ge 0$,
+\[
+|\partial_{X,Y}^\alpha V_1| \le C_{\beta,\gamma}^{n+1}(n!)^2 \delta^{-1} \|v_j^+\|_\infty \le C_{\beta,\gamma}^{n+1}(n!)^2 e^{C l} e^{-\frac{1}{2} c_2 \beta L_j} \le e^{-c_1 L_j} C^{n+1}(n!)^2,
+\]
+since $l = L_j^{4/5} = o(L_j)$ and $c_1 < \frac{1}{4} c_2 \beta$.
+
+For $V_0$, let $V_0(t,\cdot)$ be the unique $L^2([-2R_b,2R_b]^2)$-nearest point to $V_0^o(t,\cdot)$ in the closed convex set of odd divergence-free fields satisfying the first inequality in \eqref{eq:V_bounds}; since this set is compact in $C^\infty([-2R_b,2R_b]^2)$, the projection is continuous in $C^\infty$ uniformly in time. Applying Proposition~\ref{prop:strip} produces $\tilde{q}_j^0 \in \mathcal{K}_j$ and $A_j$, from which we form $\hat{M}_j$ via \eqref{eq:Mhat}, apply \eqref{eq:Mi_proj}, and proceed inductively.
+
+By induction, the histories $(M_{j-1}, b_0, V_0, V_1)$ at each fixed $j$ stay in a compact set, so Proposition~\ref{prop:strip} yields a continuous map $\Phi : \mathcal{X} \to \mathcal{X}$, $(a_j, q_j^0)_{j\ge 2} \mapsto (\tilde{a}_j, \tilde{q}_j^0)_{j\ge 2}$. Freezing the tail $(a_j, q_j^0)_{j > N}$ and applying Schauder's fixed-point theorem to the first $N-1$ factors (in the uniform norm, which agrees with the $C^\infty$ topology on the compact sets $\mathcal{K}_j$), then extracting a convergent subsequence in the product space $\mathcal{X}$ as $N \to \infty$, yields a fixed point of $\Phi$.
+
+\subsection{Removal of the projections at a fixed point}\label{sec:projections}
+
+Fix a fixed point of $\Phi$ from now on; thus $a_j = H_j(w_j/R_{j-1})^\beta$ and $q_j^0$ is the initial datum produced by Proposition~\ref{prop:strip} (and $q_1^0$ by Proposition~\ref{prop:first_strip}). We prove by induction on $i \ge 1$ that, uniformly on $[0,T]$,
+\begin{equation}\label{eq:ind_claim}
+m_i := \int_{B_{r_i}} |P_i|\,dz \le e^{-\mathsf{M}_i/30}, \qquad
+|M_i^o - \hat{M}_i| < \frac{\rho_i}{2}, \qquad
+M_i = M_i^o.
+\end{equation}
+We first establish the time-derivative bound for $M_j^o$ needed to remove the Lipschitz projection in $\Pi_j$.
+
+\begin{lemma}\label{lem:Mdot}
+Fix $j \ge 1$, and recall $r_i = \gamma \delta_i$ (with $\delta_1 = 1$) and $\mathsf{M}_i = Q_i^{10000}$. Suppose the mass bound $m_i \le e^{-\mathsf{M}_i/30}$ in \eqref{eq:ind_claim} holds for all $1 \le i \le j-1$ (vacuously satisfied when $j = 1$). Then on $[0,T]$,
+\begin{equation}\label{eq:Mdot_bound}
+\left|\frac{d}{dt} M_j^o\right| \le C_\beta H_j^2 \big(1 + |\log r_j|\big)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:length} and \eqref{eq:params}, the strip thicknesses are exponentially separated: for every $i \ge 2$,
+\begin{equation}\label{eq:delta_sep}
+\frac{\delta_i(t)}{\delta_{i-1}(t)} = \frac{w_i}{w_{i-1}} \frac{g_{i-2}(t)}{g_{i-1}(t)} \le C e^{-\sqrt{L_{i-1}} + \sqrt{L_{i-2}}} \le e^{-0.9\sqrt{L_{i-1}}},
+\end{equation}
+with $\delta_2(t)/\delta_1 = w_2/g_1(t) \le L_1 e^{-\sqrt{L_1}} \le e^{-0.9\sqrt{L_1}}$.
+
+We first claim that for every radius $r \in [r_j/4, 10]$,
+\begin{equation}\label{eq:Pj_L2_Br}
+\|P_j\|_{L^2(B_r)} + \left\|\sum_{i=1}^\infty a_i(q_i - 1)\right\|_{L^2(B_r)} \le C_\beta H_j r^{1+\beta}.
+\end{equation}
+For $r \ge r_1/4$, \eqref{eq:Pj_L2_Br} is immediate from boundedness. For $r_{i+1}/4 \le r < r_i/4$ ($1 \le i \le j-1$), split the sum at index $i$: by the inductive hypothesis and $0 \le |P_i| \le C$, we have $\|P_i\|_{L^2(B_r)} \le C \sqrt{m_i} \le C e^{-\mathsf{M}_i/60}$, which is negligible compared to $r_{i+1}^{1+\beta}$ since $|\log r_{i+1}| \le C L_i \ll \mathsf{M}_i$. The remaining terms $\sum_{k \ge i+1} a_k(q_k - 1)$ have $L^\infty$ amplitude at most
+\[
+2 a_{i+1} = 2 \nu_{i+1}(t)\,\delta_{i+1}(t)^\beta \le 2 H_{i+1} \left(\frac{r_{i+1}}{\gamma}\right)^\beta \le C_{\beta,\gamma} H_j r^\beta,
+\]
+since $\nu_{i+1} \le H_{i+1} \le H_j$. Taking the $L^2(B_r)$ norm (area $\pi r^2$) yields $C_\beta H_j r^{1+\beta}$, proving \eqref{eq:Pj_L2_Br}.
+
+Next, we claim that for every $r \in [r_j/4, 10]$,
+\begin{equation}\label{eq:u_L2_Br}
+\|u\|_{L^2(B_r)} \le C_\beta H_j r^2 \big(1 + \log^+(1/r)\big).
+\end{equation}
+Write $\tilde{\theta} := \sum_{i=1}^\infty a_i(q_i - 1)$, so $u = U_\beta \tilde{\theta}$, and decompose $\tilde{\theta} = \tilde{\theta}\mathbf{1}_{B_{2r}} + \sum_{k \ge 0} \tilde{\theta}\mathbf{1}_{A_k}$ into the ball $B_{2r}$ and dyadic annuli $A_k = \{2^{k+1} r \le |z| < 2^{k+2} r\}$ of radius $r' = 2^{k+1} r \ge 2r$.
+\begin{itemize}
+\item On $B_{2r}$, by Young's inequality with $\|k_\beta \mathbf{1}_{B_{3r}}\|_{L^1} \le C_\beta r^{1-\beta}$ and \eqref{eq:Pj_L2_Br},
+\[
+\|U_\beta(\tilde{\theta}\mathbf{1}_{B_{2r}})\|_{L^2(B_r)} \le C_\beta r^{1-\beta}\|\tilde{\theta}\|_{L^2(B_{2r})} \le C_\beta H_j r^{1-\beta} r^{1+\beta} = C_\beta H_j r^2.
+\]
+\item On each outer annulus $A_k$ ($r' \ge 2r$), $\tilde{\theta}\mathbf{1}_{A_k}$ is even, so $U_\beta(\tilde{\theta}\mathbf{1}_{A_k})(0) = 0$. By \eqref{eq:k_decay} at $n = 1$, for every $z \in B_r$,
+\[
+\begin{aligned}
+|U_\beta(\tilde{\theta}\mathbf{1}_{A_k})(z)| &\le C_\beta r (r')^{-2-\beta} \|\tilde{\theta}\|_{L^1(A_k)}
+\le C_\beta r (r')^{-2-\beta} \cdot r'\|\tilde{\theta}\|_{L^2(B_{2r'})} \\
+&\le C_\beta r (r')^{-1-\beta} \cdot H_j (r')^{1+\beta} = C_\beta H_j r.
+\end{aligned}
+\]
+Integrating this pointwise bound in $L^2(B_r)$ contributes $C_\beta H_j r^2$ per dyadic annulus.
+\end{itemize}
+Summing over the $O(1 + \log^+(1/r))$ annuli yields \eqref{eq:u_L2_Br}.
+
+Now differentiate $M_j^o(t) = \int_{\mathbb{T}^2} (D k_\beta)(-z) P_j(t,z) \psi_j(t,z)\,dz$ in $t$.
+\begin{enumerate}
+\item The derivative of the cutoff $\psi_j$ is supported on $r_j/2 \le |z| \le r_j$ with $|\partial_t \psi_j| \le C|\dot{r}_j|/r_j \le C H_{j-1}$ (zero for $j = 1$). Using $|D k_\beta(z)| \le C_\beta |z|^{-2-\beta}$ and \eqref{eq:Pj_L2_Br}, its contribution is at most
+\[
+C_\beta H_{j-1} r_j^{-2-\beta} \cdot r_j \|P_j\|_{L^2(B_{r_j})} \le C_\beta H_{j-1} r_j^{-1-\beta} \cdot H_j r_j^{1+\beta} = C_\beta H_{j-1} H_j \le C_\beta H_j^2.
+\]
+\item For the main term, substitute $\partial_t P_j = -\nabla \cdot (u P_j)$ and integrate by parts. The gradient of the test kernel $(D k_\beta)(-z)\psi_j(t,z)$ vanishes on $B_{r_j/2}$ and has magnitude at most $C_\beta r^{-3-\beta}$ on a dyadic annulus of radius $r \gtrsim r_j$. By Cauchy--Schwarz, \eqref{eq:Pj_L2_Br}, and \eqref{eq:u_L2_Br}, this annulus contributes at most
+\[
+C_\beta r^{-3-\beta} \|u\|_{L^2(B_{2r})} \|P_j\|_{L^2(B_{2r})}
+\le C_\beta r^{-3-\beta} \cdot H_j r^2\big(1+\log^+(1/r)\big) \cdot H_j r^{1+\beta}
+= C_\beta H_j^2\big(1+\log^+(1/r)\big),
+\]
+where the powers of $r$ cancel identically: $(-3-\beta) + 2 + (1+\beta) = 0$.
+\end{enumerate}
+Summing over $O(1 + |\log r_j|)$ dyadic annuli establishes \eqref{eq:Mdot_bound}.
+\end{proof}
+
+We now complete the proof of \eqref{eq:ind_claim} by induction on $j$. By Lemmas~\ref{lem:length} and~\ref{lem:Mdot}, once the mass bound holds up to $j-1$, the Lipschitz constant of $M_j^o - \hat{M}_j$ on $I_j$ is at most $C_\beta H_j^2 (1 + |\log r_j|)^2 \le C_\beta H_j^2 L_j^2 < H_j^2 L_j^4$, strictly inside \eqref{eq:Rj_bounds}. Thus the first two inequalities in \eqref{eq:ind_claim} automatically imply $M_j = M_j^o$.
+
+For $j = 1$, Remark~\ref{rem:first_compare} gives $\|q_1 - W_1\|_{L^2(\mathbb{T}^2)}^2 \le e^{-\mathsf{M}_1/8}$. Since $W_1 = 1$ on $B_{r_1}$ and $|D k_\beta(z)\psi_1(z)|$ is uniformly bounded on $\mathbb{T}^2$, both $m_1 \le C e^{-\mathsf{M}_1/16} \le e^{-\mathsf{M}_1/30}$ and $|M_1^o - \hat{M}_1| \le C e^{-\mathsf{M}_1/16} < \rho_1/2$ follow at once.
+
+Suppose now that \eqref{eq:ind_claim} holds for all $i < j$ ($j \ge 2$). We first verify that $V_0^o$ in \eqref{eq:V0_V1} already satisfies the first bound in \eqref{eq:V_bounds}, so that $V_0 = V_0^o$. In the notation of Section~\ref{sec:comparison}, take
+\[
+P = P_{j-1}, \qquad q = q_j, \qquad a\epsilon = \sum_{i>j} a_i, \qquad v = \frac{v_j^+}{a\epsilon}, \qquad \psi = \psi_{j-1}, \qquad r_* = r_{j-1}.
+\]
+Note that since $L_{j-1} = L^{4/5}$, we have $(\log L_{j-1})^2 = \frac{16}{25}(\log L)^2$, whence $\mathsf{M}_{j-1} = Q_{j-1}^{10000} = Q^{6400} \gg Q^{5000} = \sqrt{\mathsf{M}}$, and therefore $m_{j-1} \le e^{-\mathsf{M}_{j-1}/30} \le e^{-\sqrt{\mathsf{M}}}$. Moreover, by \eqref{eq:R0_bounds} and \eqref{eq:delta_sep}, $R_0^5 \delta \le \exp(0.3\sqrt{l})\delta \ll r_{j-1}$. At $t = 0$, every $q_i^0$ ($i < j$) equals $1$ on $\Omega_{2 R_0}(0)$ and every $q_i^0$ ($i > j$) is supported in $B_{\gamma w}$.
+
+To verify the Taylor bound on $V := U_\beta(P_{j-1}\psi_{j-1})$, telescope its input as
+\[
+P_{j-1}\psi_{j-1} = \sum_{i < j} a_i(q_i - 1)\psi_i + \sum_{2 \le i < j} P_{i-1}(\psi_i - \psi_{i-1}).
+\]
+On $|z| \le r_{j-1}/4$, integrating \eqref{eq:k_decay} over $|z'| \ge r_i/2$ bounds the $D_z^n V$ ($n \ge 1$) contribution of the two sums respectively by
+\[
+C_\beta^{n+1} n!\,a_i \int_{r_i/2}^{2\pi} \rho^{-1-\beta-n}\rho\,d\rho \le C_\beta^{n+1} n!\,\frac{a_i}{r_i^{\beta+n-1}}
+\qquad \text{and} \qquad
+C_\beta^{n+1} n!\,\frac{m_{i-1}}{r_i^{1+\beta+n}}.
+\]
+Since $a_i / r_i^\beta \le C_{\beta,\gamma} H_i$ and $m_{i-1}/r_i^{2+\beta} \ll 1$, summing over $i < j$ gives, for every $n \ge 2$,
+\begin{equation}\label{eq:V_taylor}
+\delta^{n-1} |D_z^n V(z)| \le C_\beta^{n+1} n!\,Q^{100} \left(\frac{\delta}{r_{j-1}}\right)^{n-1} \qquad (|z| \le r_{j-1}/4).
+\end{equation}
+Since $V(0) = 0$ and $D V(0) = M_{j-1}^o = M_{j-1}$, taking $n = 2$ in \eqref{eq:V_taylor} verifies the Taylor hypothesis \eqref{eq:taylor_hyp} of Section~\ref{sec:comparison} because $Q^{100} R_0^5 \delta / r_{j-1} \ll 1$. On $|X|, |Y| \le 2 R_b$, dividing the Taylor remainder by $\delta$ satisfies the first inequality in \eqref{eq:V_bounds} with ample room (using \eqref{eq:V_taylor} at $n = 2$ multiplied by $C R_b^2$ and $C R_b$ for orders $0$ and $1$, and directly for $n \ge 2$). Replacing $V = U_\beta(P_{j-1}\psi_{j-1})$ by $U_\beta(P_{j-1}\mathbf{1}_{\Omega_{D_*}^c})$ changes the input only on a set at distance $\ge c \delta D_*$ from $|X|, |Y| \le 2 R_b$ with $L^1$ mass at most $m_{j-1}$; by \eqref{eq:k_decay}, at rescaled order $n$ after dividing by $\delta$, this costs at most
+\[
+C_\beta^{n+1} n!\,m_{j-1} \delta^{n-1} (\delta D_*)^{-1-\beta-n}
+= C_\beta^{n+1} n!\,m_{j-1} \delta^{-2-\beta} D_*^{-1-\beta-n}
+\ll D^{-\frac{9}{10}\beta} C^{n+1} (n!)^2 d^{-n},
+\]
+simultaneously for all $n \ge 0$ (since $m_{j-1} \le e^{-Q^{6400}/30}$ crushes $\delta^{-2-\beta} \le e^{C l}$ and $D_* > d$).
+
+Lemma~\ref{lem:far_vel} now applies. Multiplying its estimate \eqref{eq:far_vel_est} by $a/\delta$ converts the prefactor $\delta^{1-\beta}$ into $\nu = a/\delta^\beta \le H \le Q^3$, and using \eqref{eq:R0_bounds}--\eqref{eq:hierarchy} we obtain
+\[
+H\left(\frac{\mathsf{M}^{m_\beta}}{d^\beta} + \frac{R_b + d}{D_*^{\beta/2}} + e^{-\mathsf{M}}\right)
+\le Q^3\left(\frac{(100\mathsf{M})^{m_\beta+\beta}}{D^\beta} + \frac{2 D Q^{1000}}{D^{50}} + e^{-\mathsf{M}}\right)
+= o\!\left(D^{-\frac{9}{10}\beta}\right).
+\]
+Therefore $V_0^o$ satisfies \eqref{eq:V_bounds}, so $V_0 = V_0^o$. By the scaling of $K_{\beta,\delta d}$, the transport operator in \eqref{eq:W_res} coincides in physical variables with $\partial_t + u^\sharp \cdot \nabla_z$ from Section~\ref{sec:comparison}. Lemmas~\ref{lem:old_mass} and~\ref{lem:compare} therefore yield
+\[
+\int_{\Omega_{D_*}} |P_{j-1}|\,dz \le e^{-\mathsf{M}^2}, \qquad \int_{\Omega_D} |q_j - W|^2\,dz \le e^{-\mathsf{M}/8}.
+\]
+Since $W = 1$ on $B_{r_j} \subset \Omega_D$, the triangle inequality and Cauchy--Schwarz give
+\[
+m_j = \int_{B_{r_j}} |P_{j-1} + a_j(q_j - 1)|\,dz \le e^{-\mathsf{M}^2} + C a_j r_j e^{-\mathsf{M}/16} \le e^{-\mathsf{M}/30}.
+\]
+
+Finally, we bound $|M_j^o - \hat{M}_j|$. Splitting $P_j \psi_j = P_{j-1}\psi_{j-1} + P_{j-1}(\psi_j - \psi_{j-1}) + a_j(q_j - 1)\psi_j$ and writing $U_\beta = (U_\beta - K_{\beta,\delta d}) + K_{\beta,\delta d}$ on the third term gives:
+\begin{itemize}
+\item $|D U_\beta(P_{j-1}(\psi_j - \psi_{j-1}))(0)| \le C_\beta m_{j-1} r_j^{-2-\beta}$ (by \eqref{eq:k_decay} at $n = 1$, since $\psi_j - \psi_{j-1}$ is supported outside $B_{r_j/2}$ inside $B_{r_{j-1}}$).
+\item For the far part of $a_j(q_j - 1)\psi_j$, Lemma~\ref{lem:far_vel} at $n = 1$ multiplied by $a_j/\delta_j$ bounds $|D(a_j(U_\beta - K_{\beta,\delta d})q_j)(0)| \le D^{-\frac{9}{10}\beta}$, and inserting $\psi_j$ omits only $B_{r_j}$, where $k_\beta - k_{\beta,\delta d}$ coincides with the smooth periodic remainder $k_\beta - K_\beta$ (whose derivative is uniformly bounded), costing at most $C_\beta a_j r_j^2$.
+\item For the near part, since $W - 1$ vanishes on $B_{r_j}$, subtracting $\nu_j O_j A_j O_j^t = D(a_j K_{\beta,\delta d}(W-1)\psi_j)(0)$ leaves $D(a_j K_{\beta,\delta d}((q_j - W)\psi_j))(0)$. By \eqref{eq:k_decay} at $n = 1$,
+\[
+\|(D k_{\beta,\delta d})\psi_j\|_{L^2(\mathbb{R}^2)} \le C_\beta \left(\int_{|z| \ge \gamma\delta/2} |z|^{-4-2\beta}\,dz\right)^{1/2} \le C_{\beta,\gamma} \delta^{-1-\beta},
+\]
+and the support of $k_{\beta,\delta d}$ lies inside $\Omega_D$. By Cauchy--Schwarz, this error is at most $C_{\beta,\gamma} a_j \delta^{-1-\beta} e^{-\mathsf{M}/16} = C_{\beta,\gamma} \nu \delta^{-1} e^{-\mathsf{M}/16}$.
+\end{itemize}
+Combining all three bounds gives
+\[
+|M_j^o - \hat{M}_j| \le C_{\beta,\gamma}\left(\frac{m_{j-1}}{r_j^{2+\beta}} + \nu \delta^{-1} e^{-\mathsf{M}/16} + D^{-\frac{9}{10}\beta} + a_j r_j^2\right) < \frac{\rho_j}{2}.
+\]
+This completes the induction for \eqref{eq:ind_claim}.
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{sec:proof_main}
+
+At time $t = T$, Lemma~\ref{lem:length} and \eqref{eq:ind_claim} imply
+\[
+|M_j^o(T)| = |M_j(T)| \ge c H_j \to +\infty \qquad \text{as } j \to \infty.
+\]
+On the other hand, the partial sums $P_j(0,\cdot) = \sum_{i=1}^j a_i(q_i^0 - 1)$ are uniformly bounded in $C^2(\mathbb{T}^2)$ by Section~\ref{sec:compact_set}. Under the contradiction hypothesis that the solution $\theta$ is smooth on $[0,T]$, every $P_j(t,\cdot)$ is transported by the same smooth diffeomorphic flow map of $u$, whence
+\[
+\sup_{j \ge 1} \|P_j(T,\cdot)\|_{C^2(\mathbb{T}^2)} < \infty.
+\]
+Moreover, $P_j(T,0) = 0$ and $\nabla P_j(T,0) = 0$ by evenness and flatness at $0$, so $|P_j(T,z)| \le C' |z|^2$ uniformly in $j$ and $z \in \mathbb{T}^2$. By \eqref{eq:k_decay} at $n = 1$,
+\[
+|M_j^o(T)| = \left|\int_{\mathbb{T}^2} (D k_\beta)(-z) P_j(T,z)\psi_j(T,z)\,dz\right|
+\le C_\beta' \int_{\mathbb{T}^2} |z|^{-2-\beta} |z|^2\,dz
+= C_\beta' \int_{\mathbb{T}^2} |z|^{-\beta}\,dz < \infty
+\]
+uniformly in $j$ (since $\beta < 1 < 2$). This contradiction proves that at least one initial datum $\theta_0$ in \eqref{eq:theta0_sum} has finite maximal smooth existence time $T_* \le T$.
+
+Finally, replacing $\theta_0$ by $\theta_0 - (2\pi)^{-2}\int_{\mathbb{T}^2}\theta_0(y)\,dy$ produces a zero-mean initial datum. Because $U_\beta$ annihilates constants, the velocity $u$ and maximal existence time $T_*$ are unchanged, while the shifted datum retains evenness, strict global maximum at the origin, and $\partial^\alpha\theta_0(0) = 0$ for all $|\alpha| > 0$. By Lemma~\ref{lem:lwp}, \eqref{eq:bkm} holds. This completes the proof of Theorem~\ref{thm:main}, modulo Propositions~\ref{prop:strip} and~\ref{prop:first_strip} (proved in Sections~\ref{sec:graphs}--\ref{sec:return}). \qed
